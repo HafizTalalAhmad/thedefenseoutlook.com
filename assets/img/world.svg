@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Duotone abstract illustration of contested borders and territory">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4d0d10"/>
+      <stop offset="58%" stop-color="#8c1414"/>
+      <stop offset="100%" stop-color="#c0492f"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0v40" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+
+  <g fill="#ffffff" opacity="0.13">
+    <path d="M228 296c62-84 196-74 238 12s-20 154-114 164-186-72-124-176z"/>
+    <path d="M694 196c124-42 258 22 258 114s-134 154-248 124-144-166-10-238z"/>
+    <path d="M1076 516c94-52 238-12 258 72s-72 144-186 134-176-114-72-206z"/>
+    <path d="M418 622c72-42 176-12 186 52s-72 114-154 104-114-94-32-156z"/>
+  </g>
+
+  <g stroke="#ffd7c2" stroke-opacity="0.16" stroke-width="2" fill="none">
+    <path d="M0 214h1600M0 688h1600"/>
+  </g>
+
+  <g stroke="#ffd7c2" stroke-opacity="0.42" stroke-width="1.6" fill="none">
+    <circle cx="1180" cy="640" r="64"/>
+    <circle cx="1180" cy="640" r="104" stroke-opacity="0.2"/>
+  </g>
+  <circle cx="1180" cy="640" r="6" fill="#ffd7c2"/>
+
+  <g stroke="#ffd7c2" stroke-opacity="0.55" stroke-width="2" fill="none">
+    <path d="M300 760l120-96 104 40 96-110"/>
+  </g>
+</svg>

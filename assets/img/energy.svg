@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract illustration of a power grid at night with transmission lines">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#100a04"/>
+      <stop offset="55%" stop-color="#221606"/>
+      <stop offset="100%" stop-color="#3d2a0c"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffcf87" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#ffcf87" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffcf87" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+
+  <g stroke="#ffcf87" stroke-opacity="0.3" stroke-width="2" fill="none">
+    <path d="M260 720V420M260 420l-70-50M260 420l70-50M260 560l-60-44M260 560l60-44"/>
+    <path d="M1340 720V380M1340 380l-76-54M1340 380l76-54M1340 540l-64-46M1340 540l64-46"/>
+  </g>
+
+  <g stroke="url(#line)" stroke-width="2.4" fill="none">
+    <path d="M260 420C560 300 1040 300 1340 380"/>
+    <path d="M260 560C600 470 1000 470 1340 540"/>
+    <path d="M260 700C620 640 980 640 1340 700"/>
+  </g>
+
+  <g fill="#ffcf87" opacity="0.55">
+    <circle cx="800" cy="336" r="5"/>
+    <circle cx="800" cy="502" r="5"/>
+    <circle cx="800" cy="672" r="5"/>
+  </g>
+
+  <g fill="none" stroke="#ffcf87" stroke-opacity="0.35" stroke-width="1.6">
+    <circle cx="800" cy="336" r="18"/>
+    <circle cx="800" cy="502" r="18"/>
+    <circle cx="800" cy="672" r="18"/>
+  </g>
+
+  <g fill="#000000" opacity="0.28">
+    <rect x="0" y="760" width="1600" height="140"/>
+  </g>
+</svg>

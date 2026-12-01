@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract illustration of circuit pathways in violet">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#100b26"/>
+      <stop offset="55%" stop-color="#1e1245"/>
+      <stop offset="100%" stop-color="#321b63"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a98bff" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#a98bff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+
+  <g stroke="#b9a4ff" stroke-opacity="0.42" stroke-width="1.6" fill="none">
+    <path d="M180 700V470h180V300h220"/>
+    <path d="M1420 180v230h-190v210h-260"/>
+    <path d="M520 820V640h240v-180"/>
+    <path d="M1100 820V660h180V520h-140"/>
+    <path d="M800 120v160h-140"/>
+  </g>
+
+  <g fill="#b9a4ff">
+    <circle cx="180" cy="700" r="6"/>
+    <circle cx="360" cy="470" r="6"/>
+    <circle cx="580" cy="300" r="6"/>
+    <circle cx="1420" cy="180" r="6"/>
+    <circle cx="1230" cy="410" r="6"/>
+    <circle cx="970" cy="620" r="6"/>
+    <circle cx="520" cy="820" r="6"/>
+    <circle cx="760" cy="640" r="6"/>
+    <circle cx="1100" cy="820" r="6"/>
+    <circle cx="1280" cy="520" r="6"/>
+    <circle cx="660" cy="280" r="6"/>
+  </g>
+
+  <g fill="none" stroke="#b9a4ff" stroke-opacity="0.3">
+    <circle cx="580" cy="300" r="22"/>
+    <circle cx="970" cy="620" r="22"/>
+    <circle cx="1230" cy="410" r="22"/>
+  </g>
+</svg>

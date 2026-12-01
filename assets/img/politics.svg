@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract illustration of government architecture with columns and a dome">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#08182c"/>
+      <stop offset="60%" stop-color="#0e2a48"/>
+      <stop offset="100%" stop-color="#1a4a72"/>
+    </linearGradient>
+    <linearGradient id="col" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9dc9ea" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#9dc9ea" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+
+  <circle cx="800" cy="360" r="250" fill="none" stroke="#9dc9ea" stroke-opacity="0.18" stroke-width="2"/>
+  <circle cx="800" cy="360" r="186" fill="none" stroke="#9dc9ea" stroke-opacity="0.12" stroke-width="2"/>
+  <path d="M800 120a240 240 0 0 1 240 240H560a240 240 0 0 1 240-240z" fill="#9dc9ea" opacity="0.10"/>
+
+  <g fill="url(#col)">
+    <rect x="300" y="420" width="62" height="300"/>
+    <rect x="418" y="420" width="62" height="300"/>
+    <rect x="536" y="420" width="62" height="300"/>
+    <rect x="1002" y="420" width="62" height="300"/>
+    <rect x="1120" y="420" width="62" height="300"/>
+    <rect x="1238" y="420" width="62" height="300"/>
+  </g>
+
+  <rect x="250" y="400" width="1100" height="22" fill="#9dc9ea" opacity="0.3"/>
+  <rect x="250" y="726" width="1100" height="26" fill="#9dc9ea" opacity="0.24"/>
+  <rect x="330" y="760" width="940" height="16" fill="#9dc9ea" opacity="0.16"/>
+
+  <g fill="#ffffff" opacity="0.16">
+    <circle cx="800" cy="360" r="34"/>
+  </g>
+</svg>
