@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="The Defense Outlook — independent reporting on security, strategy and the world">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07182a"/>
+      <stop offset="55%" stop-color="#0c2b45"/>
+      <stop offset="100%" stop-color="#14496b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="14%" r="72%">
+      <stop offset="0%" stop-color="#5fb6ea" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#5fb6ea" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8fd6ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#8fd6ff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffcf87" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <g fill="none" stroke="url(#arc)" stroke-width="2.5" stroke-linecap="round">
+    <path d="M700 630C820 470 980 330 1200 250"/>
+    <path d="M840 630C940 500 1060 400 1200 340"/>
+  </g>
+  <circle cx="1050" cy="300" r="6" fill="#ffcf87"/>
+  <circle cx="1050" cy="300" r="18" fill="none" stroke="#ffcf87" stroke-opacity="0.4"/>
+
+  <text x="80" y="150" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="5" fill="#8fd6ff" opacity="0.75">EST. 1974  ·  WASHINGTON  ·  LONDON  ·  SINGAPORE</text>
+
+  <text x="80" y="252" font-family="Georgia, 'Times New Roman', Times, serif" font-size="88" font-weight="700" letter-spacing="-2" fill="#fbfaf7">The Defense</text>
+  <text x="80" y="346" font-family="Georgia, 'Times New Roman', Times, serif" font-size="88" font-weight="700" letter-spacing="-2" fill="#fbfaf7">Outlook</text>
+
+  <rect x="82" y="390" width="120" height="6" fill="#c0492f"/>
+
+  <text x="80" y="452" font-family="Georgia, 'Times New Roman', Times, serif" font-size="27" font-style="italic" fill="#bfe2ff" opacity="0.9">Independent reporting on security, strategy and the world</text>
+
+  <text x="80" y="530" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="4" fill="#8fd6ff" opacity="0.8">THEDEFENSEOUTLOOK.COM</text>
+</svg>
