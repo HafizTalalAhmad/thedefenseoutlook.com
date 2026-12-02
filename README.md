@@ -1,33 +1,38 @@
 # The Defense Outlook
 
-An editorial-grade news website — front page and article template — built with plain HTML, CSS and JavaScript. No framework, no build step, no external images.
+An editorial-grade news website — front page, section landing, author profile, article template and 404 — built with plain HTML, CSS and JavaScript. No framework, no build step, no external images.
 
-## Run it
+Live at **https://thedefenseoutlook.com** (GitHub Pages, custom domain).
 
-Open `index.html` directly, or serve the folder:
+## Run it locally
 
 ```bash
 python3 -m http.server 8080
-# then open http://localhost:8080
+# open http://localhost:8080
 ```
-
-Deploy by pushing to `main` and enabling GitHub Pages (Settings → Pages → Deploy from a branch → `main` / `/`).
 
 ## Pages
 
 | Path | Purpose |
 | --- | --- |
 | `index.html` | Front page: lede, most-read rail, top stories, live feed, opinion, section splits, newsletter, footer |
-| `article.html` | Long-read template: reading progress, drop cap, pull quote, sticky rail, inline charts, more-from |
+| `defense.html` | Section landing: page hero, lead + sidebar, story rows, pagination |
+| `article.html` | Long read: reading progress, drop cap, pull quote, sticky rail, inline charts, more-from |
+| `author.html` | Correspondent profile: bio, stats, article rows |
+| `404.html` | Not-found page (`noindex`) |
+| `rss.xml` | RSS 2.0 feed |
+| `sitemap.xml` | Sitemap for crawlers |
+| `robots.txt` | Crawl rules + sitemap pointer |
 
 ## Structure
 
 ```
-index.html
-article.html
+index.html  defense.html  author.html  article.html  404.html
 css/styles.css      design tokens, layout, components, responsive, print
-js/app.js            theme, ticker, drawer, search, forms, progress, share
+css/pages.css       section/author/404 template components
+js/app.js           theme, ticker, drawer, search, forms, progress, share
 assets/img/*.svg     nine original editorial illustrations + favicon
+rss.xml  sitemap.xml  robots.txt  .nojekyll
 ```
 
 ## Design system
@@ -39,11 +44,15 @@ assets/img/*.svg     nine original editorial illustrations + favicon
 
 ## Accessibility
 
-- Skip link, landmark roles, `aria-current` on active nav
+- Skip link, landmark roles, `aria-current` on active nav and pagination
 - Drawer traps focus on open and restores it on close; `Escape` dismisses
 - `aria-live` toast for search, share and form feedback
 - Visible `:focus-visible` rings, AA contrast in both themes
 - Print stylesheet strips chrome and prints the article cleanly
+
+## Adding a section
+
+`defense.html` is the template. Copy it, change the page hero, story rows and nav `aria-current`, then add the URL to `sitemap.xml`.
 
 ## Notes on the content
 

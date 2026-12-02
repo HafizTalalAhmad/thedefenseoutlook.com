@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>The Defense Outlook</title>
+    <link>https://thedefenseoutlook.com/</link>
+    <description>Independent reporting on security, strategy and the world.</description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 10 Jun 2025 09:42:00 +0000</lastBuildDate>
+    <atom:link href="https://thedefenseoutlook.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>The Munitions Race Nobody Planned For</title>
+      <link>https://thedefenseoutlook.com/article.html</link>
+      <guid isPermaLink="true">https://thedefenseoutlook.com/article.html</guid>
+      <pubDate>Tue, 10 Jun 2025 09:42:00 +0000</pubDate>
+      <description>A three-year war has consumed stocks that took three decades to build. Rebuilding them is now the alliance's biggest industrial project — and its least glamorous.</description>
+      <category>Defense</category>
+    </item>
+
+    <item>
+      <title>Alliance Talks Enter a Third Day as Burden-Sharing Fight Escalates</title>
+      <link>https://thedefenseoutlook.com/</link>
+      <guid isPermaLink="false">tdo-2025-0610-alliance</guid>
+      <pubDate>Tue, 10 Jun 2025 06:18:00 +0000</pubDate>
+      <description>Delegates remain split over the 3 percent benchmark, with two capitals openly questioning the arithmetic behind it.</description>
+      <category>World</category>
+    </item>
+
+    <item>
+      <title>The Grid Is the New Battlespace</title>
+      <link>https://thedefenseoutlook.com/</link>
+      <guid isPermaLink="false">tdo-2025-0610-grid</guid>
+      <pubDate>Tue, 10 Jun 2025 05:30:00 +0000</pubDate>
+      <description>Attacks on substations are cheap, deniable and effective. Defending them is neither cheap nor quick.</description>
+      <category>Analysis</category>
+    </item>
+
+    <item>
+      <title>Satellites, Silence and the New Space Race</title>
+      <link>https://thedefenseoutlook.com/</link>
+      <guid isPermaLink="false">tdo-2025-0610-space</guid>
+      <pubDate>Tue, 10 Jun 2025 04:47:00 +0000</pubDate>
+      <description>Four hours of blackout over the eastern corridor exposed how much civilian life now depends on orbit.</description>
+      <category>Technology</category>
+    </item>
+  </channel>
+</rss>
