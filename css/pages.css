@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Page templates — section landing, author profile, 404
-   Loaded after styles.css on defense.html, author.html and 404.html only.
+   Page templates — section landing, author profile, 404, search
+   Loaded after styles.css on defense.html, author.html, 404.html, search.html
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -211,6 +211,131 @@
 }
 
 /* --------------------------------------------------------------------------
+   Search
+   -------------------------------------------------------------------------- */
+.search-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 22px;
+  max-width: 640px;
+}
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 16px;
+  border: 1px solid var(--rule-2);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 15px;
+}
+.search-form input::placeholder { color: var(--ink-3); }
+.search-form input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.search-form .btn-primary { padding-inline: 24px; }
+
+.search-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.filter-chip {
+  padding: 7px 14px;
+  border: 1px solid var(--rule-2);
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.filter-chip:hover { border-color: var(--ink); color: var(--ink); }
+.filter-chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.search-count {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.search-results { display: flex; flex-direction: column; }
+.search-result {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 28px);
+  align-items: start;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.search-result:first-child { padding-top: 0; }
+.search-result:last-child { border-bottom: 0; }
+.search-result__media {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--rule);
+}
+.search-result__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+.search-result:hover .search-result__media img { transform: scale(1.05); }
+.search-result h3 {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.24;
+}
+.search-result p {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+.search-result .meta { display: block; margin-top: 9px; }
+
+mark {
+  background: var(--accent-soft);
+  color: inherit;
+  padding: 0 1px;
+  border-radius: 2px;
+}
+
+.search-empty {
+  padding: clamp(30px, 5vw, 60px) 0;
+  text-align: center;
+}
+.search-empty h3 {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.search-empty p {
+  max-width: 50ch;
+  margin: 10px auto 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+.search-empty .error-actions { margin-top: 22px; }
+.search-hint {
+  margin-top: 12px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+/* --------------------------------------------------------------------------
    404
    -------------------------------------------------------------------------- */
 .error-page {
@@ -261,7 +386,11 @@
 }
 
 @media (max-width: 680px) {
-  .article-row { grid-template-columns: 1fr; }
-  .article-row__media { aspect-ratio: 16 / 9; }
+  .article-row,
+  .search-result { grid-template-columns: 1fr; }
+  .article-row__media,
+  .search-result__media { aspect-ratio: 16 / 9; }
   .page-hero h1 { font-size: clamp(1.9rem, 8vw, 2.6rem); }
+  .search-form { flex-direction: column; }
+  .search-form .btn-primary { width: 100%; }
 }
