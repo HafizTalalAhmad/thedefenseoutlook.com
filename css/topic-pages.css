@@ -1,0 +1,64 @@
+/* Section topic discovery and feed filtering */
+.topic-tools {
+  padding: 22px 0 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.topic-tools__heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.topic-tools h2 {
+  margin-top: 5px;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  line-height: 1.15;
+}
+.topic-filter { display: grid; gap: 6px; min-width: min(280px, 42%); }
+.topic-filter span {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.topic-filter__input {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid var(--rule-2);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.topic-filter__input:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+.topic-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+.topic-chip {
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid var(--rule-2);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.topic-chip:hover, .topic-chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.topic-results { margin-top: 12px; color: var(--ink-3); font-size: 11px; }
+.topic-empty { padding: 22px 0; color: var(--ink-3); font-size: 14px; }
+.article-row[hidden] { display: none !important; }
+@media (max-width: 680px) {
+  .topic-tools__heading { align-items: stretch; flex-direction: column; }
+  .topic-filter { min-width: 0; }
+  .topic-chip { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topic-chip { transition: none; }
+}
