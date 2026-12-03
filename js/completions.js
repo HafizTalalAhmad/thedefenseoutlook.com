@@ -53,57 +53,63 @@
   var section = sections[currentFile];
   var main = document.querySelector('main');
   var feed = main && main.querySelector('.section');
-  if (!section || !main || !feed || !feed.querySelector('.article-row')) return;
+  if (section && main && feed && feed.querySelector('.article-row')) {
+    var stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = 'css/topic-pages.css';
+    document.head.appendChild(stylesheet);
 
-  var stylesheet = document.createElement('link');
-  stylesheet.rel = 'stylesheet';
-  stylesheet.href = 'css/topic-pages.css';
-  document.head.appendChild(stylesheet);
+    var tools = document.createElement('section');
+    tools.className = 'topic-tools';
+    tools.setAttribute('aria-labelledby', 'topic-tools-title');
+    tools.innerHTML = '<div class="topic-tools__heading"><div><p class="kicker">Explore coverage</p><h2 id="topic-tools-title">Browse ' + section.title + ' topics</h2></div><label class="topic-filter"><span>Filter stories</span><input type="search" class="topic-filter__input" placeholder="Search this section" aria-label="Filter stories in ' + section.title + '"></label></div>' +
+      '<nav class="topic-chips" aria-label="' + section.title + ' topics">' + section.topics.map(function (topic) {
+        return '<button class="topic-chip" type="button" data-topic="' + topic.toLowerCase().replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '">' + topic + '</button>';
+      }).join('') + '<button class="topic-chip topic-chip--reset" type="button" data-topic="">All stories</button></nav>' +
+      '<p class="topic-results" aria-live="polite"></p>';
+    feed.parentNode.insertBefore(tools, feed);
 
-  var tools = document.createElement('section');
-  tools.className = 'topic-tools';
-  tools.setAttribute('aria-labelledby', 'topic-tools-title');
-  tools.innerHTML = '<div class="topic-tools__heading"><div><p class="kicker">Explore coverage</p><h2 id="topic-tools-title">Browse ' + section.title + ' topics</h2></div><label class="topic-filter"><span>Filter stories</span><input type="search" class="topic-filter__input" placeholder="Search this section" aria-label="Filter stories in ' + section.title + '"></label></div>' +
-    '<nav class="topic-chips" aria-label="' + section.title + ' topics">' + section.topics.map(function (topic) {
-      return '<button class="topic-chip" type="button" data-topic="' + topic.toLowerCase().replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '">' + topic + '</button>';
-    }).join('') + '<button class="topic-chip topic-chip--reset" type="button" data-topic="">All stories</button></nav>' +
-    '<p class="topic-results" aria-live="polite"></p>';
-  feed.parentNode.insertBefore(tools, feed);
+    var rows = Array.prototype.slice.call(feed.querySelectorAll('.article-row'));
+    var input = tools.querySelector('.topic-filter__input');
+    var resultLabel = tools.querySelector('.topic-results');
+    var chips = Array.prototype.slice.call(tools.querySelectorAll('.topic-chip'));
 
-  var rows = Array.prototype.slice.call(feed.querySelectorAll('.article-row'));
-  var input = tools.querySelector('.topic-filter__input');
-  var resultLabel = tools.querySelector('.topic-results');
-  var chips = Array.prototype.slice.call(tools.querySelectorAll('.topic-chip'));
+    function filterStories(query) {
+      var term = (query || '').trim().toLowerCase();
+      var visible = 0;
+      rows.forEach(function (row) {
+        var match = !term || textOf(row).toLowerCase().indexOf(term) !== -1;
+        row.hidden = !match;
+        if (match) visible += 1;
+      });
+      resultLabel.textContent = term ? visible + (visible === 1 ? ' story matches' : ' stories match') + ' “' + query.trim() + '”' : rows.length + (rows.length === 1 ? ' story in this section' : ' stories in this section');
+      var empty = feed.querySelector('.topic-empty');
+      if (visible === 0) {
+        if (!empty) {
+          empty = document.createElement('p');
+          empty.className = 'topic-empty';
+          empty.textContent = 'No stories match that topic. Try another term or select “All stories”.';
+          feed.appendChild(empty);
+        }
+      } else if (empty) empty.remove();
+    }
 
-  function filterStories(query) {
-    var term = (query || '').trim().toLowerCase();
-    var visible = 0;
-    rows.forEach(function (row) {
-      var match = !term || textOf(row).toLowerCase().indexOf(term) !== -1;
-      row.hidden = !match;
-      if (match) visible += 1;
+    input.addEventListener('input', function () { filterStories(input.value); });
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var topic = chip.getAttribute('data-topic') || '';
+        input.value = topic;
+        chips.forEach(function (item) { item.setAttribute('aria-pressed', item === chip ? 'true' : 'false'); });
+        filterStories(topic);
+        input.focus();
+      });
     });
-    resultLabel.textContent = term ? visible + (visible === 1 ? ' story matches' : ' stories match') + ' “' + query.trim() + '”' : rows.length + (rows.length === 1 ? ' stories in this section' : ' stories in this section');
-    var empty = feed.querySelector('.topic-empty');
-    if (visible === 0) {
-      if (!empty) {
-        empty = document.createElement('p');
-        empty.className = 'topic-empty';
-        empty.textContent = 'No stories match that topic. Try another term or select “All stories”.';
-        feed.appendChild(empty);
-      }
-    } else if (empty) empty.remove();
+    filterStories('');
   }
 
-  input.addEventListener('input', function () { filterStories(input.value); });
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      var topic = chip.getAttribute('data-topic') || '';
-      input.value = topic;
-      chips.forEach(function (item) { item.setAttribute('aria-pressed', item === chip ? 'true' : 'false'); });
-      filterStories(topic);
-      input.focus();
-    });
-  });
-  filterStories('');
+  /* Add the editorial navigation on the shared article template only. */
+  var articleScript = document.createElement('script');
+  articleScript.src = 'js/article-enhancements.js';
+  articleScript.defer = true;
+  document.body.appendChild(articleScript);
 })();
