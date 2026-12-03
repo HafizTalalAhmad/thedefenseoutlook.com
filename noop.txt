@@ -1,1 +1,1 @@
-!doctype html
+Repository write-access verification marker.
