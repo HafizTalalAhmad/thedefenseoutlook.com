@@ -28,11 +28,47 @@ const REQUIRED = [
   'author', 'publishedAt', 'readTime', 'image', 'keywords'
 ];
 
+/**
+ * Every page that should appear in the sitemap.
+ *
+ * `search.html`, `404.html` and `signin.html` are deliberately absent —
+ * they carry noindex and should never be crawled as landing pages.
+ */
 const STATIC_PAGES = [
+  // Front page
   { loc: SITE + '/', priority: '1.0', changefreq: 'hourly' },
+
+  // Section landings
+  { loc: SITE + '/world.html', priority: '0.9', changefreq: 'hourly' },
   { loc: SITE + '/defense.html', priority: '0.9', changefreq: 'hourly' },
+  { loc: SITE + '/politics.html', priority: '0.9', changefreq: 'hourly' },
+  { loc: SITE + '/technology.html', priority: '0.9', changefreq: 'hourly' },
+  { loc: SITE + '/intelligence.html', priority: '0.9', changefreq: 'hourly' },
+  { loc: SITE + '/opinion.html', priority: '0.9', changefreq: 'hourly' },
+  { loc: SITE + '/analysis.html', priority: '0.9', changefreq: 'hourly' },
+  { loc: SITE + '/culture.html', priority: '0.9', changefreq: 'hourly' },
+
+  // Live coverage
+  { loc: SITE + '/live.html', priority: '0.8', changefreq: 'always' },
+
+  // People and archive
   { loc: SITE + '/author.html', priority: '0.5', changefreq: 'weekly' },
-  { loc: SITE + '/search.html', priority: '0.3', changefreq: 'weekly' }
+
+  // Institutional
+  { loc: SITE + '/about.html', priority: '0.4', changefreq: 'monthly' },
+  { loc: SITE + '/careers.html', priority: '0.4', changefreq: 'monthly' },
+  { loc: SITE + '/advertise.html', priority: '0.4', changefreq: 'monthly' },
+  { loc: SITE + '/contact.html', priority: '0.4', changefreq: 'monthly' },
+  { loc: SITE + '/editorial-standards.html', priority: '0.4', changefreq: 'monthly' },
+  { loc: SITE + '/corrections.html', priority: '0.4', changefreq: 'monthly' },
+  { loc: SITE + '/sources.html', priority: '0.4', changefreq: 'monthly' },
+  { loc: SITE + '/tipline.html', priority: '0.4', changefreq: 'monthly' },
+
+  // Legal
+  { loc: SITE + '/terms.html', priority: '0.3', changefreq: 'yearly' },
+  { loc: SITE + '/privacy.html', priority: '0.3', changefreq: 'yearly' },
+  { loc: SITE + '/cookies.html', priority: '0.3', changefreq: 'yearly' },
+  { loc: SITE + '/accessibility.html', priority: '0.3', changefreq: 'yearly' }
 ];
 
 /* ------------------------------------------------------------------ utils */

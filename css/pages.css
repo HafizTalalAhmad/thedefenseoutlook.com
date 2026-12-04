@@ -1,7 +1,12 @@
 /* ==========================================================================
    Page templates — section landing, author profile, 404, search
-   Loaded after styles.css on defense.html, author.html, 404.html, search.html
+   Loaded after styles.css on the template pages.
+
+   The @import below restores Playfair Display for pages that omit the
+   Google Fonts <link>. It must stay the first rule in this file.
    ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap");
 
 /* --------------------------------------------------------------------------
    Section landing
@@ -374,6 +379,32 @@ mark {
   justify-content: center;
   margin-top: 28px;
 }
+
+/* --------------------------------------------------------------------------
+   Prose pages (about, standards, corrections, terms, privacy, etc.)
+   -------------------------------------------------------------------------- */
+.prose { max-width: 68ch; }
+.prose h2 {
+  margin: 2em 0 0.6em;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+.prose h2:first-child { margin-top: 0; }
+.prose p,
+.prose li {
+  font-family: var(--serif);
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.72;
+  color: var(--ink-2);
+}
+.prose p + p { margin-top: 1em; }
+.prose ul { margin: 1em 0; padding-left: 1.2em; }
+.prose li { margin-bottom: 0.75em; }
+.prose a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule-2); }
+.prose a:hover { text-decoration-color: var(--accent); }
 
 /* --------------------------------------------------------------------------
    Responsive
