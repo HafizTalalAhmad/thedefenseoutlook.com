@@ -1,27 +1,14 @@
 # The Defense Outlook
 
-An editorial-grade news website — front page, section landing, author profile, article template and 404 — built with plain HTML, CSS and JavaScript. No framework, no runtime dependencies.
+An editorial-grade news website — 25 pages covering a front page, eight section landings, a long-read article template, correspondent profiles, institutional pages and legal pages. Built with plain HTML, CSS and JavaScript. No framework, no runtime dependencies.
 
 **Live at https://thedefenseoutlook.com** (GitHub Pages, custom domain).
 
-## Run it locally
-
-```bash
-python3 -m http.server 8080
-# open http://localhost:8080
-```
-
-Opening `index.html` directly from disk works for reading, but search needs a server — it loads its index over HTTP.
-
 ## Publishing a story
 
-All article metadata lives in **`content/articles.json`**. Add an entry, then rebuild:
+All article metadata lives in **`content/articles.json`**. Add an entry, push to `main`, and the site rebuilds itself.
 
-```bash
-npm run build
-```
-
-That regenerates three files from the one content source:
+A GitHub Action (`.github/workflows/build.yml`) runs on every push that touches `content/` or `scripts/`. It executes the build, then commits the three generated files back to the branch:
 
 | Output | Consumed by |
 | --- | --- |
@@ -29,33 +16,63 @@ That regenerates three files from the one content source:
 | `rss.xml` | Feed readers |
 | `sitemap.xml` | Crawlers |
 
-Commit the three outputs alongside your content change. The build validates every entry first — missing fields, duplicate slugs, bad dates and broken image paths are reported and nothing is written.
+To run it by hand instead, use **Actions → Build site → Run workflow**.
 
-Requires Node 14 or later. No `npm install` needed; the script uses only built-in modules.
+### Local development
+
+```bash
+npm run build      # regenerate the three feeds
+python3 -m http.server 8080
+```
+
+Requires Node 14 or later. There is no `npm install` step — the build script uses only Node's built-in modules.
+
+Opening `index.html` directly from disk works for reading, but search needs a server because it loads its index over HTTP.
+
+### What the build validates
+
+The build refuses to write anything if the content file is invalid. It checks for:
+
+- Missing required fields (`slug`, `title`, `url`, `section`, `kicker`, `dek`, `author`, `publishedAt`, `readTime`, `image`, `keywords`)
+- Duplicate slugs
+- Malformed `publishedAt` dates
+- Image paths that do not exist on disk
+
+Errors are reported with the article index and slug, so a typo is a one-line fix.
 
 ## Pages
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Front page: lede, most-read rail, top stories, live feed, opinion, section splits, newsletter, footer |
-| `defense.html` | Section landing: page hero, lead + sidebar, story rows, pagination |
-| `article.html` | Long read: reading progress, drop cap, pull quote, sticky rail, inline charts, more-from |
+| `index.html` | Front page: lede, most-read rail, top stories, live feed, opinion, section splits, newsletter |
+| `world.html` `defense.html` `politics.html` `technology.html` `intelligence.html` `opinion.html` `analysis.html` `culture.html` | Section landings: hero, lead story, sidebar, story rows, pagination |
+| `article.html` | Long read: reading progress, drop cap, pull quote, sticky rail, inline charts |
 | `author.html` | Correspondent profile: bio, stats, article rows |
 | `search.html` | Archive search with scored ranking and section filters (`noindex`) |
+| `live.html` | Live coverage index |
+| `about.html` `careers.html` `advertise.html` `contact.html` | Company pages |
+| `editorial-standards.html` `corrections.html` `sources.html` `tipline.html` | Standards and accountability |
+| `terms.html` `privacy.html` `cookies.html` `accessibility.html` | Legal |
+| `signin.html` | Account sign-in (`noindex`) |
 | `404.html` | Not-found page (`noindex`) |
 
 ## Structure
 
 ```
-content/articles.json   single source of truth for article metadata
-scripts/build.js        generates search index, RSS and sitemap
-package.json            one script: npm run build
+content/articles.json     single source of truth for article metadata
+scripts/build.js          generates search index, RSS and sitemap
+.github/workflows/build.yml   runs the build on push
+package.json              one script: npm run build
 
-css/styles.css          design tokens, layout, components, responsive, print
-css/pages.css          section/author/search/404 template components
-js/app.js               theme, ticker, drawer, search, forms, progress, share
-assets/img/*.svg        nine editorial illustrations + favicon
-assets/img/og.png       social preview card (1200x630, generated from og-card.svg)
+css/styles.css            design tokens, layout, components, responsive, print
+css/pages.css             section/author/search/404/prose template components
+js/app.js                 theme, ticker, drawer, search, forms, progress, share
+js/completions.js         progressive enhancement for placeholder links
+js/article-enhancements.js  article reading aids
+
+assets/img/*.svg          nine editorial illustrations + favicon
+assets/img/og-card.svg    source artwork for the social preview card
+assets/img/og.png         social preview card, 1200x630
 ```
 
 ## Design system
@@ -75,11 +92,11 @@ assets/img/og.png       social preview card (1200x630, generated from og-card.sv
 
 ## Social sharing
 
-Every shareable page carries Open Graph and Twitter Card tags, including `og:image` dimensions and alt text. `search.html` and `404.html` are `noindex` and carry no OG tags. The preview image is `assets/img/og.png` at 1200×630, exported from `assets/img/og-card.svg`.
+Every shareable page carries Open Graph and Twitter Card tags, including `og:image` dimensions and alt text. `search.html`, `signin.html` and `404.html` are `noindex` and carry no OG tags. The preview image is `assets/img/og.png` at 1200×630, exported from `assets/img/og-card.svg`.
 
 ## Adding a section
 
-`defense.html` is the template. Copy it, change the page hero and story rows, then add the URL to `STATIC_PAGES` in `scripts/build.js` so it lands in the sitemap.
+Copy an existing section landing such as `defense.html`, change the page hero and story rows, then add the URL to `STATIC_PAGES` in `scripts/build.js` so it lands in the sitemap.
 
 ## Notes on the content
 
