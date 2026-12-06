@@ -1,0 +1,119 @@
+/* ==========================================================================
+   Reading layer — table of contents and long-form prose refinements.
+   Injected by js/completions.js on prose pages that have three or more
+   section headings, so it only loads where it is needed.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Table of contents
+   -------------------------------------------------------------------------- */
+.toc {
+  max-width: 46ch;
+  margin: 0 0 clamp(26px, 3.4vw, 44px);
+  padding: clamp(16px, 2vw, 24px) clamp(16px, 2vw, 24px) clamp(12px, 1.6vw, 18px);
+  border: 1px solid var(--rule-2);
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+}
+
+.toc__title {
+  margin: 0 0 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.toc__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: toc;
+}
+
+.toc__list li { counter-increment: toc; }
+
+.toc__list a {
+  display: flex;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--ink-2);
+  transition: color 0.2s var(--ease);
+}
+
+.toc__list li:last-child a { border-bottom: 0; }
+
+.toc__list a::before {
+  content: counter(toc);
+  flex: 0 0 auto;
+  min-width: 18px;
+  padding-top: 2px;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+.toc__list a:hover,
+.toc__list a:focus-visible { color: var(--accent); }
+
+/* --------------------------------------------------------------------------
+   Prose refinements
+   -------------------------------------------------------------------------- */
+.prose h2,
+main .section > h2 {
+  scroll-margin-top: 84px;
+}
+
+.prose h2 {
+  margin-top: 2.4em;
+  padding-top: 0.9em;
+  border-top: 1px solid var(--rule);
+}
+
+.prose h2:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.prose > p:first-of-type::first-letter {
+  float: left;
+  padding: 4px 8px 0 0;
+  font-family: var(--display);
+  font-size: 3.4em;
+  font-weight: 700;
+  line-height: 0.8;
+}
+
+.prose blockquote {
+  margin: 1.8em 0;
+  padding: 4px 0 4px 20px;
+  border-left: 2px solid var(--accent);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.1em;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.prose strong { font-weight: 600; color: var(--ink); }
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 680px) {
+  .toc { max-width: none; }
+  .toc__list a { font-size: 14px; }
+  .prose > p:first-of-type::first-letter { font-size: 2.8em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toc__list a { transition: none; }
+}

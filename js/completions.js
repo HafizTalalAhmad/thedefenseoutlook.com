@@ -1,9 +1,12 @@
-/* The Defense Outlook — static link routing and section helpers.
+/* The Defense Outlook — static link routing and reading aids.
  *
- * This file only rewrites hrefs for links that are authored as placeholders
- * (href="#") so that every page can use one shared header and footer. It must
- * never inject navigation markup: the header, footer and section lists are
- * authored in the HTML so the page is complete before JavaScript runs.
+ * Two responsibilities, both progressive enhancement:
+ *   1. Rewrite hrefs for links authored as placeholders (href="#") so every
+ *      page can share one header and footer.
+ *   2. Build a table of contents on long prose pages.
+ *
+ * It must never inject navigation markup: the header, footer and section
+ * lists are authored in the HTML so the page is complete before JS runs.
  */
 (function () {
   'use strict';
@@ -29,6 +32,14 @@
     return (el.textContent || '').replace(/\s+/g, ' ').trim();
   }
 
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
   var currentFile = window.location.pathname.split('/').pop() || 'index.html';
 
   /* Route the section links in the header and the mobile drawer. */
@@ -52,6 +63,40 @@
     var label = textOf(link);
     if (label) link.setAttribute('href', 'search.html?q=' + encodeURIComponent(label));
   });
+
+  /* -----------------------------------------------------------------------
+     Table of contents
+     Built only on prose pages: three or more section headings and no story
+     rows. Section landings and the front page are left alone.
+     ----------------------------------------------------------------------- */
+  (function buildContents() {
+    var main = document.querySelector('main');
+    if (!main || main.querySelector('.article-row')) return;
+
+    var headings = Array.prototype.slice.call(main.querySelectorAll('h2'))
+      .filter(function (heading) { return textOf(heading).length > 0; });
+
+    if (headings.length < 3) return;
+
+    var list = headings.map(function (heading, index) {
+      var id = 'section-' + (index + 1);
+      heading.id = id;
+      return '<li><a href="#' + id + '">' + escapeHtml(textOf(heading)) + '</a></li>';
+    }).join('');
+
+    var nav = document.createElement('nav');
+    nav.className = 'toc';
+    nav.setAttribute('aria-labelledby', 'toc-title');
+    nav.innerHTML = '<p class="toc__title" id="toc-title">On this page</p>' +
+      '<ol class="toc__list">' + list + '</ol>';
+
+    headings[0].parentNode.insertBefore(nav, headings[0]);
+
+    var stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = 'css/reading.css';
+    document.head.appendChild(stylesheet);
+  })();
 
   /* Article reading aids load on the article template only. */
   if (document.querySelector('.article-body')) {
