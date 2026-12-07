@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "world",
+    "title": "World",
+    "label": "World",
+    "description": "Diplomacy, conflict, alliances and the political choices shaping security across regions. Our reporting puts events in context and separates verified developments from claims still under review.",
+    "image": "assets/img/world.svg",
+    "includes": [],
+    "popular": ["emergency-talks-corridor", "alliance-talks-third-day"]
+  },
+  {
+    "slug": "defense",
+    "title": "Defense",
+    "label": "Defense",
+    "description": "The industrial base, the procurement system that feeds it, and the technology changing how wars are fought and deterred. Reported from the factory floor as often as the briefing room.",
+    "image": "assets/img/business.svg",
+    "includes": [],
+    "popular": ["munitions-race", "shipyard-cannot-hire", "chemical-no-one-will-build", "multi-year-contracts"]
+  },
+  {
+    "slug": "politics",
+    "title": "Politics",
+    "label": "Politics",
+    "description": "Budgets, legislation and the domestic arguments that decide what a country can actually field. Where procurement meets the electorate.",
+    "image": "assets/img/politics.svg",
+    "includes": [],
+    "popular": ["budget-vote-four-years"]
+  },
+  {
+    "slug": "technology",
+    "title": "Technology",
+    "label": "Technology",
+    "description": "Space, autonomy, satellites and the systems that quietly underpin civilian life. What breaks when the infrastructure everyone depends on stops working.",
+    "image": "assets/img/tech.svg",
+    "includes": [],
+    "popular": ["four-hours-of-silence", "satellites-silence-space-race"]
+  },
+  {
+    "slug": "intelligence",
+    "title": "Intelligence",
+    "label": "Intelligence",
+    "description": "Open sources, satellite evidence and the discipline of drawing conclusions from public data. What analysts can now see, and what they still cannot prove.",
+    "image": "assets/img/science.svg",
+    "includes": [],
+    "popular": ["forty-years-satellite-data", "open-sources-tell-us"]
+  },
+  {
+    "slug": "opinion",
+    "title": "Opinion",
+    "label": "Opinion",
+    "description": "Argument from our columnists, clearly labelled as such. Distinct from news reporting and held to the same standards of evidence.",
+    "image": "assets/img/culture.svg",
+    "includes": [],
+    "popular": ["case-for-boring-deterrence", "burden-sharing-numbers", "procurement-industrial-policy"]
+  },
+  {
+    "slug": "analysis",
+    "title": "Analysis",
+    "label": "Analysis",
+    "description": "Long reads, explainers and the connective tissue between events. What a development means, and what it does not.",
+    "image": "assets/img/energy.svg",
+    "includes": ["Strategy"],
+    "popular": ["grid-new-battlespace", "deterrence-grey-zone", "archive-that-remembered"]
+  },
+  {
+    "slug": "culture",
+    "title": "Culture",
+    "label": "Culture",
+    "description": "How conflict is remembered, filmed and argued about. The stories societies tell about the wars they fight.",
+    "image": "assets/img/sports.svg",
+    "includes": [],
+    "popular": ["regiment-on-screen"]
+  }
+]
