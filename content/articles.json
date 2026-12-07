@@ -39,6 +39,32 @@
     "keywords": "grid substation transformer power electricity energy infrastructure blackout vulnerability"
   },
   {
+    "slug": "oversight-hearing-wasnt",
+    "title": "The Oversight Hearing That Wasn't",
+    "url": "article.html",
+    "section": "Politics",
+    "kicker": "Legislature",
+    "dek": "The committee with jurisdiction over procurement has not met in session since February. Its chairman says the schedule is full. The calendar says otherwise.",
+    "author": "Amara Diallo",
+    "publishedAt": "2025-06-09T11:10:00Z",
+    "readTime": "7 min",
+    "image": "assets/img/politics.svg",
+    "keywords": "oversight hearing committee procurement legislature schedule accountability"
+  },
+  {
+    "slug": "logistics-on-film",
+    "title": "The War Film That Finally Got the Logistics Right",
+    "url": "article.html",
+    "section": "Culture",
+    "kicker": "Film",
+    "dek": "The most accurate scene in the year's most acclaimed war film is a warehouse. That is not an accident.",
+    "author": "Iris Chen",
+    "publishedAt": "2025-06-09T08:00:00Z",
+    "readTime": "9 min",
+    "image": "assets/img/sports.svg",
+    "keywords": "film war movie logistics warehouse culture accuracy"
+  },
+  {
     "slug": "satellites-silence-space-race",
     "title": "Satellites, Silence and the New Space Race",
     "url": "article.html",
@@ -78,6 +104,32 @@
     "keywords": "corridor ceasefire monitors convoys border transit rights"
   },
   {
+    "slug": "small-state-leverage",
+    "title": "The Small State With Outsized Leverage",
+    "url": "article.html",
+    "section": "World",
+    "kicker": "Diplomacy",
+    "dek": "It has no army to speak of, a population smaller than a mid-sized city, and a veto it has never used. Everyone is polite to it anyway.",
+    "author": "Tomas Lindqvist",
+    "publishedAt": "2025-06-06T15:40:00Z",
+    "readTime": "8 min",
+    "image": "assets/img/world.svg",
+    "keywords": "small state leverage diplomacy veto sovereignty negotiation influence"
+  },
+  {
+    "slug": "border-agreement-twenty-years",
+    "title": "A Border Agreement, Twenty Years in the Making",
+    "url": "article.html",
+    "section": "World",
+    "kicker": "Alliances",
+    "dek": "The line on the map has not moved. What changed is that both sides finally agreed on where it is.",
+    "author": "Amara Diallo",
+    "publishedAt": "2025-06-04T13:20:00Z",
+    "readTime": "6 min",
+    "image": "assets/img/politics.svg",
+    "keywords": "border agreement treaty demarcation negotiations alliance history"
+  },
+  {
     "slug": "budget-vote-four-years",
     "title": "The Budget Vote That Will Decide the Next Four Years",
     "url": "article.html",
@@ -89,6 +141,32 @@
     "readTime": "6 min",
     "image": "assets/img/politics.svg",
     "keywords": "budget vote committee procurement legislature whips floor fight"
+  },
+  {
+    "slug": "continuing-resolution-shipyard",
+    "title": "What a Continuing Resolution Does to a Shipyard",
+    "url": "article.html",
+    "section": "Politics",
+    "kicker": "Budgets",
+    "dek": "Six months of funding at last year's level is not a pause. For a yard ordering steel eighteen months out, it is a decision.",
+    "author": "Marcus Hale",
+    "publishedAt": "2025-06-05T10:15:00Z",
+    "readTime": "7 min",
+    "image": "assets/img/business.svg",
+    "keywords": "continuing resolution budget shipyard steel appropriations planning"
+  },
+  {
+    "slug": "chairmans-last-budget",
+    "title": "The Chairman's Last Budget",
+    "url": "article.html",
+    "section": "Politics",
+    "kicker": "Congress",
+    "dek": "After eleven appropriations cycles, the legislator who wrote most of the procurement rules is leaving. His successor inherits a system built around him.",
+    "author": "Amara Diallo",
+    "publishedAt": "2025-06-02T09:00:00Z",
+    "readTime": "10 min",
+    "image": "assets/img/politics.svg",
+    "keywords": "appropriations chairman congress budget rules succession procurement"
   },
   {
     "slug": "shipyard-cannot-hire",
@@ -115,6 +193,19 @@
     "readTime": "9 min",
     "image": "assets/img/tech.svg",
     "keywords": "blackout outage satellite navigation finance timing resilience"
+  },
+  {
+    "slug": "machine-that-makes-machines",
+    "title": "The Machine That Makes the Machines",
+    "url": "article.html",
+    "section": "Technology",
+    "kicker": "Supply chains",
+    "dek": "The binding constraint is not the chip. It is the lithography tool that makes the chip, and there is exactly one company that builds it.",
+    "author": "Jun Park",
+    "publishedAt": "2025-06-03T14:30:00Z",
+    "readTime": "11 min",
+    "image": "assets/img/tech.svg",
+    "keywords": "lithography semiconductor chips supply chain export controls fabrication"
   },
   {
     "slug": "deterrence-grey-zone",
@@ -169,6 +260,19 @@
     "keywords": "procurement industrial policy manufacturing opinion column"
   },
   {
+    "slug": "reading-satellite-images",
+    "title": "How a Generation Learned to Read Satellite Images",
+    "url": "article.html",
+    "section": "Culture",
+    "kicker": "Memory",
+    "dek": "Before the imagery was declassified, a handful of hobbyists taught themselves to count aircraft from orbit. They got very good at it.",
+    "author": "Priya Raghavan",
+    "publishedAt": "2025-06-04T09:30:00Z",
+    "readTime": "10 min",
+    "image": "assets/img/science.svg",
+    "keywords": "satellite imagery hobbyists declassification culture memory observation"
+  },
+  {
     "slug": "regiment-on-screen",
     "title": "The Regiment on Screen: Why We Keep Rewriting the Same War",
     "url": "article.html",
@@ -180,6 +284,32 @@
     "readTime": "8 min",
     "image": "assets/img/sports.svg",
     "keywords": "film war movie culture regiment television history"
+  },
+  {
+    "slug": "museum-destroyer-bridge",
+    "title": "The Museum That Rebuilt a Destroyer's Bridge",
+    "url": "article.html",
+    "section": "Culture",
+    "kicker": "History",
+    "dek": "Forty tonnes of steel, a crew of volunteers, and an argument about how much rust counts as authenticity.",
+    "author": "Iris Chen",
+    "publishedAt": "2025-05-31T11:00:00Z",
+    "readTime": "8 min",
+    "image": "assets/img/culture.svg",
+    "keywords": "museum restoration destroyer heritage preservation volunteers history"
+  },
+  {
+    "slug": "counting-tanks-from-orbit",
+    "title": "Counting Tanks From Orbit",
+    "url": "article.html",
+    "section": "Intelligence",
+    "kicker": "Methods",
+    "dek": "A beginner's guide to what you can see from 500 kilometres up, and the three ways the count goes wrong.",
+    "author": "Priya Raghavan",
+    "publishedAt": "2025-05-30T13:45:00Z",
+    "readTime": "9 min",
+    "image": "assets/img/science.svg",
+    "keywords": "satellite tanks counting osint methods imagery verification"
   },
   {
     "slug": "archive-that-remembered",
