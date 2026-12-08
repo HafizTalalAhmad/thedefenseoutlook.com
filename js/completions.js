@@ -20,6 +20,7 @@
 
   var utilityRoutes = {
     'About': 'about.html', 'Our journalists': 'author.html', 'Careers': 'careers.html',
+    'Marcus Hale on X': 'search.html?q=Marcus%20Hale',
     'Advertise': 'advertise.html', 'Editorial standards': 'editorial-standards.html',
     'Corrections policy': 'corrections.html', 'Corrections': 'corrections.html',
     'Sources & methods': 'sources.html', 'Tip line': 'tipline.html', 'Send a tip': 'tipline.html',
@@ -41,12 +42,14 @@
   }
 
   var currentFile = window.location.pathname.split('/').pop() || 'index.html';
+  var inArticles = window.location.pathname.indexOf('/articles/') !== -1;
+  var base = inArticles ? '../' : '';
 
   /* Route the section links in the header and the mobile drawer. */
   document.querySelectorAll('.primary-nav a, .drawer-list a').forEach(function (link) {
     var label = textOf(link);
     var destination = sectionRoutes[label];
-    if (destination) link.setAttribute('href', destination);
+    if (destination) link.setAttribute('href', base + destination);
     if (destination && destination === currentFile) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
@@ -55,14 +58,31 @@
   document.querySelectorAll('a[href="#"], .footer-col a, .footer-links a').forEach(function (link) {
     var label = textOf(link);
     var destination = sectionRoutes[label] || utilityRoutes[label];
-    if (destination) link.setAttribute('href', destination);
+    if (destination) link.setAttribute('href', base + destination);
   });
 
   /* Topic tags resolve to a pre-filtered archive search. */
   document.querySelectorAll('a.tag, .tag-cloud a').forEach(function (link) {
     var label = textOf(link);
-    if (label) link.setAttribute('href', 'search.html?q=' + encodeURIComponent(label));
+    if (label) link.setAttribute('href', base + 'search.html?q=' + encodeURIComponent(label));
   });
+
+  /* Resolve legacy article.html links by their visible title. */
+  var legacyLinks = Array.prototype.slice.call(document.querySelectorAll('a[href="article.html"]'));
+  if (legacyLinks.length) {
+    fetch(base + 'assets/search-index.json')
+      .then(function (response) { return response.ok ? response.json() : []; })
+      .then(function (index) {
+        legacyLinks.forEach(function (link) {
+          var label = textOf(link);
+          var match = index.filter(function (article) {
+            return String(article.title).trim() === label;
+          })[0];
+          if (match) link.setAttribute('href', base + match.url);
+        });
+      })
+      .catch(function () {});
+  }
 
   /* -----------------------------------------------------------------------
      Table of contents
@@ -94,14 +114,14 @@
 
     var stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
-    stylesheet.href = 'css/reading.css';
+    stylesheet.href = base + 'css/reading.css';
     document.head.appendChild(stylesheet);
   })();
 
   /* Article reading aids load on the article template only. */
   if (document.querySelector('.article-body')) {
     var articleScript = document.createElement('script');
-    articleScript.src = 'js/article-enhancements.js';
+    articleScript.src = base + 'js/article-enhancements.js';
     articleScript.defer = true;
     document.body.appendChild(articleScript);
   }

@@ -1,7 +1,7 @@
 [
   {
     "title": "The Munitions Race Nobody Planned For",
-    "url": "article.html",
+    "url": "articles/munitions-race.html",
     "section": "Defense",
     "kicker": "Industrial base",
     "dek": "A three-year war has consumed stocks that took three decades to build. Rebuilding them is now the alliance's biggest industrial project — and its least glamorous.",
@@ -13,7 +13,7 @@
   },
   {
     "title": "Alliance Talks Enter a Third Day as Burden-Sharing Fight Escalates",
-    "url": "article.html",
+    "url": "articles/alliance-talks-third-day.html",
     "section": "World",
     "kicker": "Diplomacy",
     "dek": "Delegates remain split over the 3 percent benchmark, with two capitals openly questioning the arithmetic behind it.",
@@ -25,7 +25,7 @@
   },
   {
     "title": "The Grid Is the New Battlespace",
-    "url": "article.html",
+    "url": "articles/grid-new-battlespace.html",
     "section": "Analysis",
     "kicker": "Critical infrastructure",
     "dek": "Attacks on substations are cheap, deniable and effective. Defending them is neither cheap nor quick.",
@@ -37,7 +37,7 @@
   },
   {
     "title": "Satellites, Silence and the New Space Race",
-    "url": "article.html",
+    "url": "articles/satellites-silence-space-race.html",
     "section": "Technology",
     "kicker": "Space",
     "dek": "Four hours of blackout over the eastern corridor exposed how much civilian life now depends on orbit.",
@@ -49,7 +49,7 @@
   },
   {
     "title": "Forty Years of Satellite Data, One Very Clear Signal",
-    "url": "article.html",
+    "url": "articles/forty-years-satellite-data.html",
     "section": "Intelligence",
     "kicker": "Open sources",
     "dek": "The archive was built to watch weather. It ended up recording something far more useful.",
@@ -61,7 +61,7 @@
   },
   {
     "title": "Emergency Talks Resume as the Northern Corridor Reopens",
-    "url": "article.html",
+    "url": "articles/emergency-talks-corridor.html",
     "section": "World",
     "kicker": "Diplomacy",
     "dek": "Monitors verified the first crossings before dawn, but the underlying dispute over transit rights remains exactly where it was.",
@@ -72,8 +72,32 @@
     "keywords": "corridor ceasefire monitors convoys border transit rights"
   },
   {
+    "title": "The Small State With Outsized Leverage",
+    "url": "articles/small-state-leverage.html",
+    "section": "World",
+    "kicker": "Diplomacy",
+    "dek": "It has no army to speak of, a population smaller than a mid-sized city, and a veto it has never used. Everyone is polite to it anyway.",
+    "author": "Tomas Lindqvist",
+    "date": "2025-06-06",
+    "readTime": "8 min",
+    "image": "assets/img/world.svg",
+    "keywords": "small state leverage diplomacy veto sovereignty negotiation influence"
+  },
+  {
+    "title": "A Border Agreement, Twenty Years in the Making",
+    "url": "articles/border-agreement-twenty-years.html",
+    "section": "World",
+    "kicker": "Alliances",
+    "dek": "The line on the map has not moved. What changed is that both sides finally agreed on where it is.",
+    "author": "Amara Diallo",
+    "date": "2025-06-04",
+    "readTime": "6 min",
+    "image": "assets/img/politics.svg",
+    "keywords": "border agreement treaty demarcation negotiations alliance history"
+  },
+  {
     "title": "The Budget Vote That Will Decide the Next Four Years",
-    "url": "article.html",
+    "url": "articles/budget-vote-four-years.html",
     "section": "Politics",
     "kicker": "Legislature",
     "dek": "Committee cleared the procurement line by a single vote. The floor fight starts Thursday, and the whips are not confident.",
@@ -84,8 +108,44 @@
     "keywords": "budget vote committee procurement legislature whips floor fight"
   },
   {
+    "title": "The Oversight Hearing That Wasn't",
+    "url": "articles/oversight-hearing-wasnt.html",
+    "section": "Politics",
+    "kicker": "Legislature",
+    "dek": "The committee with jurisdiction over procurement has not met in session since February. Its chairman says the schedule is full. The calendar says otherwise.",
+    "author": "Amara Diallo",
+    "date": "2025-06-09",
+    "readTime": "7 min",
+    "image": "assets/img/politics.svg",
+    "keywords": "oversight hearing committee procurement legislature schedule accountability"
+  },
+  {
+    "title": "What a Continuing Resolution Does to a Shipyard",
+    "url": "articles/continuing-resolution-shipyard.html",
+    "section": "Politics",
+    "kicker": "Budgets",
+    "dek": "Six months of funding at last year's level is not a pause. For a yard ordering steel eighteen months out, it is a decision.",
+    "author": "Marcus Hale",
+    "date": "2025-06-05",
+    "readTime": "7 min",
+    "image": "assets/img/business.svg",
+    "keywords": "continuing resolution budget shipyard steel appropriations planning"
+  },
+  {
+    "title": "The Chairman's Last Budget",
+    "url": "articles/chairmans-last-budget.html",
+    "section": "Politics",
+    "kicker": "Congress",
+    "dek": "After eleven appropriations cycles, the legislator who wrote most of the procurement rules is leaving. His successor inherits a system built around him.",
+    "author": "Amara Diallo",
+    "date": "2025-06-02",
+    "readTime": "10 min",
+    "image": "assets/img/politics.svg",
+    "keywords": "appropriations chairman congress budget rules succession procurement"
+  },
+  {
     "title": "The Shipyard That Cannot Hire Fast Enough",
-    "url": "article.html",
+    "url": "articles/shipyard-cannot-hire.html",
     "section": "Defense",
     "kicker": "Shipyards",
     "dek": "Four thousand welders short. Nine hundred applicants. The arithmetic of a submarine program that cannot find the people to build it.",
@@ -97,7 +157,7 @@
   },
   {
     "title": "Four Hours of Silence: What the Blackout Taught Us",
-    "url": "article.html",
+    "url": "articles/four-hours-of-silence.html",
     "section": "Technology",
     "kicker": "Space",
     "dek": "The outage was brief. The lesson was not: civilian timing, navigation and finance now fail together.",
@@ -108,9 +168,21 @@
     "keywords": "blackout outage satellite navigation finance timing resilience"
   },
   {
+    "title": "The Machine That Makes the Machines",
+    "url": "articles/machine-that-makes-machines.html",
+    "section": "Technology",
+    "kicker": "Supply chains",
+    "dek": "The binding constraint is not the chip. It is the lithography tool that makes the chip, and there is exactly one company that builds it.",
+    "author": "Jun Park",
+    "date": "2025-06-03",
+    "readTime": "11 min",
+    "image": "assets/img/tech.svg",
+    "keywords": "lithography semiconductor chips supply chain export controls fabrication"
+  },
+  {
     "title": "Why Deterrence Is Failing in the Grey Zone",
-    "url": "article.html",
-    "section": "Strategy",
+    "url": "articles/deterrence-grey-zone.html",
+    "section": "Analysis",
     "kicker": "Analysis",
     "dek": "The tools of coercion have moved below the threshold that deterrence was designed to answer.",
     "author": "Priya Raghavan",
@@ -121,7 +193,7 @@
   },
   {
     "title": "The Case for Boring Deterrence",
-    "url": "article.html",
+    "url": "articles/case-for-boring-deterrence.html",
     "section": "Opinion",
     "kicker": "Column",
     "dek": "Glamorous capabilities win headlines. Ammunition, maintenance and logistics win the long peace.",
@@ -133,7 +205,7 @@
   },
   {
     "title": "What the Burden-Sharing Numbers Actually Say",
-    "url": "article.html",
+    "url": "articles/burden-sharing-numbers.html",
     "section": "Opinion",
     "kicker": "Column",
     "dek": "The 3 percent debate is a fight about arithmetic that nobody has published. Here it is.",
@@ -145,7 +217,7 @@
   },
   {
     "title": "Procurement Is an Industrial Policy Problem",
-    "url": "article.html",
+    "url": "articles/procurement-industrial-policy.html",
     "section": "Opinion",
     "kicker": "Column",
     "dek": "You cannot buy your way to a defense industrial base. You have to build one, slowly, in public.",
@@ -156,8 +228,20 @@
     "keywords": "procurement industrial policy manufacturing opinion column"
   },
   {
+    "title": "How a Generation Learned to Read Satellite Images",
+    "url": "articles/reading-satellite-images.html",
+    "section": "Culture",
+    "kicker": "Memory",
+    "dek": "Before the imagery was declassified, a handful of hobbyists taught themselves to count aircraft from orbit. They got very good at it.",
+    "author": "Priya Raghavan",
+    "date": "2025-06-04",
+    "readTime": "10 min",
+    "image": "assets/img/science.svg",
+    "keywords": "satellite imagery hobbyists declassification culture memory observation"
+  },
+  {
     "title": "The Regiment on Screen: Why We Keep Rewriting the Same War",
-    "url": "article.html",
+    "url": "articles/regiment-on-screen.html",
     "section": "Culture",
     "kicker": "Film",
     "dek": "Every generation remakes the same battle. What changes is not the war but what we need it to mean.",
@@ -168,8 +252,44 @@
     "keywords": "film war movie culture regiment television history"
   },
   {
+    "title": "The War Film That Finally Got the Logistics Right",
+    "url": "articles/logistics-on-film.html",
+    "section": "Culture",
+    "kicker": "Film",
+    "dek": "The most accurate scene in the year's most acclaimed war film is a warehouse. That is not an accident.",
+    "author": "Iris Chen",
+    "date": "2025-06-09",
+    "readTime": "9 min",
+    "image": "assets/img/sports.svg",
+    "keywords": "film war movie logistics warehouse culture accuracy"
+  },
+  {
+    "title": "The Museum That Rebuilt a Destroyer's Bridge",
+    "url": "articles/museum-destroyer-bridge.html",
+    "section": "Culture",
+    "kicker": "History",
+    "dek": "Forty tonnes of steel, a crew of volunteers, and an argument about how much rust counts as authenticity.",
+    "author": "Iris Chen",
+    "date": "2025-05-31",
+    "readTime": "8 min",
+    "image": "assets/img/culture.svg",
+    "keywords": "museum restoration destroyer heritage preservation volunteers history"
+  },
+  {
+    "title": "Counting Tanks From Orbit",
+    "url": "articles/counting-tanks-from-orbit.html",
+    "section": "Intelligence",
+    "kicker": "Methods",
+    "dek": "A beginner's guide to what you can see from 500 kilometres up, and the three ways the count goes wrong.",
+    "author": "Priya Raghavan",
+    "date": "2025-05-30",
+    "readTime": "9 min",
+    "image": "assets/img/science.svg",
+    "keywords": "satellite tanks counting osint methods imagery verification"
+  },
+  {
     "title": "The Archive That Remembered Everything",
-    "url": "article.html",
+    "url": "articles/archive-that-remembered.html",
     "section": "Analysis",
     "kicker": "Long read",
     "dek": "Four decades of imagery, one filing cabinet, and the slow work of turning a weather programme into a historical record.",
@@ -181,7 +301,7 @@
   },
   {
     "title": "What Open Sources Now Tell Us, and What They Don't",
-    "url": "article.html",
+    "url": "articles/open-sources-tell-us.html",
     "section": "Intelligence",
     "kicker": "Analysis",
     "dek": "The abundance of public data has changed what analysts can see. It has not changed what they can conclude.",
@@ -193,7 +313,7 @@
   },
   {
     "title": "The Chemical No One Will Build",
-    "url": "article.html",
+    "url": "articles/chemical-no-one-will-build.html",
     "section": "Defense",
     "kicker": "Supply chains",
     "dek": "Nitrocellulose is unglamorous, dangerous and indispensable. That is precisely why nobody wants to make it.",
@@ -205,7 +325,7 @@
   },
   {
     "title": "Why Multi-Year Contracts Are the Whole Argument",
-    "url": "article.html",
+    "url": "articles/multi-year-contracts.html",
     "section": "Defense",
     "kicker": "Procurement",
     "dek": "Factories cannot plan against a budget cycle. The fix is boring, cheap and politically difficult.",

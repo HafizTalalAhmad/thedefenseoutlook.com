@@ -57,6 +57,11 @@ function bylineInitials(name) {
     .join('');
 }
 
+function sectionRoute(section) {
+  var value = String(section).toLowerCase();
+  return value === 'strategy' ? 'analysis' : value;
+}
+
 /* ------------------------------------------------------------- fragments --- */
 
 function bodyHtml(article) {
@@ -86,7 +91,7 @@ function relatedHtml(article, articles) {
   return '<section class="section more-from" aria-labelledby="related-title">' +
     '<div class="section-head"><h2 class="section-title" id="related-title">More from ' +
     escapeHtml(article.section) + '</h2><a class="section-link" href="../' +
-    escapeHtml(article.section.toLowerCase()) + '.html">All coverage</a></div>' +
+    escapeHtml(sectionRoute(article.section)) + '.html">All coverage</a></div>' +
     '<div class="grid-3">' +
     related.map(function (other) {
       return '<article class="card">' +
@@ -189,7 +194,7 @@ function page(article, articles) {
     '<div class="article-layout">' +
     '<div class="article-main">' +
     '<header class="article-head">' +
-    '<p class="kicker"><a href="../' + escapeHtml(article.section.toLowerCase()) + '.html">' +
+    '<p class="kicker"><a href="../' + escapeHtml(sectionRoute(article.section)) + '.html">' +
     escapeHtml(article.kicker) + '</a><span class="sep" aria-hidden="true"></span>' +
     '<span class="muted">' + escapeHtml(article.section) + '</span></p>' +
     opinionFlag +
@@ -253,26 +258,27 @@ function page(article, articles) {
 }
 
 function main() {
-  const articles = readJson('content/articles.json');
-  const withBody = articles.filter(function (article) {
-    return Array.isArray(article.body) && article.body.length;
+  const articles = readJson('content/articles.json').map(function (article) {
+    const copy = Object.assign({}, article);
+    if (!copy.url || copy.url === 'article.html') {
+      copy.url = 'articles/' + copy.slug + '.html';
+    }
+    if (!Array.isArray(copy.body) || !copy.body.length) {
+      copy.body = [copy.dek];
+    }
+    return copy;
   });
-
-  if (!withBody.length) {
-    console.log('  \u00b7 No articles carry a body \u2014 nothing to generate.');
-    return;
-  }
 
   fs.mkdirSync(path.join(ROOT, 'articles'), { recursive: true });
 
-  withBody.forEach(function (article) {
+  articles.forEach(function (article) {
     const target = path.join(ROOT, 'articles', article.slug + '.html');
     fs.writeFileSync(target, page(article, articles), 'utf8');
     console.log('    articles/' + article.slug + '.html');
   });
 
-  console.log('  \u2713 Generated ' + withBody.length + ' article page' +
-    (withBody.length === 1 ? '' : 's') + '\n');
+  console.log('  \u2713 Generated ' + articles.length + ' article page' +
+    (articles.length === 1 ? '' : 's') + '\n');
 }
 
 main();

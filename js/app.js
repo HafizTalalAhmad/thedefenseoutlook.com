@@ -141,7 +141,8 @@
   function goToSearch(query) {
     var q = String(query || '').trim();
     if (!q) return false;
-    window.location.href = 'search.html?q=' + encodeURIComponent(q);
+    var base = window.location.pathname.indexOf('/articles/') !== -1 ? '../' : '';
+    window.location.href = base + 'search.html?q=' + encodeURIComponent(q);
     return true;
   }
 
@@ -443,7 +444,8 @@
   /* Load the page-completion helpers on every page that includes app.js. */
   if (!document.querySelector('script[src="js/completions.js"]')) {
     var completionScript = document.createElement('script');
-    completionScript.src = 'js/completions.js';
+    var base = window.location.pathname.indexOf('/articles/') !== -1 ? '../' : '';
+    completionScript.src = base + 'js/completions.js';
     document.body.appendChild(completionScript);
   }
 })();

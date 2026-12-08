@@ -606,6 +606,102 @@ function buildSitemap(articles) {
 
 /* --------------------------------------------------------------------- run */
 
+function normalizeArticleLinks(articles) {
+  const utilityRoutes = {
+    'Sign in': 'signin.html',
+    'About': 'about.html',
+    'Our journalists': 'author.html',
+    'Careers': 'careers.html',
+    'Advertise': 'advertise.html',
+    'Editorial standards': 'editorial-standards.html',
+    'Corrections policy': 'corrections.html',
+    'Sources & methods': 'sources.html',
+    'Tip line': 'tipline.html',
+    'Terms of service': 'terms.html',
+    'Privacy': 'privacy.html',
+    'Cookie settings': 'cookies.html',
+    'Accessibility': 'accessibility.html',
+    'Contact': 'contact.html'
+  };
+
+  const htmlFiles = [];
+
+  function walk(directory) {
+    fs.readdirSync(directory, { withFileTypes: true }).forEach(function (entry) {
+      if (entry.name === '.git' || entry.name === 'node_modules') return;
+      const target = path.join(directory, entry.name);
+      if (entry.isDirectory()) walk(target);
+      else if (entry.name.endsWith('.html')) htmlFiles.push(target);
+    });
+  }
+
+  walk(ROOT);
+
+  htmlFiles.forEach(function (file) {
+    let html = fs.readFileSync(file, 'utf8');
+    let changed = false;
+    const relRoot = path.relative(path.dirname(file), ROOT).replace(/\\/g, '/');
+    const rootPrefix = relRoot && relRoot !== '.' ? relRoot + '/' : '';
+
+    html = html.replace(/<a\b([^>]*)href="#"([^>]*)>([\s\S]*?)<\/a>/g, function (full, before, after, inner) {
+      const label = inner.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+      const aria = (before + after).match(/aria-label="([^"]+)"/);
+      const ariaLabel = aria ? aria[1] : '';
+      let destination = utilityRoutes[label] || utilityRoutes[ariaLabel];
+
+      if (!destination && /\btag\b/.test(before + after) && label) {
+        destination = 'search.html?q=' + encodeURIComponent(label);
+      }
+      if (!destination && ariaLabel === 'Marcus Hale on X') {
+        destination = 'search.html?q=Marcus%20Hale';
+      }
+      if (!destination) return full;
+
+      return '<a' + before + 'href="' + rootPrefix + destination + '"' + after + '>' + inner + '</a>';
+    });
+
+    articles.forEach(function (article) {
+      if (!article.url || article.url === 'article.html') return;
+      const plainTitle = String(article.title).replace(/&/g, '&amp;');
+      if (html.indexOf(plainTitle) === -1) return;
+
+      const relUrl = path.relative(path.dirname(file), path.join(ROOT, article.url))
+        .replace(/\\/g, '/');
+
+      html = html.replace(
+        new RegExp('(<a\\b[^>]*\\bhref=")article\\.html("[^>]*>\\s*(?:<[^>]+>)*\\s*' +
+          escapeRegExp(plainTitle) + '[\\s\\S]*?<\\/a>)', 'g'),
+        '$1' + relUrl + '$2'
+      );
+
+      html = html.replace(
+        new RegExp('(<a\\b[^>]*\\bhref=")article\\.html("[^>]*>[^<]*' +
+          escapeRegExp(plainTitle) + '[^<]*</a>)', 'g'),
+        '$1' + relUrl + '$2'
+      );
+
+      html = html.replace(/<article\b[^>]*>[\s\S]*?<\/article>/g, function (block) {
+        const text = block
+          .replace(/<[^>]*>/g, ' ')
+          .replace(/&amp;/g, '&')
+          .replace(/\s+/g, ' ');
+        if (text.indexOf(article.title) === -1) return block;
+        const rewritten = block.replace(/href="article\.html"/g, 'href="' + relUrl + '"');
+        if (rewritten !== block) changed = true;
+        return rewritten;
+      });
+    });
+
+    if (html !== fs.readFileSync(file, 'utf8')) {
+      fs.writeFileSync(file, html, 'utf8');
+    }
+  });
+}
+
+function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 function main() {
   const articles = readJson('content/articles.json');
   const sections = readJson('content/sections.json');
@@ -620,13 +716,19 @@ function main() {
 
   SECTIONS = sections;
 
-  const sectionPages = buildSections(articles);
+  const routedArticles = articles.map(function (article) {
+    if (article.url && article.url !== 'article.html') return article;
+    return Object.assign({}, article, { url: 'articles/' + article.slug + '.html' });
+  });
+
+  const sectionPages = buildSections(routedArticles);
   const feeds = [
-    buildSearchIndex(articles),
-    buildRss(articles),
-    buildSitemap(articles)
+    buildSearchIndex(routedArticles),
+    buildRss(routedArticles),
+    buildSitemap(routedArticles)
   ];
   const chrome = buildChrome();
+  normalizeArticleLinks(routedArticles);
 
   console.log('\n  \u2713 Built ' + articles.length + ' articles across ' + sections.length + ' sections\n');
 
