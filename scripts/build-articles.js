@@ -149,6 +149,7 @@ function page(article, articles) {
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Playfair+Display:wght@700;900&display=swap">\n' +
     '<link rel="stylesheet" href="../css/styles.css">\n' +
     '<link rel="stylesheet" href="../css/pages.css">\n' +
+    '<link rel="stylesheet" href="../css/home-navigation.css">\n' +
     (isOpinion ? '<link rel="stylesheet" href="../css/opinion.css">\n' : '') +
     '<script>(function(){try{var s=localStorage.getItem("tdo-theme");document.documentElement.setAttribute("data-theme",s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));}catch(e){}})();</script>\n' +
     '</head>\n' +
