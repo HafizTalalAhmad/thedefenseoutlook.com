@@ -9,6 +9,7 @@
     'opinion': 'opinion.html', 'analysis': 'analysis.html', 'culture': 'culture.html'
   };
   var currentFile = window.location.pathname.split('/').pop() || 'index.html';
+  var base = window.location.pathname.indexOf('/articles/') !== -1 ? '../' : '';
   var isHome = currentFile === 'index.html';
 
   function labelOf(element) {
@@ -36,7 +37,7 @@
       if (!link) return;
       var label = labelOf(link).toLowerCase();
       var route = routeFor(label);
-      if (route) link.setAttribute('href', route);
+      if (route) link.setAttribute('href', base + route);
       setCurrent(link);
       if (primaryLabels.indexOf(label) !== -1 && primary.length < 5) primary.push(item);
       else more.push(item);
@@ -116,7 +117,7 @@
   document.querySelectorAll('.footer-brand .footer-word').forEach(function (wordmark) {
     if (wordmark.closest('a')) return;
     var homeLink = document.createElement('a');
-    homeLink.href = 'index.html';
+    homeLink.href = base + 'index.html';
     homeLink.setAttribute('aria-label', 'The Defense Outlook home');
     wordmark.parentNode.insertBefore(homeLink, wordmark);
     homeLink.appendChild(wordmark);
@@ -143,7 +144,7 @@
 
   var articleCss = document.createElement('link');
   articleCss.rel = 'stylesheet';
-  articleCss.href = 'css/article-enhancements.css';
+  articleCss.href = base + 'css/article-enhancements.css';
   document.head.appendChild(articleCss);
 
   var publishedMeta = document.querySelector('meta[property="article:published_time"]');
@@ -212,7 +213,7 @@
     var note = document.createElement('aside');
     note.className = 'article-reporting-note';
     note.setAttribute('aria-labelledby', 'article-reporting-title');
-    note.innerHTML = '<h2 id="article-reporting-title">Reporting &amp; sourcing</h2><p>Source details are identified in the article text and figure captions. Learn how our newsroom handles evidence, attribution and corrections.</p><p class="article-reporting-note__links"><a href="sources.html">Sources &amp; methods</a><a href="editorial-standards.html">Editorial standards</a></p>';
+    note.innerHTML = '<h2 id="article-reporting-title">Reporting &amp; sourcing</h2><p>Source details are identified in the article text and figure captions. Learn how our newsroom handles evidence, attribution and corrections.</p><p class="article-reporting-note__links"><a href="' + base + 'sources.html">Sources &amp; methods</a><a href="' + base + 'editorial-standards.html">Editorial standards</a></p>';
     var tags = document.querySelector('.article-tags');
     if (tags) tags.parentNode.insertBefore(note, tags);
     else articleBody.parentNode.insertBefore(note, articleBody.nextSibling);
