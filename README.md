@@ -66,7 +66,6 @@ package.json              one script: npm run build
 
 css/styles.css            design tokens, layout, components, responsive, print
 css/pages.css             section/author/search/404/prose template components
-css/home-navigation.css   shared compact section-menu dropdown styles
 js/app.js                 theme, ticker, drawer, search, forms, progress, share
 js/completions.js         progressive enhancement for placeholder links
 js/article-enhancements.js  article reading aids

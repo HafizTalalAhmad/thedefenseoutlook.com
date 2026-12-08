@@ -149,7 +149,6 @@ function page(article, articles) {
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Playfair+Display:wght@700;900&display=swap">\n' +
     '<link rel="stylesheet" href="../css/styles.css">\n' +
     '<link rel="stylesheet" href="../css/pages.css">\n' +
-    '<link rel="stylesheet" href="../css/home-navigation.css">\n' +
     (isOpinion ? '<link rel="stylesheet" href="../css/opinion.css">\n' : '') +
     '<script>(function(){try{var s=localStorage.getItem("tdo-theme");document.documentElement.setAttribute("data-theme",s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));}catch(e){}})();</script>\n' +
     '</head>\n' +
@@ -254,7 +253,7 @@ function page(article, articles) {
     '<button class="to-top" aria-label="Back to top">' +
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>\n' +
     '<div class="toast" id="toast" role="status" aria-live="polite"></div>\n' +
-    '<script src="../js/app.js?v=4b5d9aa"></script>\n' +
+    '<script src="../js/app.js?v=article-nav-2"></script>\n' +
     '</body>\n</html>\n';
 }
 

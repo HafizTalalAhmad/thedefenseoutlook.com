@@ -445,7 +445,7 @@
   if (!document.querySelector('script[src="js/completions.js"]')) {
     var completionScript = document.createElement('script');
     var base = window.location.pathname.indexOf('/articles/') !== -1 ? '../' : '';
-    completionScript.src = base + 'js/completions.js?v=4b5d9aa';
+    completionScript.src = base + 'js/completions.js?v=article-nav-2';
     document.body.appendChild(completionScript);
   }
 })();

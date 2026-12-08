@@ -121,7 +121,7 @@
   /* Article reading aids load on the article template only. */
   if (document.querySelector('.article-body')) {
     var articleScript = document.createElement('script');
-    articleScript.src = base + 'js/article-enhancements.js?v=4b5d9aa';
+    articleScript.src = base + 'js/article-enhancements.js?v=article-nav-2';
     articleScript.defer = true;
     document.body.appendChild(articleScript);
   }
