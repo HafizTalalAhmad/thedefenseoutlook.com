@@ -80,7 +80,7 @@
   {
     "slug": "satellites-silence-space-race",
     "title": "Satellites, Silence and the New Space Race",
-    "url": "article.html",
+    "url": "articles/satellites-silence-space-race.html",
     "section": "Technology",
     "kicker": "Space",
     "dek": "Four hours of blackout over the eastern corridor exposed how much civilian life now depends on orbit.",
@@ -88,12 +88,22 @@
     "publishedAt": "2025-06-08T11:05:00Z",
     "readTime": "9 min",
     "image": "assets/img/tech.svg",
-    "keywords": "satellite orbit gps timing navigation blackout space constellation"
+    "keywords": "satellite orbit gps timing navigation blackout space constellation",
+    "body": [
+      "The first sign was not a warning. It was a queue. Automated teller machines in three cities stopped dispensing cash within eleven minutes of each other, and the technicians dispatched to fix them found nothing wrong with the machines.",
+      "What had failed was upstream. A timing signal that the machines did not know they depended on had gone quiet, and everything downstream of it had simply stopped being sure what time it was.",
+      "## The invisible utility",
+      "Satellite navigation is usually described as a mapping service. That undersells it badly. It is a clock. Financial exchanges use it to timestamp trades, power grids to sequence switching, mobile networks to coordinate handovers between towers. None of these systems advertise the dependency, and none of them have a backup.",
+      "When the signal stopped, the systems that noticed first were the ones with the tightest tolerances. The ones that noticed last were the ones nobody had thought to check.",
+      "## What the blackout taught",
+      "The outage lasted just over four hours. That is long enough to be expensive and short enough to be deniable, which is a combination that security planners find more worrying than a longer interruption would be.",
+      "It also demonstrated a coordination problem that no single operator can solve. The ground stations, the constellations and the receivers belong to different countries, different companies and different regulatory regimes. Nobody is responsible for the whole chain, which means nobody is accountable when it breaks."
+    ]
   },
   {
     "slug": "forty-years-satellite-data",
     "title": "Forty Years of Satellite Data, One Very Clear Signal",
-    "url": "article.html",
+    "url": "articles/forty-years-satellite-data.html",
     "section": "Intelligence",
     "kicker": "Open sources",
     "dek": "The archive was built to watch weather. It ended up recording something far more useful.",
@@ -101,12 +111,22 @@
     "publishedAt": "2025-06-07T08:30:00Z",
     "readTime": "7 min",
     "image": "assets/img/science.svg",
-    "keywords": "satellite archive weather data imaging intelligence history coastlines"
+    "keywords": "satellite archive weather data imaging intelligence history coastlines",
+    "body": [
+      "The programme was designed to answer a modest question: what is the weather going to do tomorrow. Nobody involved expected it to become the longest continuous visual record of the planet's surface.",
+      "But weather satellites photograph everything below them, and they have been doing it several times a day for four decades. The result is an archive that no one planned, no one curated, and no one can now replace.",
+      "## What the archive shows",
+      "The value is not in any single frame. It is in the sequence. Coastlines that recede by metres a year. Forests that thin along a road built in 1994. Airfields that grow a second runway and then, a decade later, a third.",
+      "Analysts who work with the material describe it as a form of time travel that only works backwards. You cannot see what is happening now in useful detail, but you can see exactly what was there before, which is often the more valuable question.",
+      "## The preservation problem",
+      "The archive is deteriorating faster than it is being preserved. Early frames sit on magnetic tape in facilities built for a different era, and the machines that can read them are older than the people operating them.",
+      "A programme to digitise the earliest decades is running. It is funded annually, which is to say it is funded precariously, and it is the kind of work that becomes urgent only after it has become impossible."
+    ]
   },
   {
     "slug": "emergency-talks-corridor",
     "title": "Emergency Talks Resume as the Northern Corridor Reopens",
-    "url": "article.html",
+    "url": "articles/emergency-talks-corridor.html",
     "section": "World",
     "kicker": "Diplomacy",
     "dek": "Monitors verified the first crossings before dawn, but the underlying dispute over transit rights remains exactly where it was.",
@@ -114,7 +134,18 @@
     "publishedAt": "2025-06-10T05:10:00Z",
     "readTime": "7 min",
     "image": "assets/img/world.svg",
-    "keywords": "corridor ceasefire monitors convoys border transit rights"
+    "keywords": "corridor ceasefire monitors convoys border transit rights",
+    "body": [
+      "The first convoy crossed at 05:20, eleven minutes after the monitors confirmed the route was clear. By noon, forty-three vehicles had passed in each direction, which is roughly a quarter of the pre-closure volume and, for the people who depend on the route, a great deal more than zero.",
+      "The reopening is the first tangible result of three weeks of talks that both sides have described as difficult and neither has described as concluded.",
+      "## What was agreed",
+      "The deal is narrow. A monitoring mission with a mandate to verify crossings, a hotline between the two border posts, and a commitment to meet again within thirty days. It does not resolve the underlying question of who controls the corridor, which is the question that closed it in the first place.",
+      "## What was not",
+      "Transit rights remain unresolved. Tariffs remain unresolved. The status of the crossing during a dispute — the precise circumstance that produced this one — remains unresolved.",
+      "A regional analyst put it plainly: the two sides have agreed to keep talking, which is better than not talking, and considerably worse than an agreement.",
+      "## The risk ahead",
+      "The corridor's value is that it is predictable. Every day it stays open without incident restores a little of that predictability, and every incident removes more of it than the preceding quiet restored."
+    ]
   },
   {
     "slug": "small-state-leverage",
@@ -145,7 +176,7 @@
   {
     "slug": "budget-vote-four-years",
     "title": "The Budget Vote That Will Decide the Next Four Years",
-    "url": "article.html",
+    "url": "articles/budget-vote-four-years.html",
     "section": "Politics",
     "kicker": "Legislature",
     "dek": "Committee cleared the procurement line by a single vote. The floor fight starts Thursday, and the whips are not confident.",
@@ -153,7 +184,19 @@
     "publishedAt": "2025-06-09T09:45:00Z",
     "readTime": "6 min",
     "image": "assets/img/politics.svg",
-    "keywords": "budget vote committee procurement legislature whips floor fight"
+    "keywords": "budget vote committee procurement legislature whips floor fight",
+    "body": [
+      "The vote was 11 to 10, and it took four hours. By the end, two members who had been expected to abstain had voted, in opposite directions, and a third had left the room and returned in time to be recorded.",
+      "What cleared was the procurement line — the single largest discretionary item in the budget, and the one that determines what the armed forces can buy for the next four years.",
+      "## Why one vote matters",
+      "Committee margins are not symbolic. A line that survives by a single vote reaches the floor without a mandate, which means it can be amended, delayed or stripped without anyone having to argue against the underlying policy.",
+      "The whips know this. Three of them, asked separately about Thursday, gave answers that differed only in how they phrased the uncertainty.",
+      "## The arithmetic on the floor",
+      "The majority is narrow enough that a handful of absences changes the outcome, and the calendar is unhelpful. Two members are overseas, one is recovering from surgery, and a fourth has not declared a position on this line in any of the last three cycles.",
+      "## What the line contains",
+      "The procurement line is not a single purchase. It is an authorisation ceiling, and within it sit dozens of programmes with different constituencies, different timelines and different levels of political protection.",
+      "That structure is why the vote is hard. Voting against the line is voting against all of it at once, and voting for it is voting for the parts you would rather not defend."
+    ]
   },
   {
     "slug": "continuing-resolution-shipyard",
@@ -197,7 +240,7 @@
   {
     "slug": "shipyard-cannot-hire",
     "title": "The Shipyard That Cannot Hire Fast Enough",
-    "url": "article.html",
+    "url": "articles/shipyard-cannot-hire.html",
     "section": "Defense",
     "kicker": "Shipyards",
     "dek": "Four thousand welders short. Nine hundred applicants. The arithmetic of a submarine program that cannot find the people to build it.",
@@ -205,7 +248,16 @@
     "publishedAt": "2025-06-08T13:15:00Z",
     "readTime": "5 min",
     "image": "assets/img/business.svg",
-    "keywords": "shipyard welders submarine hiring workforce manufacturing labor"
+    "keywords": "shipyard welders submarine hiring workforce manufacturing labor",
+    "body": [
+      "The recruitment campaign ran for six weeks across four states and produced nine hundred applications for four thousand vacancies. The yard's human resources director described the result as better than expected, which is a statement about expectations rather than about the result.",
+      "The shortfall is not a pay problem, or not only a pay problem. Welding is a skill that takes eighteen months to teach and a decade to master, and the people who can do it to submarine standard are a small population that every yard in the country is currently trying to hire from.",
+      "## The training pipeline",
+      "The yard runs its own school. It takes forty candidates a quarter, of whom roughly two-thirds complete the course, and it loses a further share to competitors within two years of qualification.",
+      "That produces a net gain of perhaps twenty welders a year against a requirement of four thousand. The arithmetic does not close, and no amount of recruitment advertising changes it.",
+      "## What the schedule says",
+      "The programme's delivery dates assume a workforce that does not exist. When asked about the gap, officials point to the training pipeline and to automation, both of which are real and neither of which arrives on the schedule the boats require."
+    ]
   },
   {
     "slug": "four-hours-of-silence",
