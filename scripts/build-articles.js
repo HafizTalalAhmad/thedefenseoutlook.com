@@ -9,6 +9,9 @@
  * the shared long-read template, so nothing breaks while the archive is
  * being written.
  *
+ * Opinion columns are rendered with a distinct treatment so that commentary
+ * is never mistaken for reported news.
+ *
  * Usage:  npm run build      (chained after scripts/build.js)
  */
 
@@ -57,7 +60,7 @@ function bylineInitials(name) {
 /* ------------------------------------------------------------- fragments --- */
 
 function bodyHtml(article) {
-  const paragraphs = (article.body || []).map(function (paragraph, index) {
+  const paragraphs = (article.body || []).map(function (paragraph) {
     if (typeof paragraph !== 'string') return '';
     if (paragraph.indexOf('## ') === 0) {
       return '<h2>' + escapeHtml(paragraph.slice(3)) + '</h2>';
@@ -82,7 +85,7 @@ function relatedHtml(article, articles) {
 
   return '<section class="section more-from" aria-labelledby="related-title">' +
     '<div class="section-head"><h2 class="section-title" id="related-title">More from ' +
-    escapeHtml(article.section) + '</h2><a class="section-link" href="' +
+    escapeHtml(article.section) + '</h2><a class="section-link" href="../' +
     escapeHtml(article.section.toLowerCase()) + '.html">All coverage</a></div>' +
     '<div class="grid-3">' +
     related.map(function (other) {
@@ -101,6 +104,19 @@ function relatedHtml(article, articles) {
 function page(article, articles) {
   const canonical = SITE + '/articles/' + article.slug + '.html';
   const initials = bylineInitials(article.author);
+  const isOpinion = String(article.section).toLowerCase() === 'opinion';
+  const bodyClass = isOpinion ? 'page-article is-opinion' : 'page-article';
+
+  const opinionFlag = isOpinion
+    ? '<p class="opinion-flag">Opinion</p>'
+    : '';
+
+  const opinionNote = isOpinion
+    ? '<p class="opinion-note"><strong>The views expressed are the author\u2019s own.</strong> ' +
+      'This column is commentary and does not represent the editorial position of The Defense Outlook. ' +
+      'Our reporting and our opinion are produced separately and held to different standards \u2014 ' +
+      'see our <a href="../editorial-standards.html">editorial standards</a>.</p>'
+    : '';
 
   return '<!doctype html>\n<html lang="en" data-theme="light">\n<head>\n' +
     '<meta charset="utf-8">\n' +
@@ -128,9 +144,10 @@ function page(article, articles) {
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Playfair+Display:wght@700;900&display=swap">\n' +
     '<link rel="stylesheet" href="../css/styles.css">\n' +
     '<link rel="stylesheet" href="../css/pages.css">\n' +
+    (isOpinion ? '<link rel="stylesheet" href="../css/opinion.css">\n' : '') +
     '<script>(function(){try{var s=localStorage.getItem("tdo-theme");document.documentElement.setAttribute("data-theme",s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));}catch(e){}})();</script>\n' +
     '</head>\n' +
-    '<body class="page-article">\n' +
+    '<body class="' + bodyClass + '">\n' +
     '<a class="skip-link" href="#main">Skip to main content</a>\n' +
     '<div class="progress" aria-hidden="true"><span></span></div>\n' +
     '<header class="site-header">\n' +
@@ -175,12 +192,13 @@ function page(article, articles) {
     '<p class="kicker"><a href="../' + escapeHtml(article.section.toLowerCase()) + '.html">' +
     escapeHtml(article.kicker) + '</a><span class="sep" aria-hidden="true"></span>' +
     '<span class="muted">' + escapeHtml(article.section) + '</span></p>' +
+    opinionFlag +
     '<h1 class="article-title">' + escapeHtml(article.title) + '</h1>' +
     '<p class="article-deck">' + escapeHtml(article.dek) + '</p>' +
     '<div class="article-byline">' +
     '<span class="avatar avatar-lg" aria-hidden="true">' + escapeHtml(initials) + '</span>' +
     '<div class="byline-id"><span class="byline-name">' + escapeHtml(article.author) + '</span>' +
-    '<span class="byline-role">' + escapeHtml(article.section) + ' desk</span></div>' +
+    '<span class="byline-role">' + (isOpinion ? 'Columnist' : escapeHtml(article.section) + ' desk') + '</span></div>' +
     '<span class="dot" aria-hidden="true"></span>' +
     '<span>' + escapeHtml(readableDate(article.publishedAt)) + '</span>' +
     '<span class="dot" aria-hidden="true"></span>' +
@@ -198,6 +216,7 @@ function page(article, articles) {
     '<img src="../' + escapeHtml(article.image) + '" alt="" width="1600" height="900">' +
     '<figcaption>' + escapeHtml(article.kicker) + ' \u00b7 Illustration: The Defense Outlook</figcaption></figure>\n' +
     bodyHtml(article) +
+    opinionNote +
     '<div class="article-tags"><span class="tags-label">Tags</span>' +
     String(article.keywords).split(/\s+/).filter(function (word) {
       return word.length > 4;

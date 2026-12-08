@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Opinion treatment — keeps columns visually distinct from reported news.
+   Linked only on article pages generated for the Opinion desk.
+   ========================================================================== */
+
+/* A tinted field behind the whole article, so the distinction is visible
+   before a single word is read. */
+.page-article.is-opinion {
+  background: linear-gradient(180deg, var(--accent-soft) 0%, var(--paper) 620px);
+}
+
+/* Column label above the headline. */
+.opinion-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 5px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  color: var(--accent);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.opinion-flag::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* The correspondent becomes the primary identifier, as in a signed column. */
+.page-article.is-opinion .byline-name {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.page-article.is-opinion .avatar-lg {
+  background: linear-gradient(135deg, var(--accent), #3d1f1c);
+}
+
+/* Disclaimer that travels with the piece. */
+.opinion-note {
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule-2);
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
+.opinion-note strong {
+  font-weight: 600;
+  color: var(--ink-2);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 10px;
+}
+
+/* Drop caps read as reportage; columns open flat. */
+.page-article.is-opinion .article-body > p:first-of-type::first-letter {
+  float: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+@media (max-width: 680px) {
+  .page-article.is-opinion {
+    background: linear-gradient(180deg, var(--accent-soft) 0%, var(--paper) 420px);
+  }
+}
