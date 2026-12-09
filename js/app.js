@@ -255,7 +255,7 @@
     function run() {
       var query = (searchField && searchField.value ? searchField.value : '').trim();
       var tokens = tokenize(query);
-      if (resultsTitle) resultsTitle.textContent = query ? 'Results' : 'Recent stories';
+      if (resultsTitle) resultsTitle.textContent = query ? 'Sample archive results' : 'Sample stories';
 
       var sections = [];
       index.forEach(function (article) {
@@ -344,19 +344,10 @@
   }
 
   /* Newsletter */
-  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   $$('form[data-newsletter]').forEach(function (form) {
     form.addEventListener('submit', function (event) {
       event.preventDefault();
-      var input = form.querySelector('input[type="email"]');
-      var value = input ? input.value.trim() : '';
-      if (!EMAIL.test(value)) {
-        toast('Please enter a valid email address.', true);
-        if (input) input.focus();
-        return;
-      }
-      form.reset();
-      toast('You’re on the list. See you at 6 a.m.');
+      toast('Newsletter signup is not connected. No email was sent.', true);
     });
   });
 

@@ -4,7 +4,7 @@
 /**
  * The Defense Outlook — static site build
  *
- * Two content files drive everything that is generated:
+ * Article and section files drive the archive outputs:
  *
  *   content/articles.json ──> assets/search-index.json   (client-side search)
  *                        ├──> rss.xml                    (feed)
@@ -14,6 +14,9 @@
  *                           politics.html, technology.html,
  *                           intelligence.html, opinion.html,
  *                           analysis.html, culture.html
+ *
+ * Current source-linked briefings are built separately by
+ * scripts/build-briefings.js from content/briefings.json.
  *
  * The build also normalises the shared chrome on institutional pages, so a
  * change to the masthead or footer propagates site-wide from one place.
@@ -26,7 +29,6 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://thedefenseoutlook.com';
-const RSS_LIMIT = 20;
 
 const REQUIRED = [
   'slug', 'title', 'url', 'section', 'kicker', 'dek',
@@ -95,17 +97,6 @@ function isoDate(value) {
   return d ? d.toISOString().slice(0, 10) : '';
 }
 
-function rfc822(value) {
-  const d = toDate(value);
-  if (!d) return '';
-  const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const pad = (n) => String(n).padStart(2, '0');
-  return days[d.getUTCDay()] + ', ' + pad(d.getUTCDate()) + ' ' +
-    months[d.getUTCMonth()] + ' ' + d.getUTCFullYear() + ' ' +
-    pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds()) + ' +0000';
-}
-
 function byNewest(a, b) {
   return (toDate(b.publishedAt) || 0) - (toDate(a.publishedAt) || 0);
 }
@@ -132,7 +123,7 @@ function navList(active) {
 
 function pageHead(options) {
   const title = escapeHtml(options.title);
-  const description = escapeHtml(options.description || 'Independent reporting on security, strategy and the world.');
+  const description = escapeHtml(options.description || 'Source-linked briefings on security, strategy and world affairs.');
   const canonical = SITE + '/' + options.file;
   const ogType = options.ogType || 'website';
   const extraCss = (options.extraCss || [])
@@ -176,20 +167,19 @@ function pageHeader(active) {
     '<div class="utility-bar"><div class="wrap utility-inner">' +
     '<div class="utility-left"><span id="today-date">The Defense Outlook</span>' +
     '<span class="dot-sep" aria-hidden="true">\u2022</span>' +
-    '<span class="weather">Washington <b>24\u00b0</b> Clear</span></div>' +
+    '<span>Security, strategy and world affairs</span></div>' +
     '<div class="utility-right">' +
-    '<a href="live.html">Live</a>' +
-    '<a href="index.html#newsletter">Newsletters</a>' +
+    '<a href="live.html">Briefings</a>' +
+    '<a href="index.html#newsletter">Newsletter status</a>' +
     '<a href="signin.html">Sign in</a>' +
-    '<a href="index.html#newsletter" class="btn-subscribe">Subscribe</a>' +
     '<button class="icon-btn js-theme" aria-label="Toggle dark mode">' + ICON.sun + ICON.moon + '</button>' +
     '</div></div></div>\n' +
     '<div class="wrap masthead">' +
     '<div class="mast-left"><a class="icon-btn" href="index.html" aria-label="Back to the front page">' + ICON.back + '</a></div>' +
     '<p class="brand"><a class="brand-link" href="index.html">' +
-    '<span class="brand-eyebrow">Est. 1974 \u00b7 Washington \u00b7 London \u00b7 Singapore</span>' +
+    '<span class="brand-eyebrow">Source-linked briefings</span>' +
     '<span class="brand-word">The Defense Outlook</span>' +
-    '<span class="brand-tag">Independent reporting on security, strategy and the world</span>' +
+    '<span class="brand-tag">Security, strategy and world affairs\u2014with sources linked</span>' +
     '</a></p>' +
     '<div class="mast-right"><div class="nav-search" id="nav-search">' +
     '<input type="search" id="search-input" placeholder="Search the archive" aria-label="Search the archive">' +
@@ -206,13 +196,13 @@ function pageFooter() {
     '<div class="wrap">\n' +
     '<div class="footer-grid">\n' +
     '<div class="footer-brand"><span class="footer-word">The Defense Outlook</span>' +
-    '<p>Independent reporting on security, strategy and the world since 1974. Published from Washington, London and Singapore.</p></div>' +
+    '<p>Manually curated summaries of selected security and world-affairs reporting, with links to the original publishers.</p></div>' +
     '<div class="footer-col"><h4>Sections</h4>' +
     SECTIONS.map(function (s) {
       return '<a href="' + s.slug + '.html">' + s.label + '</a>';
     }).join('') + '</div>' +
     '<div class="footer-col"><h4>Company</h4>' +
-    '<a href="about.html">About</a><a href="author.html">Our journalists</a>' +
+    '<a href="about.html">About</a><a href="author.html">Contributor profiles</a>' +
     '<a href="careers.html">Careers</a><a href="advertise.html">Advertise</a>' +
     '<a href="contact.html">Contact</a></div>' +
     '<div class="footer-col"><h4>Standards</h4>' +
@@ -229,7 +219,7 @@ function pageFooter() {
     '<span>\u00a9 <span id="year">2025</span> The Defense Outlook. All rights reserved.</span>' +
     '<span class="footer-links"><a href="rss.xml">RSS</a>' +
     '<a href="contact.html">Contact</a>' +
-    '<a href="index.html#newsletter">Newsletters</a>' +
+    '<a href="index.html#newsletter">Newsletter status</a>' +
     '<a href="search.html">Search</a></span>' +
     '</div></div></footer>\n' +
     '<button class="to-top" aria-label="Back to top">' + ICON.up + '</button>\n' +
@@ -251,7 +241,7 @@ function leadCard(article) {
     '<a class="card-media" href="' + escapeHtml(article.url) + '">' +
     '<img src="' + escapeHtml(article.image) + '" alt="" width="1600" height="900"></a>' +
     '<p class="kicker"><a href="' + escapeHtml(article.url) + '">' + escapeHtml(article.kicker) + '</a>' +
-    '<span class="sep" aria-hidden="true"></span><span class="muted">Latest</span></p>' +
+    '<span class="sep" aria-hidden="true"></span><span class="muted">Sample</span></p>' +
     '<h2 class="card-title"><a class="hl" href="' + escapeHtml(article.url) + '">' + escapeHtml(article.title) + '</a></h2>' +
     '<p class="card-summary">' + escapeHtml(article.dek) + '</p>' +
     '<p class="card-meta">' + articleMeta(article) + '</p>' +
@@ -285,18 +275,11 @@ function railItem(article, rank) {
     '</div></li>';
 }
 
-function newsletterInline(sectionTitle) {
+function newsletterInline() {
   return '<div class="newsletter-inline">' +
-    '<p class="newsletter-inline__title">The Briefing</p>' +
-    '<p class="newsletter-inline__copy">One essential national-security briefing, every weekday at 6 a.m.</p>' +
-    '<form data-newsletter novalidate>' +
-    '<label class="sr-only" for="nl-' + escapeHtml(sectionTitle) + '">Email address</label>' +
-    '<div class="form-row">' +
-    '<input id="nl-' + escapeHtml(sectionTitle) + '" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>' +
-    '<button class="btn-primary" type="submit">Subscribe</button>' +
-    '</div>' +
-    '<p class="newsletter-inline__note">Free for 30 days. Unsubscribe any time.</p>' +
-    '</form></div>';
+    '<p class="newsletter-inline__title">Email briefing</p>' +
+    '<p class="newsletter-inline__copy">Newsletter signup is not connected yet. No email addresses are collected.</p>' +
+    '<a class="section-link" href="live.html">Read source-linked briefings</a></div>';
 }
 
 /* ------------------------------------------------------ section landings --- */
@@ -332,13 +315,13 @@ function buildSections(articles) {
     const mostRead = popular.length ? popular : pool.slice(0, 4);
 
     const hero = '<section class="page-hero">' +
-      '<p class="kicker">Section</p>' +
+      '<p class="kicker">Sample archive</p>' +
       '<h1>' + escapeHtml(section.title) + '</h1>' +
+      '<p class="sample-archive-notice">The stories and contributor names on this page are fictional examples, not current reporting. See <a href="live.html">source-linked briefings</a> for current updates.</p>' +
       '<p class="page-hero__desc">' + escapeHtml(section.description) + '</p>' +
       '<div class="page-hero__meta">' +
       '<span>' + pool.length + (pool.length === 1 ? ' story' : ' stories') + '</span>' +
-      '<span>Updated hourly</span>' +
-      '<span><a class="hl" href="rss.xml">RSS feed</a></span>' +
+      '<span>Fictional samples</span>' +
       '</div></section>';
 
     const lede = '<section class="page-lede" aria-label="Lead story">' +
@@ -349,13 +332,13 @@ function buildSections(articles) {
 
     const storyList = rows.length
       ? rows.map(storyRow).join('')
-      : '<div class="section-empty"><h2>More coverage coming</h2>' +
-        '<p>This desk is building out its archive. Subscribe to The Briefing and you will get every new story the moment it publishes.</p></div>';
+      : '<div class="section-empty"><h2>Sample archive</h2>' +
+        '<p>This section has no fictional sample stories yet. Current source-linked briefings are available on the <a href="live.html">briefings page</a>.</p></div>';
 
     const main = '<section class="section-shell">' +
       '<div class="section-main">' +
       '<div class="section-head">' +
-      '<h2 class="section-title">Latest in ' + escapeHtml(section.title) + '</h2>' +
+      '<h2 class="section-title">Sample stories in ' + escapeHtml(section.title) + '</h2>' +
       '<a class="section-link" href="search.html?section=' + encodeURIComponent(section.title) + '">Search this desk</a>' +
       '</div>' + storyList +
       '<div class="more-from-section"><div class="more-from-section__head">' +
@@ -363,8 +346,8 @@ function buildSections(articles) {
       '<a class="section-link" href="search.html?section=' + encodeURIComponent(section.title) + '">Browse the archive \u2192</a>' +
       '</div></div>' +
       '</div>' +
-      '<aside class="section-rail" aria-label="Most read in ' + escapeHtml(section.title) + '">' +
-      '<div class="rail"><h2 class="rail-title">Most Read</h2><ol class="rail-list">' +
+      '<aside class="section-rail" aria-label="Sample picks in ' + escapeHtml(section.title) + '">' +
+      '<div class="rail"><h2 class="rail-title">Sample picks</h2><ol class="rail-list">' +
       mostRead.map(function (article, index) { return railItem(article, index + 1); }).join('') +
       '</ol></div>' +
       newsletterInline(section.title) +
@@ -508,59 +491,19 @@ function buildSearchIndex(articles) {
   return write('assets/search-index.json', JSON.stringify(index, null, 2) + '\n');
 }
 
-/* --------------------------------------------------------------------- rss */
-
-function buildRss(articles) {
-  const newest = articles.slice().sort(byNewest).slice(0, RSS_LIMIT);
-  const lastBuild = newest.length ? rfc822(newest[0].publishedAt) : rfc822(new Date().toISOString());
-
-  const items = newest.map(function (article) {
-    const link = SITE + '/' + article.url;
-    return [
-      '    <item>',
-      '      <title>' + escapeXml(article.title) + '</title>',
-      '      <link>' + escapeXml(link) + '</link>',
-      '      <guid isPermaLink="false">' + escapeXml(article.slug) + '</guid>',
-      '      <pubDate>' + escapeXml(rfc822(article.publishedAt)) + '</pubDate>',
-      '      <description>' + escapeXml(article.dek) + '</description>',
-      '      <category>' + escapeXml(article.section) + '</category>',
-      '    </item>'
-    ].join('\n');
-  }).join('\n\n');
-
-  const xml = [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
-    '  <channel>',
-    '    <title>The Defense Outlook</title>',
-    '    <link>' + SITE + '/</link>',
-    '    <description>Independent reporting on security, strategy and the world.</description>',
-    '    <language>en-us</language>',
-    '    <lastBuildDate>' + lastBuild + '</lastBuildDate>',
-    '    <atom:link href="' + SITE + '/rss.xml" rel="self" type="application/rss+xml"/>',
-    '',
-    items,
-    '  </channel>',
-    '</rss>',
-    ''
-  ].join('\n');
-
-  return write('rss.xml', xml);
-}
-
 /* ----------------------------------------------------------------- sitemap */
 
 function buildSitemap(articles) {
   const entries = [
-    { loc: SITE + '/', priority: '1.0', changefreq: 'hourly' }
+    { loc: SITE + '/', priority: '1.0', changefreq: 'daily' }
   ];
 
   SECTIONS.forEach(function (section) {
-    entries.push({ loc: SITE + '/' + section.slug + '.html', priority: '0.9', changefreq: 'hourly' });
+    entries.push({ loc: SITE + '/' + section.slug + '.html', priority: '0.9', changefreq: 'monthly' });
   });
 
   [
-    ['live.html', '0.8', 'always'],
+    ['live.html', '0.8', 'daily'],
     ['author.html', '0.5', 'weekly'],
     ['about.html', '0.4', 'monthly'],
     ['careers.html', '0.4', 'monthly'],
@@ -610,6 +553,7 @@ function normalizeArticleLinks(articles) {
   const utilityRoutes = {
     'Sign in': 'signin.html',
     'About': 'about.html',
+    'Contributor profiles': 'author.html',
     'Our journalists': 'author.html',
     'Careers': 'careers.html',
     'Advertise': 'advertise.html',
@@ -692,6 +636,26 @@ function normalizeArticleLinks(articles) {
       });
     });
 
+    html = html.replace(/<a\b([^>]*)href="article\.html"([^>]*)>([\s\S]*?)<\/a>/g, function (full, before, after, inner, offset, source) {
+      let label = inner.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+
+      if (!label) {
+        const articleStart = source.lastIndexOf('<article', offset);
+        const articleEnd = source.indexOf('</article>', offset);
+        if (articleStart !== -1 && articleEnd !== -1) {
+          const block = source.slice(articleStart, articleEnd);
+          const heading = block.match(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/i);
+          if (heading) {
+            label = heading[1].replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+          }
+        }
+      }
+
+      if (!label) return full;
+      return '<a' + before + 'href="' + rootPrefix + 'search.html?q=' +
+        encodeURIComponent(label) + '"' + after + '>' + inner + '</a>';
+    });
+
     if (html !== fs.readFileSync(file, 'utf8')) {
       fs.writeFileSync(file, html, 'utf8');
     }
@@ -724,7 +688,6 @@ function main() {
   const sectionPages = buildSections(routedArticles);
   const feeds = [
     buildSearchIndex(routedArticles),
-    buildRss(routedArticles),
     buildSitemap(routedArticles)
   ];
   const chrome = buildChrome();

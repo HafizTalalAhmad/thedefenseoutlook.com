@@ -4,24 +4,27 @@ An editorial-grade news website — 25 pages covering a front page, eight sectio
 
 **Live at https://thedefenseoutlook.com** (GitHub Pages, custom domain).
 
-## Publishing a story
+## Updating site content
 
-All article metadata lives in **`content/articles.json`**. Add an entry, push to `main`, and the site rebuilds itself.
+Current source-linked briefings live in **`content/briefings.json`**. Each item is a manually written summary with a review timestamp and an outbound link to an approved publisher. Briefings are not imported automatically; check the linked source and update the review timestamp when editing one.
 
-A GitHub Action (`.github/workflows/build.yml`) runs on every push that touches `content/` or `scripts/`. It executes the build, then commits the three generated files back to the branch:
+The entries in **`content/articles.json`** are fictional sample stories retained for the site's layout and archive. They must remain labeled as samples and are not included in the live briefings or RSS feed.
+
+A GitHub Action (`.github/workflows/build.yml`) runs when `content/`, `scripts/`, `package.json`, or the workflow changes. It executes the build and commits generated pages and feeds back to the branch:
 
 | Output | Consumed by |
 | --- | --- |
 | `assets/search-index.json` | Client-side search (`search.html`) |
-| `rss.xml` | Feed readers |
+| `live.html`, `index.html` | Manually curated briefings |
+| `rss.xml` | Feed readers; contains source-linked briefings, not sample stories |
 | `sitemap.xml` | Crawlers |
 
-To run it by hand instead, use **Actions → Build site → Run workflow**.
+To run it by hand instead, use `npm run build` or **Actions → Build site → Run workflow**. The build does not fetch or update news; the summaries require manual review.
 
 ### Local development
 
 ```bash
-npm run build      # regenerate the three feeds
+npm run build      # regenerate pages, search index, RSS, and sitemap
 python3 -m http.server 8080
 ```
 
@@ -31,12 +34,14 @@ Opening `index.html` directly from disk works for reading, but search needs a se
 
 ### What the build validates
 
-The build refuses to write anything if the content file is invalid. It checks for:
+Each build step validates its source content before generating the corresponding output. The fictional article archive is checked for:
 
 - Missing required fields (`slug`, `title`, `url`, `section`, `kicker`, `dek`, `author`, `publishedAt`, `readTime`, `image`, `keywords`)
 - Duplicate slugs
 - Malformed `publishedAt` dates
 - Image paths that do not exist on disk
+
+For current briefings, it checks required fields, unique URL-safe slugs, valid review timestamps, and HTTPS source links on the approved publisher-host allowlist.
 
 Errors are reported with the article index and slug, so a typo is a one-line fix.
 
@@ -44,12 +49,12 @@ Errors are reported with the article index and slug, so a typo is a one-line fix
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Front page: lede, most-read rail, top stories, live feed, opinion, section splits, newsletter |
+| `index.html` | Front page: source-linked briefings followed by the fictional sample archive |
 | `world.html` `defense.html` `politics.html` `technology.html` `intelligence.html` `opinion.html` `analysis.html` `culture.html` | Section landings: hero, lead story, sidebar, story rows, pagination |
 | `article.html` | Long read: reading progress, drop cap, pull quote, sticky rail, inline charts |
 | `author.html` | Correspondent profile: bio, stats, article rows |
 | `search.html` | Archive search with scored ranking and section filters (`noindex`) |
-| `live.html` | Live coverage index |
+| `live.html` | Manually curated, source-linked briefings; not a real-time feed |
 | `about.html` `careers.html` `advertise.html` `contact.html` | Company pages |
 | `editorial-standards.html` `corrections.html` `sources.html` `tipline.html` | Standards and accountability |
 | `terms.html` `privacy.html` `cookies.html` `accessibility.html` | Legal |
@@ -59,8 +64,10 @@ Errors are reported with the article index and slug, so a typo is a one-line fix
 ## Structure
 
 ```
-content/articles.json     single source of truth for article metadata
-scripts/build.js          generates search index, RSS and sitemap
+content/articles.json     fictional sample-article metadata
+content/briefings.json    manually curated, source-linked news summaries
+scripts/build.js          generates sample sections, search index and sitemap
+scripts/build-briefings.js generates homepage/live briefings and RSS
 .github/workflows/build.yml   runs the build on push
 package.json              one script: npm run build
 
@@ -100,4 +107,4 @@ Copy an existing section landing such as `defense.html`, change the page hero an
 
 ## Notes on the content
 
-All copy, headlines and named people are fictional and written for this demo. No real officials are quoted. Charts are illustrative SVG, not real data.
+Article archive copy, sample headlines, named contributors, charts and graphics are fictional and are labeled as examples. The briefings are original summaries of real publisher reporting, with outbound citations; allegations are attributed and are not presented as findings of guilt. There is no licensed feed/API integration or newsletter service, and the site does not collect email addresses.

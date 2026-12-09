@@ -159,11 +159,10 @@ function page(article, articles) {
     '<div class="utility-bar"><div class="wrap utility-inner">' +
     '<div class="utility-left"><span id="today-date">The Defense Outlook</span>' +
     '<span class="dot-sep" aria-hidden="true">\u2022</span>' +
-    '<span class="weather">Washington <b>24\u00b0</b> Clear</span></div>' +
-    '<div class="utility-right"><a href="../live.html">Live</a>' +
-    '<a href="../index.html#newsletter">Newsletters</a>' +
+    '<span>Security, strategy and world affairs</span></div>' +
+    '<div class="utility-right"><a href="../live.html">Briefings</a>' +
+    '<a href="../index.html#newsletter">Newsletter status</a>' +
     '<a href="../signin.html">Sign in</a>' +
-    '<a href="../index.html#newsletter" class="btn-subscribe">Subscribe</a>' +
     '<button class="icon-btn js-theme" aria-label="Toggle dark mode">' +
     '<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>' +
     '<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 6.6 6.6 0 0 0 20 14.5z"/></svg>' +
@@ -172,9 +171,9 @@ function page(article, articles) {
     '<div class="mast-left"><a class="icon-btn" href="../index.html" aria-label="Back to the front page">' +
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></a></div>' +
     '<p class="brand"><a class="brand-link" href="../index.html">' +
-    '<span class="brand-eyebrow">Est. 1974 \u00b7 Washington \u00b7 London \u00b7 Singapore</span>' +
+    '<span class="brand-eyebrow">Fictional sample archive</span>' +
     '<span class="brand-word">The Defense Outlook</span>' +
-    '<span class="brand-tag">Independent reporting on security, strategy and the world</span>' +
+    '<span class="brand-tag">Illustrative stories, not current reporting</span>' +
     '</a></p>' +
     '<div class="mast-right"><a class="icon-btn" href="../search.html" aria-label="Search the archive">' +
     '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg></a></div></div>\n' +
@@ -191,6 +190,7 @@ function page(article, articles) {
     '</ul></div></nav>\n' +
     '</header>\n' +
     '<main id="main" class="wrap">\n' +
+    '<aside class="sample-archive-notice" role="note"><strong>Fictional sample article.</strong> This story and its named contributors are illustrative examples, not current reporting. See <a href="../live.html">source-linked briefings</a> for current updates.</aside>' +
     '<div class="article-layout">' +
     '<div class="article-main">' +
     '<header class="article-head">' +
@@ -231,7 +231,7 @@ function page(article, articles) {
     }).join('') + '</div>' +
     '</div>' +
     '<aside class="article-rail">' +
-    '<div class="rail-block"><h2 class="rail-title">Most Read</h2><ol class="rail-list">' +
+    '<div class="rail-block"><h2 class="rail-title">Sample picks</h2><ol class="rail-list">' +
     articles.slice().sort(function (a, b) {
       return new Date(b.publishedAt) - new Date(a.publishedAt);
     }).filter(function (other) { return other.slug !== article.slug; })

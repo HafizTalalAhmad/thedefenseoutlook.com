@@ -19,14 +19,16 @@
   };
 
   var utilityRoutes = {
-    'About': 'about.html', 'Our journalists': 'author.html', 'Careers': 'careers.html',
+    'About': 'about.html', 'Contributor profiles': 'author.html',
+    'Our journalists': 'author.html', 'Careers': 'careers.html',
     'Marcus Hale on X': 'search.html?q=Marcus%20Hale',
     'Advertise': 'advertise.html', 'Editorial standards': 'editorial-standards.html',
     'Corrections policy': 'corrections.html', 'Corrections': 'corrections.html',
     'Sources & methods': 'sources.html', 'Tip line': 'tipline.html', 'Send a tip': 'tipline.html',
     'Terms of service': 'terms.html', 'Terms': 'terms.html', 'Privacy': 'privacy.html',
     'Cookie settings': 'cookies.html', 'Accessibility': 'accessibility.html',
-    'Contact': 'contact.html', 'Sign in': 'signin.html', 'Live updates': 'live.html'
+    'Contact': 'contact.html', 'Sign in': 'signin.html',
+    'Briefings': 'live.html', 'Live updates': 'live.html'
   };
 
   function textOf(el) {
@@ -91,7 +93,8 @@
      ----------------------------------------------------------------------- */
   (function buildContents() {
     var main = document.querySelector('main');
-    if (!main || main.querySelector('.article-row')) return;
+    if (!main || document.body.classList.contains('page-home') ||
+        main.querySelector('.article-row, .page-lede, .source-briefings, .live-briefings')) return;
 
     var headings = Array.prototype.slice.call(main.querySelectorAll('h2'))
       .filter(function (heading) { return textOf(heading).length > 0; });

@@ -9,6 +9,71 @@
 @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap");
 
 /* --------------------------------------------------------------------------
+   Source-linked briefings and sample-content notices
+   -------------------------------------------------------------------------- */
+.sample-archive-notice {
+  margin-block: 18px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.sample-archive-notice a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.briefings-note {
+  margin: 12px 0 18px;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.briefings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 30px);
+}
+.briefing-card {
+  padding: 18px 0;
+  border-top: 1px solid var(--rule-2);
+}
+.briefing-title {
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.briefing-summary {
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.briefing-meta,
+.briefing-sources {
+  margin-top: 12px;
+  color: var(--ink-3);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.briefing-sources a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.briefing-sources a:hover { color: var(--accent); }
+.live-briefings .briefing-card {
+  padding-block: 24px;
+}
+.live-briefings .briefing-title {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+/* --------------------------------------------------------------------------
    Section landing
    -------------------------------------------------------------------------- */
 .page-hero {
@@ -414,6 +479,7 @@ mark {
   .page-lede__side { padding-top: 0; }
   .author-hero { grid-template-columns: 1fr; }
   .avatar-xl { width: 76px; height: 76px; font-size: 20px; }
+  .briefings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 680px) {
@@ -424,4 +490,5 @@ mark {
   .page-hero h1 { font-size: clamp(1.9rem, 8vw, 2.6rem); }
   .search-form { flex-direction: column; }
   .search-form .btn-primary { width: 100%; }
+  .briefings-grid { grid-template-columns: 1fr; }
 }

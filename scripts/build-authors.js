@@ -106,11 +106,10 @@ function header(prefix, active) {
     '<div class="utility-bar"><div class="wrap utility-inner">' +
     '<div class="utility-left"><span id="today-date">The Defense Outlook</span>' +
     '<span class="dot-sep" aria-hidden="true">\u2022</span>' +
-    '<span class="weather">Washington <b>24\u00b0</b> Clear</span></div>' +
-    '<div class="utility-right"><a href="' + prefix + 'live.html">Live</a>' +
-    '<a href="' + prefix + 'index.html#newsletter">Newsletters</a>' +
+    '<span>Security, strategy and world affairs</span></div>' +
+    '<div class="utility-right"><a href="' + prefix + 'live.html">Briefings</a>' +
+    '<a href="' + prefix + 'index.html#newsletter">Newsletter status</a>' +
     '<a href="' + prefix + 'signin.html">Sign in</a>' +
-    '<a href="' + prefix + 'index.html#newsletter" class="btn-subscribe">Subscribe</a>' +
     '<button class="icon-btn js-theme" aria-label="Toggle dark mode">' +
     '<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>' +
     '<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 6.6 6.6 0 0 0 20 14.5z"/></svg>' +
@@ -119,9 +118,9 @@ function header(prefix, active) {
     '<div class="mast-left"><a class="icon-btn" href="' + prefix + 'index.html" aria-label="Back to the front page">' +
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></a></div>' +
     '<p class="brand"><a class="brand-link" href="' + prefix + 'index.html">' +
-    '<span class="brand-eyebrow">Est. 1974 \u00b7 Washington \u00b7 London \u00b7 Singapore</span>' +
+    '<span class="brand-eyebrow">Fictional sample archive</span>' +
     '<span class="brand-word">The Defense Outlook</span>' +
-    '<span class="brand-tag">Independent reporting on security, strategy and the world</span>' +
+    '<span class="brand-tag">Illustrative profiles, not real correspondents</span>' +
     '</a></p>' +
     '<div class="mast-right"><a class="icon-btn" href="' + prefix + 'search.html" aria-label="Search the archive">' +
     '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg></a></div></div>\n' +
@@ -134,7 +133,7 @@ function footer(prefix) {
   return '<footer class="site-footer"><div class="wrap">' +
     '<div class="footer-grid">' +
     '<div class="footer-brand"><span class="footer-word">The Defense Outlook</span>' +
-    '<p>Independent reporting on security, strategy and the world since 1974. Published from Washington, London and Singapore.</p></div>' +
+    '<p>Fictional sample contributors for the site archive. These are not real people or current reporting.</p></div>' +
     '<div class="footer-col"><h4>Sections</h4>' +
     '<a href="' + prefix + 'world.html">World</a><a href="' + prefix + 'defense.html">Defense</a>' +
     '<a href="' + prefix + 'politics.html">Politics</a><a href="' + prefix + 'technology.html">Technology</a>' +
@@ -202,21 +201,18 @@ function authorPage(author, stories) {
   });
   const since = Math.min.apply(null, years);
 
-  const title = author + ' \u2014 The Defense Outlook';
-  const description = author + ' covers the ' + desk +
-    ' desk for The Defense Outlook. ' + stories.length +
-    (stories.length === 1 ? ' story' : ' stories') + ' in the archive.';
+  const title = author + ' \u2014 Sample contributor \u2014 The Defense Outlook';
+  const description = 'Fictional sample contributor profile for ' + author +
+    ', with illustrative ' + desk.toLowerCase() + ' archive stories.';
 
   const body = '<main id="main" class="wrap">\n' +
+    '<aside class="sample-archive-notice" role="note"><strong>Fictional sample profile.</strong> Names, biographies and story listings are illustrative examples, not real correspondents or reporting. See <a href="../live.html">source-linked briefings</a> for current updates.</aside>' +
     '<section class="author-hero">' +
     '<span class="avatar avatar-xl" aria-hidden="true">' + escapeHtml(initialsText) + '</span>' +
-    '<div><p class="kicker">Correspondent</p>' +
+    '<div><p class="kicker">Sample correspondent</p>' +
     '<h1>' + escapeHtml(author) + '</h1>' +
-    '<p class="author-hero__role">' + escapeHtml(desk) + ' desk \u00b7 The Defense Outlook</p>' +
-    '<p class="author-hero__bio">' + escapeHtml(author) + ' reports on ' +
-    escapeHtml(desk.toLowerCase()) + ' for The Defense Outlook. Their work in the archive runs from ' +
-    escapeHtml(String(since)) + ' to the present, and is held to the same sourcing and ' +
-    'corrections standards as the rest of our reporting.</p>' +
+    '<p class="author-hero__role">Sample contributor \u00b7 ' + escapeHtml(desk) + '</p>' +
+    '<p class="author-hero__bio">This fictional profile and its linked stories are illustrative content for the site archive, not real reporting.</p>' +
     '</div></section>\n' +
     '<div class="author-stats">' +
     '<div class="author-stat"><span class="num">' + stories.length + '</span><span class="lbl">Stories</span></div>' +
@@ -236,8 +232,8 @@ function authorPage(author, stories) {
 }
 
 function indexPage(groups) {
-  const title = 'Our journalists \u2014 The Defense Outlook';
-  const description = 'The correspondents and columnists of The Defense Outlook, and the desks they cover.';
+  const title = 'Sample contributor profiles \u2014 The Defense Outlook';
+  const description = 'Fictional sample contributors and illustrative stories in the site archive.';
 
   const cards = groups.map(function (group) {
     const slug = slugify(group.author);
@@ -254,9 +250,10 @@ function indexPage(groups) {
   }).join('');
 
   const body = '<main id="main" class="wrap">\n' +
-    '<section class="page-hero"><p class="kicker">Newsroom</p>' +
-    '<h1>Our journalists</h1>' +
-    '<p class="page-hero__desc">Every correspondent and columnist at The Defense Outlook, the desks they cover, and the work they have published here. Reporting and opinion are produced separately and labelled accordingly.</p>' +
+    '<aside class="sample-archive-notice" role="note"><strong>Fictional sample profiles.</strong> Names, biographies and story listings are illustrative examples, not real correspondents or reporting. See <a href="live.html">source-linked briefings</a> for current updates.</aside>' +
+    '<section class="page-hero"><p class="kicker">Sample archive</p>' +
+    '<h1>Sample contributor profiles</h1>' +
+    '<p class="page-hero__desc">Illustrative correspondent and columnist profiles linked to fictional sample stories.</p>' +
     '<div class="page-hero__meta"><span>' + groups.length + ' correspondents</span>' +
     '<span><a class="hl" href="editorial-standards.html">Editorial standards</a></span></div></section>\n' +
     '<section class="section" aria-labelledby="correspondents-title">' +

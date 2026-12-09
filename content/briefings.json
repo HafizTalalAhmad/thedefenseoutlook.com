@@ -1,0 +1,41 @@
+[
+  {
+    "slug": "nvidia-server-diversion",
+    "topic": "Technology and export controls",
+    "title": "US indictment alleges Nvidia-server diversion to China",
+    "summary": "US prosecutors allege that a Chinese national working with Singapore-based Megaspeed and two server-company employees arranged to divert servers containing Nvidia chips into China. The charges remain allegations, not findings of guilt.",
+    "reviewedAt": "2026-12-08T23:00:00Z",
+    "sources": [
+      {
+        "name": "BBC News",
+        "url": "https://www.bbc.com/news/articles/cm3wg2131z7yo"
+      }
+    ]
+  },
+  {
+    "slug": "saxony-anhalt-premier",
+    "topic": "European politics",
+    "title": "AfD leader becomes premier of Saxony-Anhalt",
+    "summary": "Lawmakers in Saxony-Anhalt elected AfD leader Ulrich Siegmund as state premier, the first far-right leader of a German state government since World War Two. BBC reports he won 44 votes, including support from five lawmakers outside his party; the secret ballot does not reveal who cast those votes.",
+    "reviewedAt": "2026-12-08T23:00:00Z",
+    "sources": [
+      {
+        "name": "BBC News",
+        "url": "https://www.bbc.com/news/articles/cj5y177legd0o"
+      }
+    ]
+  },
+  {
+    "slug": "pentagon-shutdown-contingency",
+    "topic": "US and NATO",
+    "title": "Pentagon draft outlines Europe and Ukraine aid cuts if shutdown occurs",
+    "summary": "BBC reports that US Defence Secretary Pete Hegseth drafted a directive to halt support for Ukraine and redeploy some troops from Europe if a government shutdown occurs. The draft specifies neither troop numbers nor affected countries; it is a contingency, not an announced withdrawal.",
+    "reviewedAt": "2026-12-08T23:00:00Z",
+    "sources": [
+      {
+        "name": "BBC News",
+        "url": "https://www.bbc.com/news/articles/cmn503dlkgezo"
+      }
+    ]
+  }
+]
