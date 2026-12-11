@@ -7,7 +7,6 @@
  * Article and section files drive the archive outputs:
  *
  *   content/articles.json ──> assets/search-index.json   (client-side search)
- *                        ├──> rss.xml                    (feed)
  *                        └──> sitemap.xml                (crawlers)
  *
  *   content/sections.json ──> world.html, defense.html,   (section landings)
@@ -99,6 +98,16 @@ function isoDate(value) {
 
 function byNewest(a, b) {
   return (toDate(b.publishedAt) || 0) - (toDate(a.publishedAt) || 0);
+}
+
+/* Must match authorSlug() in scripts/build-articles.js and slugify() in
+   scripts/build-authors.js, so that the sitemap lists the pages those scripts
+   actually emit. */
+function authorSlug(name) {
+  return String(name)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 }
 
 /* -------------------------------------------------------- shared chrome --- */
@@ -222,8 +231,8 @@ function pageFooter() {
     '<a href="index.html#newsletter">Newsletter status</a>' +
     '<a href="search.html">Search</a></span>' +
     '</div></div></footer>\n' +
-    '<button class="to-top" aria-label="Back to top">' + ICON.up + '</button>\n' +
-    '<div class="toast" id="toast" role="status" aria-live="polite"></div>\n' +
+    '<button class="to-top" aria-label="Back to top">' + ICON.up + '</button>' +
+    '<div class="toast" id="toast" role="status" aria-live="polite"></div>' +
     '<script src="js/app.js"></script>\n' +
     '</body>\n</html>\n';
 }
@@ -521,6 +530,21 @@ function buildSitemap(articles) {
     entries.push({ loc: SITE + '/' + entry[0], priority: entry[1], changefreq: entry[2] });
   });
 
+  /* One entry per correspondent, derived from the archive so a new byline
+     reaches the sitemap without editing this file. */
+  const authors = [];
+  articles.forEach(function (article) {
+    const slug = authorSlug(article.author);
+    if (slug && authors.indexOf(slug) === -1) authors.push(slug);
+  });
+  authors.sort().forEach(function (slug) {
+    entries.push({
+      loc: SITE + '/authors/' + slug + '.html',
+      priority: '0.4',
+      changefreq: 'weekly'
+    });
+  });
+
   const seen = new Set();
   articles.slice().sort(byNewest).forEach(function (article) {
     const loc = SITE + '/' + article.url;
@@ -653,7 +677,7 @@ function normalizeArticleLinks(articles) {
 
       if (!label) return full;
       return '<a' + before + 'href="' + rootPrefix + 'search.html?q=' +
-        encodeURIComponent(label) + '"' + after + '>' + inner + '</a>';
+        encodeURIComponent(label + '"' + after + '>' + inner + '</a>');
     });
 
     if (html !== fs.readFileSync(file, 'utf8')) {
