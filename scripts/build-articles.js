@@ -57,6 +57,15 @@ function bylineInitials(name) {
     .join('');
 }
 
+/* Must match slugify() in scripts/build-authors.js so that byline links
+   resolve to the pages that script emits. */
+function authorSlug(name) {
+  return String(name)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
 function sectionRoute(section) {
   var value = String(section).toLowerCase();
   return value === 'strategy' ? 'analysis' : value;
@@ -109,6 +118,7 @@ function relatedHtml(article, articles) {
 function page(article, articles) {
   const canonical = SITE + '/articles/' + article.slug + '.html';
   const initials = bylineInitials(article.author);
+  const authorUrl = '../authors/' + authorSlug(article.author) + '.html';
   const isOpinion = String(article.section).toLowerCase() === 'opinion';
   const bodyClass = isOpinion ? 'page-article is-opinion' : 'page-article';
 
@@ -202,7 +212,8 @@ function page(article, articles) {
     '<p class="article-deck">' + escapeHtml(article.dek) + '</p>' +
     '<div class="article-byline">' +
     '<span class="avatar avatar-lg" aria-hidden="true">' + escapeHtml(initials) + '</span>' +
-    '<div class="byline-id"><span class="byline-name">' + escapeHtml(article.author) + '</span>' +
+    '<div class="byline-id"><span class="byline-name"><a class="hl" href="' +
+    escapeHtml(authorUrl) + '">' + escapeHtml(article.author) + '</a></span>' +
     '<span class="byline-role">' + (isOpinion ? 'Columnist' : escapeHtml(article.section) + ' desk') + '</span></div>' +
     '<span class="dot" aria-hidden="true"></span>' +
     '<span>' + escapeHtml(readableDate(article.publishedAt)) + '</span>' +
