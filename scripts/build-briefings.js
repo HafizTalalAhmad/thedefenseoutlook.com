@@ -53,6 +53,11 @@ function escapeXml(value) {
     .replace(/'/g, '&apos;');
 }
 
+function isoDate(value) {
+  const d = new Date(value);
+  return isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10);
+}
+
 function validate(briefings) {
   const errors = [];
   const slugs = new Set();
@@ -162,6 +167,54 @@ function tickerItems(briefings) {
   }).join('\n');
 }
 
+/* ---------------------------------------------------------- search index --- */
+
+/*
+ * Appends briefings to the search index written by scripts/build.js.
+ * Briefings go first so that current, source-linked content outranks the
+ * fictional sample archive. Re-running this script is idempotent: previous
+ * briefing entries are removed before the new ones are written.
+ */
+function buildSearchIndex(briefings) {
+  const target = path.join(ROOT, 'assets/search-index.json');
+
+  let existing = [];
+  try {
+    existing = JSON.parse(fs.readFileSync(target, 'utf8'));
+  } catch (err) {
+    existing = [];
+  }
+  if (!Array.isArray(existing)) existing = [];
+
+  const retained = existing.filter(function (item) {
+    return item && item.kind !== 'briefing';
+  });
+
+  const entries = briefings.map(function (briefing) {
+    return {
+      title: briefing.title,
+      url: 'live.html#' + briefing.slug,
+      section: 'Briefings',
+      kicker: briefing.topic,
+      dek: briefing.summary,
+      author: 'The Defense Outlook',
+      date: isoDate(briefing.reviewedAt),
+      readTime: briefing.sources.map(function (source) {
+        return source.name;
+      }).join(', '),
+      image: 'assets/img/og.png',
+      keywords: [briefing.topic, briefing.title, briefing.summary].join(' '),
+      kind: 'briefing',
+      sources: briefing.sources
+    };
+  });
+
+  const merged = entries.concat(retained);
+  fs.writeFileSync(target, JSON.stringify(merged, null, 2) + '\n', 'utf8');
+
+  return merged.length;
+}
+
 function replaceMarkedRegion(source, start, end, content, file) {
   const startIndex = source.indexOf(start);
   const endIndex = source.indexOf(end);
@@ -211,7 +264,7 @@ function main() {
   const briefings = readJson('content/briefings.json');
   const errors = validate(briefings);
   if (errors.length) {
-    errors.forEach(function (error) { console.error('  ✗ ' + error); });
+    errors.forEach(function (error) { console.error('  \u2717 ' + error); });
     process.exit(1);
   }
 
@@ -243,7 +296,12 @@ function main() {
   write('index.html', indexWithTicker);
   write('live.html', liveWithBriefings);
   write('rss.xml', buildRss(briefings));
-  console.log('  ✓ Built ' + briefings.length + ' source-linked briefings, live page, and RSS feed');
+
+  const indexed = buildSearchIndex(briefings);
+
+  console.log('  \u2713 Built ' + briefings.length + ' source-linked briefings, live page, and RSS feed');
+  console.log('  \u2713 Search index now holds ' + indexed + ' entries (' +
+    briefings.length + ' briefings first)');
 }
 
 main();
