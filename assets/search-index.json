@@ -1,5 +1,62 @@
 [
   {
+    "title": "US indictment alleges Nvidia-server diversion to China",
+    "url": "live.html#nvidia-server-diversion",
+    "section": "Briefings",
+    "kicker": "Technology and export controls",
+    "dek": "US prosecutors allege that a Chinese national working with Singapore-based Megaspeed and two server-company employees arranged to divert servers containing Nvidia chips into China. The charges remain allegations, not findings of guilt.",
+    "author": "The Defense Outlook",
+    "date": "2026-12-08",
+    "readTime": "BBC News",
+    "image": "assets/img/og.png",
+    "keywords": "Technology and export controls US indictment alleges Nvidia-server diversion to China US prosecutors allege that a Chinese national working with Singapore-based Megaspeed and two server-company employees arranged to divert servers containing Nvidia chips into China. The charges remain allegations, not findings of guilt.",
+    "kind": "briefing",
+    "sources": [
+      {
+        "name": "BBC News",
+        "url": "https://www.bbc.com/news/articles/cm3wg2131z7yo"
+      }
+    ]
+  },
+  {
+    "title": "AfD leader becomes premier of Saxony-Anhalt",
+    "url": "live.html#saxony-anhalt-premier",
+    "section": "Briefings",
+    "kicker": "European politics",
+    "dek": "Lawmakers in Saxony-Anhalt elected AfD leader Ulrich Siegmund as state premier, the first far-right leader of a German state government since World War Two. BBC reports he won 44 votes, including support from five lawmakers outside his party; the secret ballot does not reveal who cast those votes.",
+    "author": "The Defense Outlook",
+    "date": "2026-12-08",
+    "readTime": "BBC News",
+    "image": "assets/img/og.png",
+    "keywords": "European politics AfD leader becomes premier of Saxony-Anhalt Lawmakers in Saxony-Anhalt elected AfD leader Ulrich Siegmund as state premier, the first far-right leader of a German state government since World War Two. BBC reports he won 44 votes, including support from five lawmakers outside his party; the secret ballot does not reveal who cast those votes.",
+    "kind": "briefing",
+    "sources": [
+      {
+        "name": "BBC News",
+        "url": "https://www.bbc.com/news/articles/cj5y177legd0o"
+      }
+    ]
+  },
+  {
+    "title": "Pentagon draft outlines Europe and Ukraine aid cuts if shutdown occurs",
+    "url": "live.html#pentagon-shutdown-contingency",
+    "section": "Briefings",
+    "kicker": "US and NATO",
+    "dek": "BBC reports that US Defence Secretary Pete Hegseth drafted a directive to halt support for Ukraine and redeploy some troops from Europe if a government shutdown occurs. The draft specifies neither troop numbers nor affected countries; it is a contingency, not an announced withdrawal.",
+    "author": "The Defense Outlook",
+    "date": "2026-12-08",
+    "readTime": "BBC News",
+    "image": "assets/img/og.png",
+    "keywords": "US and NATO Pentagon draft outlines Europe and Ukraine aid cuts if shutdown occurs BBC reports that US Defence Secretary Pete Hegseth drafted a directive to halt support for Ukraine and redeploy some troops from Europe if a government shutdown occurs. The draft specifies neither troop numbers nor affected countries; it is a contingency, not an announced withdrawal.",
+    "kind": "briefing",
+    "sources": [
+      {
+        "name": "BBC News",
+        "url": "https://www.bbc.com/news/articles/cmn503dlkgezo"
+      }
+    ]
+  },
+  {
     "title": "The Munitions Race Nobody Planned For",
     "url": "articles/munitions-race.html",
     "section": "Defense",
