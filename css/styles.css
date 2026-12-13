@@ -11,6 +11,8 @@
      7. Footer & utilities
      8. Responsive
      9. Print
+     10. Editorial accent discipline & briefing modules (appended last so
+         these overrides win the cascade without editing the rules above)
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -470,7 +472,7 @@ input { font: inherit; }
   font-size: 20px;
   font-weight: 500;
 }
-.drawer-list a::after { content: "→"; font-family: var(--sans); font-size: 14px; color: var(--ink-3); }
+.drawer-list a::after { content: "\u2192"; font-family: var(--sans); font-size: 14px; color: var(--ink-3); }
 .drawer-foot { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; }
 
 /* --------------------------------------------------------------------------
@@ -1290,4 +1292,217 @@ input { font: inherit; }
   .article-figure { break-inside: avoid; }
   .site-footer { border-top: 1px solid #000; background: #fff; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; }
+}
+
+/* ==========================================================================
+   10. Editorial accent discipline, briefing modules, reading affordances
+   Appended last so these overrides win the cascade without editing the
+   rules above.
+   ========================================================================== */
+
+/* New tokens — a later :root block simply adds to the one above. */
+:root {
+  --link: #1a5a96;
+}
+
+[data-theme="dark"] {
+  --link: #8ec5ee;
+}
+
+/* --------------------------------------------------------------------------
+   Accent discipline: crimson is reserved for breaking, live and urgent
+   signals. Section kickers and list ranks are navigation labels, not
+   urgent signals, so they go neutral.
+   -------------------------------------------------------------------------- */
+.kicker,
+.kicker a { color: var(--ink-3); }
+.kicker a:hover { color: var(--ink); }
+.rank { color: var(--ink-2); }
+
+/* --------------------------------------------------------------------------
+   Body-copy link affordance: in long-form reading, links must be visibly
+   navigable rather than styled like emphasis.
+   -------------------------------------------------------------------------- */
+.prose a,
+.article-body a,
+.sample-archive-notice a,
+.opinion-note a,
+.briefing-summary a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.prose a:hover,
+.article-body a:hover,
+.sample-archive-notice a:hover,
+.opinion-note a:hover,
+.briefing-summary a:hover { color: var(--accent); }
+
+/* --------------------------------------------------------------------------
+   Fictional sample archive notice
+   -------------------------------------------------------------------------- */
+.sample-archive-notice {
+  margin: 14px 0 0;
+  padding: 12px 16px;
+  border: 1px solid var(--rule-2);
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.section .sample-archive-notice { margin-top: 0; }
+
+/* --------------------------------------------------------------------------
+   Source-linked briefing modules
+   -------------------------------------------------------------------------- */
+.source-briefings { padding-block: clamp(24px, 3.4vw, 44px); }
+
+.briefings-note {
+  margin: -12px 0 clamp(18px, 2.4vw, 26px);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.briefings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 28px);
+}
+
+.briefing-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(16px, 2vw, 22px);
+  border: 1px solid var(--rule-2);
+  border-top: 3px solid var(--ink);
+  background: var(--surface);
+}
+
+.briefing-card .kicker { color: var(--ink-3); }
+
+.briefing-title {
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.008em;
+}
+
+.briefing-summary {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.briefing-meta {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.briefing-sources {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.briefing-sources span {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-right: 4px;
+}
+
+.briefing-sources a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-2);
+  text-underline-offset: 2px;
+}
+
+.briefing-sources a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.live-briefings .briefing-card {
+  margin-bottom: clamp(18px, 2.4vw, 28px);
+}
+
+.live-briefings .briefing-card:last-child { margin-bottom: 0; }
+
+/* --------------------------------------------------------------------------
+   Key developments — the catch-up box at the top of the live page
+   -------------------------------------------------------------------------- */
+.key-developments {
+  margin-top: clamp(18px, 2.6vw, 30px);
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid var(--rule-2);
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+}
+
+.key-developments__title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.key-developments__list { margin: 0; padding: 0; list-style: none; counter-reset: keydev; }
+
+.key-developments__list li {
+  counter-increment: keydev;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.key-developments__list li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.key-developments__list a {
+  display: block;
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.key-developments__list a:hover { color: var(--accent); }
+
+.key-developments__list a::before {
+  content: counter(keydev) ". ";
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive additions
+   -------------------------------------------------------------------------- */
+@media (max-width: 920px) {
+  .briefings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .briefings-grid { grid-template-columns: 1fr; }
+  .briefings-note { margin-top: 0; }
+  .key-developments { margin-top: 0; }
 }
