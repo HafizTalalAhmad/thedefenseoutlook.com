@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract illustration of a negotiating table with opposing delegations">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c0d12"/><stop offset="60%" stop-color="#33151d"/><stop offset="100%" stop-color="#55222c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <ellipse cx="800" cy="560" rx="420" ry="120" fill="#1c0d12" stroke="#c0492f" stroke-width="4" opacity="0.9"/>
+  <g fill="#c0492f" opacity="0.75">
+    <circle cx="470" cy="500" r="16"/><circle cx="620" cy="440" r="16" opacity="0.8"/>
+    <circle cx="780" cy="420" r="16" opacity="0.6"/>
+  </g>
+  <g fill="#f3a9c9" opacity="0.75">
+    <circle cx="1130" cy="500" r="16"/><circle cx="980" cy="440" r="16" opacity="0.8"/>
+    <circle cx="820" cy="420" r="16" opacity="0.6"/>
+  </g>
+  <g stroke="#f3a9c9" stroke-width="1.5" opacity="0.25" fill="none">
+    <path d="M200 250h1400M200 320h1400"/>
+  </g>
+  <g stroke="#c0492f" stroke-width="2" opacity="0.4" fill="none">
+    <circle cx="800" cy="560" r="520"/>
+  </g>
+</svg>

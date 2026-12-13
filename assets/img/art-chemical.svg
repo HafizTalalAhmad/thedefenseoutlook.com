@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract illustration of molecular chains and chemical bonds">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1114"/><stop offset="60%" stop-color="#16232e"/><stop offset="100%" stop-color="#24405a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#7ee2a8" stop-opacity="0.28"/><stop offset="100%" stop-color="#7ee2a8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <g stroke="#7ee2a8" stroke-opacity="0.5" stroke-width="2.5" fill="none">
+    <path d="M380 470L620 340L880 470L1140 340L1380 470"/>
+    <path d="M380 470v180M880 470v180M1140 340v-150"/>
+  </g>
+  <g fill="#7ee2a8">
+    <circle cx="380" cy="470" r="14"/><circle cx="620" cy="340" r="14"/>
+    <circle cx="880" cy="470" r="14"/><circle cx="1140" cy="340" r="14"/>
+    <circle cx="1380" cy="470" r="14"/>
+  </g>
+  <g fill="none" stroke="#7ee2a8" stroke-opacity="0.3">
+    <circle cx="380" cy="470" r="34"/><circle cx="880" cy="470" r="34"/><circle cx="1380" cy="470" r="34"/>
+  </g>
+  <g fill="#f0be62" opacity="0.6"><circle cx="620" cy="340" r="5"/><circle cx="1140" cy="340" r="5"/></g>
+</svg>

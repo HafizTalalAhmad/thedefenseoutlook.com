@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract illustration of artillery shell casings on a production line">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a0f0c"/><stop offset="60%" stop-color="#2e1710"/><stop offset="100%" stop-color="#4a2418"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0a33a"/><stop offset="100%" stop-color="#8a5a14"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <g stroke="#e0a33a" stroke-opacity="0.07" stroke-width="1"><path d="M0 180h1600M0 360h1600M0 540h1600M0 720h1600"/></g>
+  <g fill="url(#brass)" opacity="0.85">
+    <path d="M300 640V400a70 70 0 0 1 140 0v240z"/>
+    <path d="M560 640V400a70 70 0 0 1 140 0v240z" opacity="0.7"/>
+    <path d="M820 640V400a70 70 0 0 1 140 0v240z" opacity="0.5"/>
+  </g>
+  <g fill="#e0a33a" opacity="0.3">
+    <rect x="230" y="640" width="800" height="14"/>
+  </g>
+  <g stroke="#f0be62" stroke-width="2" opacity="0.55" fill="none">
+    <path d="M1180 720V240M1180 240l-90-64M1180 240l90-64M1180 420l-80-58M1180 420l80-58"/>
+  </g>
+  <g fill="#f0be62">
+    <circle cx="1180" cy="240" r="8"/><circle cx="1180" cy="420" r="8"/><circle cx="1180" cy="720" r="8"/>
+  </g>
+  <rect y="780" width="1600" height="120" fill="#1a0f0c" opacity="0.5"/>
+</svg>

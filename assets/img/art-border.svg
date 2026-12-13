@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract illustration of a boundary line with survey markers across terrain">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#04101f"/><stop offset="55%" stop-color="#082841"/><stop offset="100%" stop-color="#0e4a6b"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8fd6ff" stop-opacity="0.15"/><stop offset="50%" stop-color="#8fd6ff"/><stop offset="100%" stop-color="#8fd6ff" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <g fill="#8fd6ff" opacity="0.09">
+    <path d="M0 640c260-90 520-120 800-100s540 90 800 40v320H0z"/>
+    <path d="M0 640c260-90 520-120 800-100s540 90 800 40" fill="none" stroke="#8fd6ff" stroke-opacity="0.22"/>
+  </g>
+  <path d="M120 500c280-70 560-90 840-70s400 60 520 40" stroke="url(#line)" stroke-width="3" fill="none"/>
+  <g stroke="#8fd6ff" stroke-width="2" opacity="0.55">
+    <path d="M320 500v-120M640 468v-120M980 452v-120M1300 470v-120"/>
+  </g>
+  <g fill="#ffcf87" opacity="0.85">
+    <rect x="312" y="366" width="16" height="16"/><rect x="632" y="334" width="16" height="16"/>
+    <rect x="972" y="318" width="16" height="16"/><rect x="1292" y="336" width="16" height="16"/>
+  </g>
+  <g stroke="#8fd6ff" stroke-opacity="0.16" stroke-width="1"><path d="M0 200h1600M0 760h1600"/></g>
+</svg>

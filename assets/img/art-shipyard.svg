@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract illustration of a shipyard dry dock with crane gantry">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1a24"/><stop offset="55%" stop-color="#123246"/><stop offset="100%" stop-color="#1d5470"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9dc9ea"/><stop offset="100%" stop-color="#3a6b8c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <g fill="none" stroke="url(#steel)" stroke-width="14" opacity="0.55">
+    <path d="M180 700V260h1120v440"/>
+  </g>
+  <g fill="none" stroke="#9dc9ea" stroke-width="8" opacity="0.4">
+    <path d="M180 420h1120"/>
+  </g>
+  <path d="M760 260v140" stroke="#9dc9ea" stroke-width="6" opacity="0.5"/>
+  <g fill="#f0be62" opacity="0.75">
+    <circle cx="760" cy="410" r="12"/><circle cx="760" cy="410" r="28" fill="none" stroke="#f0be62" stroke-opacity="0.35"/>
+  </g>
+  <path d="M420 700c0-96 170-150 340-150s340 54 340 150z" fill="#0b1a24" stroke="#2f6d95" stroke-width="4" opacity="0.9"/>
+  <g stroke="#9dc9ea" stroke-width="1.5" opacity="0.28" fill="none">
+    <path d="M0 760h1600M0 820h1600"/>
+  </g>
+</svg>

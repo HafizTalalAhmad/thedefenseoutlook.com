@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract illustration of a border corridor gate opening onto a road">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a1420"/><stop offset="55%" stop-color="#102a42"/><stop offset="100%" stop-color="#174a6b"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8fd6ff" stop-opacity="0.1"/><stop offset="100%" stop-color="#8fd6ff" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <g fill="none" stroke="#8fd6ff" stroke-width="10" opacity="0.5">
+    <path d="M560 760V300h480v460"/>
+    <path d="M560 300l-60-56M1040 300l60-56"/>
+  </g>
+  <path d="M700 760V540a100 100 0 0 1 200 0v220z" fill="url(#road)"/>
+  <g stroke="#8fd6ff" stroke-width="2" opacity="0.4" stroke-dasharray="18 14">
+    <path d="M800 900V300"/>
+  </g>
+  <g fill="#ffcf87" opacity="0.8"><circle cx="800" cy="300" r="9"/></g>
+  <circle cx="800" cy="300" r="26" fill="none" stroke="#ffcf87" stroke-opacity="0.35"/>
+  <g stroke="#8fd6ff" stroke-opacity="0.2" stroke-width="1"><path d="M0 180h1600M0 820h1600"/></g>
+</svg>
