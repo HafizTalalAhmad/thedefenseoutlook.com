@@ -91,10 +91,16 @@
     if (label) el.textContent = label;
   });
 
-  /* Breaking ticker */
+  /* Breaking ticker
+     The loop works by duplicating the item list, so the clones are marked
+     aria-hidden to stop screen readers announcing every headline twice. */
   var ticker = $('#ticker-viewport');
   if (ticker && !ticker.hasAttribute('data-ready')) {
-    ticker.innerHTML = ticker.innerHTML + ticker.innerHTML;
+    Array.prototype.slice.call(ticker.children).forEach(function (item) {
+      var clone = item.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      ticker.appendChild(clone);
+    });
     ticker.setAttribute('data-ready', '');
   }
 
@@ -104,6 +110,12 @@
   var drawerClose = $('#drawer-close');
   var lastFocused = null;
 
+  function focusableInDrawer() {
+    return $$('#drawer a, #drawer button').filter(function (element) {
+      return !element.disabled && element.offsetParent !== null;
+    });
+  }
+
   function openDrawer() {
     if (!drawer) return;
     lastFocused = document.activeElement;
@@ -111,8 +123,8 @@
     drawer.setAttribute('aria-hidden', 'false');
     document.body.classList.add('is-locked');
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
-    var first = drawer.querySelector('a, button');
-    if (first) first.focus();
+    var focusable = focusableInDrawer();
+    if (focusable.length) focusable[0].focus();
   }
 
   function closeDrawer() {
@@ -123,6 +135,32 @@
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
     if (lastFocused && lastFocused.focus) lastFocused.focus();
   }
+
+  /* Keep keyboard focus cycling inside the drawer while it is open. */
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Tab' || !drawer || !drawer.classList.contains('is-open')) return;
+
+    var focusable = focusableInDrawer();
+    if (!focusable.length) return;
+
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    var active = document.activeElement;
+
+    if (focusable.indexOf(active) === -1) {
+      event.preventDefault();
+      first.focus();
+      return;
+    }
+
+    if (event.shiftKey && active === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
 
   if (menuBtn) menuBtn.addEventListener('click', openDrawer);
   if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
@@ -179,7 +217,10 @@
     }
   });
 
-  /* Search page */
+  /* Search page
+     The index holds both source-linked briefings and the fictional sample
+     archive. Briefings are written first by the build, so current content
+     naturally outranks samples at equal score. */
   var searchForm = $('#search-page-form');
   var searchField = $('#q');
   var resultsEl = $('#search-results');
@@ -255,7 +296,7 @@
     function run() {
       var query = (searchField && searchField.value ? searchField.value : '').trim();
       var tokens = tokenize(query);
-      if (resultsTitle) resultsTitle.textContent = query ? 'Sample archive results' : 'Sample stories';
+      if (resultsTitle) resultsTitle.textContent = query ? 'Results' : 'Archive';
 
       var sections = [];
       index.forEach(function (article) {
@@ -279,8 +320,8 @@
 
       if (countEl) {
         countEl.textContent = query
-          ? results.length + (results.length === 1 ? ' result' : ' results') + ' for “' + query + '”'
-          : results.length + ' stories';
+          ? results.length + (results.length === 1 ? ' result' : ' results') + ' for \u201c' + query + '\u201d'
+          : results.length + ' entries';
       }
 
       if (!results.length) {
@@ -292,15 +333,21 @@
 
       if (emptyEl) emptyEl.hidden = true;
       resultsEl.innerHTML = results.map(function (article) {
+        var isBriefing = article.kind === 'briefing';
+        var meta = isBriefing
+          ? 'Source-linked \u00b7 ' + escapeHtml(article.date) + ' \u00b7 ' + escapeHtml(article.readTime)
+          : 'By ' + escapeHtml(article.author) + ' \u00b7 ' + escapeHtml(article.date) + ' \u00b7 ' + escapeHtml(article.readTime);
+
         var title = tokens.length ? highlight(article.title, tokens) : escapeHtml(article.title);
         var dek = tokens.length ? highlight(article.dek, tokens) : escapeHtml(article.dek);
+
         return '<article class="search-result">' +
           '<a class="search-result__media" href="' + escapeHtml(article.url) + '">' +
           '<img src="' + escapeHtml(article.image) + '" alt="" loading="lazy" width="1600" height="900"></a>' +
           '<div><p class="kicker"><a href="' + escapeHtml(article.url) + '">' + escapeHtml(article.kicker) + '</a>' +
           '<span class="sep" aria-hidden="true"></span><span class="muted">' + escapeHtml(article.section) + '</span></p>' +
           '<h3><a class="hl" href="' + escapeHtml(article.url) + '">' + title + '</a></h3>' +
-          '<p>' + dek + '</p><span class="meta">By ' + escapeHtml(article.author) + ' · ' + escapeHtml(article.date) + ' · ' + escapeHtml(article.readTime) + '</span>' +
+          '<p>' + dek + '</p><span class="meta">' + meta + '</span>' +
           '</div></article>';
       }).join('');
     }
@@ -433,7 +480,7 @@
   });
 
   /* Load the page-completion helpers on every page that includes app.js. */
-  if (!document.querySelector('script[src="js/completions.js"]')) {
+  if (!document.querySelector('script[src*="js/completions.js"]')) {
     var completionScript = document.createElement('script');
     var base = window.location.pathname.indexOf('/articles/') !== -1 ? '../' : '';
     completionScript.src = base + 'js/completions.js?v=article-nav-2';
