@@ -17,8 +17,8 @@
  * Current source-linked briefings are built separately by
  * scripts/build-briefings.js from content/briefings.json.
  *
- * The build also normalises the shared chrome on institutional pages, so a
- * change to the masthead or footer propagates site-wide from one place.
+ * The archive is fictional sample material. Labelling lives in the hero
+ * kicker and metadata rather than a separate notice card.
  *
  * Usage:  npm run build      or      node scripts/build.js
  */
@@ -179,7 +179,7 @@ function pageHeader(active) {
     '<span>Security, strategy and world affairs</span></div>' +
     '<div class="utility-right">' +
     '<a href="live.html">Briefings</a>' +
-    '<a href="index.html#newsletter">Newsletter status</a>' +
+    '<a href="index.html#newsletter">Newsletter</a>' +
     '<a href="signin.html">Sign in</a>' +
     '<button class="icon-btn js-theme" aria-label="Toggle dark mode">' + ICON.sun + ICON.moon + '</button>' +
     '</div></div></div>\n' +
@@ -228,7 +228,7 @@ function pageFooter() {
     '<span>\u00a9 <span id="year">2025</span> The Defense Outlook. All rights reserved.</span>' +
     '<span class="footer-links"><a href="rss.xml">RSS</a>' +
     '<a href="contact.html">Contact</a>' +
-    '<a href="index.html#newsletter">Newsletter status</a>' +
+    '<a href="index.html#newsletter">Newsletter</a>' +
     '<a href="search.html">Search</a></span>' +
     '</div></div></footer>\n' +
     '<button class="to-top" aria-label="Back to top">' + ICON.up + '</button>' +
@@ -326,7 +326,6 @@ function buildSections(articles) {
     const hero = '<section class="page-hero">' +
       '<p class="kicker">Sample archive</p>' +
       '<h1>' + escapeHtml(section.title) + '</h1>' +
-      '<p class="sample-archive-notice">The stories and contributor names on this page are fictional examples, not current reporting. See <a href="live.html">source-linked briefings</a> for current updates.</p>' +
       '<p class="page-hero__desc">' + escapeHtml(section.description) + '</p>' +
       '<div class="page-hero__meta">' +
       '<span>' + pool.length + (pool.length === 1 ? ' story' : ' stories') + '</span>' +
