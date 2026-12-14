@@ -1,5 +1,0 @@
-  <p class="page-hero__desc">' + escapeHtml(section.description) + '</p>' +
-      '<div class="page-hero__meta">' +
-      '<span>' + pool.length + (pool.length === 1 ? ' story' : ' stories') + '</span>' +
-      '<span>Fictional samples</span>' +
-      '</div></section>';
