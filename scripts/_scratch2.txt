@@ -1,0 +1,3 @@
+  <aside class="sample-archive-notice" role="note">
+    <strong>Fictional sample archive.</strong> The stories and contributor profiles below are illustrative examples, not current reporting. For current updates, use the source-linked briefings above.
+  </aside>
