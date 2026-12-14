@@ -74,6 +74,94 @@
 }
 
 /* --------------------------------------------------------------------------
+   Homepage top story — BBC-style dominant lead.
+   The first briefing renders as the largest headline on the page; the rest
+   sit in a dense secondary rail. Grid mirrors the front-page lede so the
+   two rows read as one system.
+   -------------------------------------------------------------------------- */
+.briefings-lead-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(260px, 1fr);
+  gap: 0;
+  align-items: start;
+  padding-block: clamp(18px, 2.8vw, 36px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.briefing-lead {
+  padding-right: clamp(20px, 3vw, 44px);
+}
+
+.briefing-lead .kicker {
+  font-size: 10px;
+}
+
+.briefing-lead__title {
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.briefing-lead__summary {
+  margin-top: 14px;
+  max-width: 60ch;
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 1.5vw, 1.28rem);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.briefing-lead .briefing-meta,
+.briefing-lead .briefing-sources {
+  margin-top: 12px;
+}
+
+.briefings-rail {
+  border-left: 1px solid var(--rule);
+  padding-left: clamp(20px, 3vw, 44px);
+}
+
+.briefings-rail .rail-title {
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 2px;
+}
+
+.briefings-rail__list { list-style: none; margin: 0; padding: 0; }
+
+.briefings-rail__item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.briefings-rail__item:last-child { border-bottom: 0; }
+
+.briefings-rail__item .kicker {
+  font-size: 9px;
+  margin-bottom: 4px;
+}
+
+.briefings-rail__item h3 {
+  font-family: var(--serif);
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.briefings-rail .section-link {
+  display: inline-block;
+  margin-top: 14px;
+}
+
+.top-story .briefings-note {
+  margin: 10px 0 0;
+}
+
+/* --------------------------------------------------------------------------
    Section landing
    -------------------------------------------------------------------------- */
 .page-hero {
@@ -473,37 +561,20 @@ mark {
 
 /* --------------------------------------------------------------------------
    Homepage density — scoped to .page-home so section landings keep their
-   generous spacing. The goal is more stories in the first viewport, which
-   is how BBC, WaPo and CNN treat a front page.
+   generous spacing. The top story keeps its full size deliberately: it is
+   the element that must attract attention.
    -------------------------------------------------------------------------- */
-.page-home .source-briefings { padding-block: clamp(14px, 2vw, 24px); }
+.page-home .section { padding-block: clamp(16px, 2.4vw, 30px); }
 .page-home .section-head { margin-bottom: 14px; padding-bottom: 8px; }
-.page-home .briefings-note { margin: 0 0 12px; }
-.page-home .briefing-card { padding: 12px 0 0; gap: 4px; }
-.page-home .briefing-card .kicker { font-size: 9px; }
-.page-home .briefing-title { font-size: 1.02rem; margin-top: 5px; line-height: 1.25; }
-.page-home .briefing-summary {
-  font-size: 0.85rem;
-  line-height: 1.45;
-  margin-top: 5px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.page-home .briefing-meta { font-size: 9px; margin-top: 6px; line-height: 1.4; }
-.page-home .briefing-sources { font-size: 10.5px; margin-top: 4px; line-height: 1.4; }
-
 .page-home .lede { padding-block: clamp(12px, 1.8vw, 22px); }
 .page-home .lede-media { aspect-ratio: 16 / 10; }
 .page-home .lede-body { gap: 8px; padding-top: 10px; }
-.page-home .lede-title { font-size: clamp(1.7rem, 2.9vw, 2.65rem); }
-.page-home .deck { font-size: 1rem; line-height: 1.5; }
+.page-home .lede-title { font-size: clamp(1.55rem, 2.6vw, 2.3rem); }
+.page-home .deck { font-size: 0.98rem; line-height: 1.5; }
 .page-home .rail-title { padding-bottom: 8px; margin-bottom: 0; }
 .page-home .rail-list li { padding: 9px 0; }
 .page-home .rail-list h3 { font-size: 13.5px; line-height: 1.28; }
 .page-home .rail-list .meta { margin-top: 3px; font-size: 9.5px; }
-.page-home .section { padding-block: clamp(16px, 2.4vw, 30px); }
 
 /* --------------------------------------------------------------------------
    The Latest — compact two-column strip below the lede
@@ -549,6 +620,16 @@ mark {
   .latest-strip { grid-template-columns: 1fr; }
   .latest-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--rule); }
   .latest-item:last-child { border-bottom: 0; }
+
+  .briefings-lead-grid { grid-template-columns: 1fr; }
+  .briefing-lead { padding-right: 0; }
+  .briefings-rail {
+    border-left: 0;
+    padding-left: 0;
+    margin-top: 8px;
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+  }
 }
 
 @media (max-width: 680px) {
@@ -560,5 +641,5 @@ mark {
   .search-form { flex-direction: column; }
   .search-form .btn-primary { width: 100%; }
   .briefings-grid { grid-template-columns: 1fr; }
-  .page-home .briefing-card { padding-top: 10px; }
+  .briefing-lead__title { font-size: clamp(1.8rem, 7.5vw, 2.5rem); }
 }
