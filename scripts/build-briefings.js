@@ -138,15 +138,51 @@ function briefingCard(briefing, compact) {
     '</article>';
 }
 
+/* ------------------------------------------------------------------------
+   Homepage: BBC-style top story.
+   The first briefing becomes the dominant lead — the largest headline on
+   the page — and the remaining briefings sit in a secondary rail. This is
+   the pattern every major front page uses: one commanding story, dense
+   supporting links.
+   ------------------------------------------------------------------------ */
 function homeBriefings(briefings) {
-  return '<section class="source-briefings section" aria-labelledby="briefings-title">' +
-    '<div class="section-head"><div><p class="kicker">Manually curated</p>' +
-    '<h2 class="section-title" id="briefings-title">Current briefings</h2></div>' +
-    '<a class="section-link" href="live.html">All briefings</a></div>' +
+  const lead = briefings[0];
+  const rest = briefings.slice(1);
+
+  const leadHtml =
+    '<article class="briefing-lead" id="' + escapeHtml(lead.slug) + '">' +
+    '<p class="kicker">' + escapeHtml(lead.topic) + '</p>' +
+    '<h2 class="briefing-lead__title"><a class="hl" href="live.html#' + escapeHtml(lead.slug) + '">' +
+    escapeHtml(lead.title) + '</a></h2>' +
+    '<p class="briefing-lead__summary">' + escapeHtml(lead.summary) + '</p>' +
+    '<p class="briefing-meta">Reviewed ' + escapeHtml(reviewedLabel(lead.reviewedAt)) +
+    ' · <a class="hl" href="live.html#' + escapeHtml(lead.slug) + '">Read the briefing</a></p>' +
+    '<p class="briefing-sources"><span>Sources:</span> ' + sourceLinks(lead.sources) + '</p>' +
+    '</article>';
+
+  const railHtml = rest.map(function (briefing) {
+    return '<li class="briefings-rail__item">' +
+      '<p class="kicker">' + escapeHtml(briefing.topic) + '</p>' +
+      '<h3><a class="hl" href="live.html#' + escapeHtml(briefing.slug) + '">' +
+      escapeHtml(briefing.title) + '</a></h3>' +
+      '</li>';
+  }).join('');
+
+  const rail = rest.length
+    ? '<aside class="briefings-rail" aria-label="More briefings">' +
+      '<h2 class="rail-title">More briefings</h2>' +
+      '<ul class="briefings-rail__list">' + railHtml + '</ul>' +
+      '<a class="section-link" href="live.html">All briefings \u2192</a>' +
+      '</aside>'
+    : '';
+
+  return '<section class="source-briefings top-story" aria-label="Current source-linked briefings">' +
+    '<div class="briefings-lead-grid">' +
+    leadHtml +
+    rail +
+    '</div>' +
     '<p class="briefings-note">Original summaries with links to source reporting. Not a real-time feed.</p>' +
-    '<div class="briefings-grid">' + briefings.map(function (briefing) {
-      return briefingCard(briefing, true);
-    }).join('') + '</div></section>';
+    '</section>';
 }
 
 function liveBriefings(briefings) {
@@ -264,7 +300,7 @@ function main() {
   const briefings = readJson('content/briefings.json');
   const errors = validate(briefings);
   if (errors.length) {
-    errors.forEach(function (error) { console.error('  \u2717 ' + error); });
+    errors.forEach(function (error) { console.error('  ✗ ' + error); });
     process.exit(1);
   }
 
@@ -299,8 +335,9 @@ function main() {
 
   const indexed = buildSearchIndex(briefings);
 
-  console.log('  \u2713 Built ' + briefings.length + ' source-linked briefings, live page, and RSS feed');
-  console.log('  \u2713 Search index now holds ' + indexed + ' entries (' +
+  console.log('  ✓ Built ' + briefings.length + ' source-linked briefings, live page, and RSS feed');
+  console.log('  ✓ Homepage lead: "' + briefings[0].title + '"');
+  console.log('  ✓ Search index now holds ' + indexed + ' entries (' +
     briefings.length + ' briefings first)');
 }
 
