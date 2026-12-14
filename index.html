@@ -62,7 +62,7 @@
     </ul>
   </nav>
   <div class="drawer-foot">
-    <a href="index.html#newsletter" class="btn-primary">Newsletter status</a>
+    <a href="index.html#newsletter" class="btn-primary">Get the briefing</a>
     <button class="btn-ghost js-theme">Toggle theme</button>
   </div>
 </div>
@@ -78,7 +78,7 @@
       </div>
       <div class="utility-right">
         <a href="live.html">Briefings</a>
-        <a href="index.html#newsletter">Newsletter status</a>
+        <a href="index.html#newsletter">Newsletter</a>
         <a href="signin.html">Sign in</a>
         <button class="icon-btn js-theme" aria-label="Toggle dark mode">
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
@@ -118,7 +118,7 @@
       <ul class="nav-list">
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="world.html">World</a></li>
- <li><a href="defense.html">Defense</a></li>
+        <li><a href="defense.html">Defense</a></li>
         <li><a href="politics.html">Politics</a></li>
         <li><a href="technology.html">Technology</a></li>
         <li><a href="intelligence.html">Intelligence</a></li>
@@ -466,9 +466,17 @@
   <section class="newsletter" id="newsletter" aria-labelledby="nl-title">
     <div class="newsletter-card">
       <div>
-        <h2 id="nl-title">Email Briefing</h2>
-        <p>Newsletter delivery is not connected yet. No email addresses are collected on this site.</p>
+        <h2 id="nl-title">The Briefing</h2>
+        <p>Original summaries of selected security and world-affairs reporting, with links to the publishers. Written by us, checked against the sources.</p>
       </div>
+      <form data-newsletter novalidate>
+        <label class="sr-only" for="nl-email">Email address</label>
+        <div class="form-row">
+          <input id="nl-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          <button class="btn-primary" type="submit">Subscribe</button>
+        </div>
+        <p class="form-note">Delivery is not connected yet — submitting tells you so rather than pretending otherwise.</p>
+      </form>
     </div>
   </section>
 </main>
@@ -521,7 +529,7 @@
       <span class="footer-links">
         <a href="rss.xml">RSS</a>
         <a href="contact.html">Contact</a>
-        <a href="index.html#newsletter">Newsletter status</a>
+        <a href="index.html#newsletter">Newsletter</a>
         <a href="search.html">Search</a>
       </span>
     </div>
