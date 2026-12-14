@@ -12,6 +12,9 @@
  * Opinion columns are rendered with a distinct treatment so that commentary
  * is never mistaken for reported news.
  *
+ * The archive is fictional sample material. Labelling lives in the masthead
+ * eyebrow and brand tagline rather than a separate notice card.
+ *
  * Usage:  npm run build      (chained after scripts/build.js)
  */
 
@@ -171,7 +174,7 @@ function page(article, articles) {
     '<span class="dot-sep" aria-hidden="true">\u2022</span>' +
     '<span>Security, strategy and world affairs</span></div>' +
     '<div class="utility-right"><a href="../live.html">Briefings</a>' +
-    '<a href="../index.html#newsletter">Newsletter status</a>' +
+    '<a href="../index.html#newsletter">Newsletter</a>' +
     '<a href="../signin.html">Sign in</a>' +
     '<button class="icon-btn js-theme" aria-label="Toggle dark mode">' +
     '<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>' +
@@ -200,7 +203,6 @@ function page(article, articles) {
     '</ul></div></nav>\n' +
     '</header>\n' +
     '<main id="main" class="wrap">\n' +
-    '<aside class="sample-archive-notice" role="note"><strong>Fictional sample article.</strong> This story and its named contributors are illustrative examples, not current reporting. See <a href="../live.html">source-linked briefings</a> for current updates.</aside>' +
     '<div class="article-layout">' +
     '<div class="article-main">' +
     '<header class="article-head">' +
