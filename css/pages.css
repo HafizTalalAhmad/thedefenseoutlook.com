@@ -566,11 +566,46 @@ mark {
    -------------------------------------------------------------------------- */
 .page-home .section { padding-block: clamp(16px, 2.4vw, 30px); }
 .page-home .section-head { margin-bottom: 14px; padding-bottom: 8px; }
-.page-home .lede { padding-block: clamp(12px, 1.8vw, 22px); }
-.page-home .lede-media { aspect-ratio: 16 / 10; }
-.page-home .lede-body { gap: 8px; padding-top: 10px; }
-.page-home .lede-title { font-size: clamp(1.55rem, 2.6vw, 2.3rem); }
-.page-home .deck { font-size: 0.98rem; line-height: 1.5; }
+
+/* --------------------------------------------------------------------------
+   The river — WaPo-style front-page lead.
+   Story text on the left, large art in the centre, picks rail on the
+   right. All three zones in the first viewport, which is what gives the
+   opening its weight.
+   -------------------------------------------------------------------------- */
+.page-home .lede {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) 300px;
+  gap: clamp(20px, 2.8vw, 44px);
+  align-items: start;
+  padding-block: clamp(14px, 2vw, 26px);
+}
+
+.page-home .lede-body {
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.page-home .lede-title { font-size: clamp(1.75rem, 2.9vw, 2.7rem); }
+
+.page-home .deck {
+  font-size: 0.98rem;
+  line-height: 1.55;
+  max-width: 38ch;
+}
+
+.page-home .lede-media {
+  aspect-ratio: 3 / 2;
+}
+
+.page-home .lede .rail {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+  border-left: 1px solid var(--rule);
+  padding-left: clamp(16px, 2vw, 28px);
+}
+
 .page-home .rail-title { padding-bottom: 8px; margin-bottom: 0; }
 .page-home .rail-list li { padding: 9px 0; }
 .page-home .rail-list h3 { font-size: 13.5px; line-height: 1.28; }
@@ -611,6 +646,20 @@ mark {
 /* --------------------------------------------------------------------------
    Responsive
    -------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .page-home .lede {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+  .page-home .lede .rail {
+    grid-column: 1 / -1;
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--rule);
+    padding-top: 16px;
+    margin-top: 6px;
+  }
+}
+
 @media (max-width: 920px) {
   .page-lede { grid-template-columns: 1fr; }
   .page-lede__side { padding-top: 0; }
@@ -632,6 +681,12 @@ mark {
   }
 }
 
+@media (max-width: 760px) {
+  .page-home .lede { grid-template-columns: 1fr; }
+  .page-home .lede-media { order: -1; }
+  .page-home .lede .rail { order: 2; }
+}
+
 @media (max-width: 680px) {
   .article-row,
   .search-result { grid-template-columns: 1fr; }
@@ -642,4 +697,5 @@ mark {
   .search-form .btn-primary { width: 100%; }
   .briefings-grid { grid-template-columns: 1fr; }
   .briefing-lead__title { font-size: clamp(1.8rem, 7.5vw, 2.5rem); }
+  .page-home .lede-media { aspect-ratio: 16 / 10; }
 }
