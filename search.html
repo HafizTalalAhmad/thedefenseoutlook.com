@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Search — The Defense Outlook</title>
 <meta name="description" content="Search The Defense Outlook archive by topic, section or correspondent.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#fbfaf7">
+<meta name="theme-color" content="#0f0f0e">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,8 +17,7 @@
 (function () {
   try {
     var saved = localStorage.getItem('tdo-theme');
-    var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-theme', saved || 'dark');
   } catch (e) {}
 })();
 </script>
