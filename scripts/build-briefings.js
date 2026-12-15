@@ -141,9 +141,9 @@ function briefingCard(briefing, compact) {
 /* ------------------------------------------------------------------------
    Homepage: BBC-style top story.
    The first briefing becomes the dominant lead — the largest headline on
-   the page — and the remaining briefings sit in a secondary rail. This is
-   the pattern every major front page uses: one commanding story, dense
-   supporting links.
+   the page and the page's single h1 — and the remaining briefings sit in
+   a secondary rail. The sample-archive lede below renders as h2 so the
+   first heading in the outline is the page's primary story.
    ------------------------------------------------------------------------ */
 function homeBriefings(briefings) {
   const lead = briefings[0];
@@ -152,8 +152,8 @@ function homeBriefings(briefings) {
   const leadHtml =
     '<article class="briefing-lead" id="' + escapeHtml(lead.slug) + '">' +
     '<p class="kicker">' + escapeHtml(lead.topic) + '</p>' +
-    '<h2 class="briefing-lead__title"><a class="hl" href="live.html#' + escapeHtml(lead.slug) + '">' +
-    escapeHtml(lead.title) + '</a></h2>' +
+    '<h1 class="briefing-lead__title"><a class="hl" href="live.html#' + escapeHtml(lead.slug) + '">' +
+    escapeHtml(lead.title) + '</a></h1>' +
     '<p class="briefing-lead__summary">' + escapeHtml(lead.summary) + '</p>' +
     '<p class="briefing-meta">Reviewed ' + escapeHtml(reviewedLabel(lead.reviewedAt)) +
     ' · <a class="hl" href="live.html#' + escapeHtml(lead.slug) + '">Read the briefing</a></p>' +
@@ -336,7 +336,7 @@ function main() {
   const indexed = buildSearchIndex(briefings);
 
   console.log('  ✓ Built ' + briefings.length + ' source-linked briefings, live page, and RSS feed');
-  console.log('  ✓ Homepage lead: "' + briefings[0].title + '"');
+  console.log('  ✓ Homepage lead (h1): "' + briefings[0].title + '"');
   console.log('  ✓ Search index now holds ' + indexed + ' entries (' +
     briefings.length + ' briefings first)');
 }
