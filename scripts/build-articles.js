@@ -136,12 +136,12 @@ function page(article, articles) {
       'see our <a href="../editorial-standards.html">editorial standards</a>.</p>'
     : '';
 
-  return '<!doctype html>\n<html lang="en" data-theme="light">\n<head>\n' +
+  return '<!doctype html>\n<html lang="en" data-theme="dark">\n<head>\n' +
     '<meta charset="utf-8">\n' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
     '<title>' + escapeHtml(article.title) + ' \u2014 The Defense Outlook</title>\n' +
     '<meta name="description" content="' + escapeHtml(article.dek) + '">\n' +
-    '<meta name="theme-color" content="#fbfaf7">\n' +
+    '<meta name="theme-color" content="#0f0f0e">\n' +
     '<link rel="canonical" href="' + canonical + '">\n' +
     '<meta property="og:type" content="article">\n' +
     '<meta property="og:site_name" content="The Defense Outlook">\n' +
@@ -163,7 +163,7 @@ function page(article, articles) {
     '<link rel="stylesheet" href="../css/styles.css">\n' +
     '<link rel="stylesheet" href="../css/pages.css">\n' +
     (isOpinion ? '<link rel="stylesheet" href="../css/opinion.css">\n' : '') +
-    '<script>(function(){try{var s=localStorage.getItem("tdo-theme");document.documentElement.setAttribute("data-theme",s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));}catch(e){}})();</script>\n' +
+    '<script>(function(){try{var s=localStorage.getItem("tdo-theme");document.documentElement.setAttribute("data-theme",s||"dark");}catch(e){}})();</script>\n' +
     '</head>\n' +
     '<body class="' + bodyClass + '">\n' +
     '<a class="skip-link" href="#main">Skip to main content</a>\n' +

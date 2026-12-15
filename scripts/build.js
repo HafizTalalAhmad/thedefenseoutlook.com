@@ -139,12 +139,12 @@ function pageHead(options) {
     .map(function (href) { return '<link rel="stylesheet" href="' + href + '">'; })
     .join('\n');
 
-  return '<!doctype html>\n<html lang="en" data-theme="light">\n<head>\n' +
+  return '<!doctype html>\n<html lang="en" data-theme="dark">\n<head>\n' +
     '<meta charset="utf-8">\n' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
     '<title>' + title + '</title>\n' +
     '<meta name="description" content="' + description + '">\n' +
-    '<meta name="theme-color" content="#fbfaf7">\n' +
+    '<meta name="theme-color" content="#0f0f0e">\n' +
     '<link rel="canonical" href="' + canonical + '">\n' +
     '<meta property="og:type" content="' + ogType + '">\n' +
     '<meta property="og:site_name" content="The Defense Outlook">\n' +
@@ -165,7 +165,7 @@ function pageHead(options) {
     '<link rel="stylesheet" href="css/styles.css">\n' +
     '<link rel="stylesheet" href="css/pages.css">\n' +
     (extraCss ? extraCss + '\n' : '') +
-    '<script>(function(){try{var s=localStorage.getItem("tdo-theme");document.documentElement.setAttribute("data-theme",s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));}catch(e){}})();</script>\n' +
+    '<script>(function(){try{var s=localStorage.getItem("tdo-theme");document.documentElement.setAttribute("data-theme",s||"dark");}catch(e){}})();</script>\n' +
     '</head>\n';
 }
 

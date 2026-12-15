@@ -59,12 +59,12 @@ function byNewest(a, b) {
 
 function head(title, description, file, depth) {
   const prefix = depth ? '../' : '';
-  return '<!doctype html>\n<html lang="en" data-theme="light">\n<head>\n' +
+  return '<!doctype html>\n<html lang="en" data-theme="dark">\n<head>\n' +
     '<meta charset="utf-8">\n' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
     '<title>' + escapeHtml(title) + '</title>\n' +
     '<meta name="description" content="' + escapeHtml(description) + '">\n' +
-    '<meta name="theme-color" content="#fbfaf7">\n' +
+    '<meta name="theme-color" content="#0f0f0e">\n' +
     '<link rel="canonical" href="' + SITE + '/' + file + '">\n' +
     '<meta property="og:type" content="profile">\n' +
     '<meta property="og:site_name" content="The Defense Outlook">\n' +
@@ -83,7 +83,7 @@ function head(title, description, file, depth) {
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Playfair+Display:wght@700;900&display=swap">\n' +
     '<link rel="stylesheet" href="' + prefix + 'css/styles.css">\n' +
     '<link rel="stylesheet" href="' + prefix + 'css/pages.css">\n' +
-    '<script>(function(){try{var s=localStorage.getItem("tdo-theme");document.documentElement.setAttribute("data-theme",s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));}catch(e){}})();</script>\n' +
+    '<script>(function(){try{var s=localStorage.getItem("tdo-theme");document.documentElement.setAttribute("data-theme",s||"dark");}catch(e){}})();</script>\n' +
     '</head>\n';
 }
 
