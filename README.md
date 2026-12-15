@@ -2,17 +2,31 @@
 
 A source-linked news publication — 63 pages covering a front page, eight section landings, 28 article pages, nine correspondent profiles, a journalists index, live briefings and legal pages. Built with plain HTML, CSS and JavaScript. No framework, no runtime dependencies.
 
-**Live at https://thedefenseoutlook.com** (GitHub Pages, custom domain).
+**Live at https://thedefenseoutlook.com** (GitHub Pages, custom domain, dark theme by default).
 
 ## Two kinds of content, kept separate
 
 The site carries two content streams that must never be mixed:
 
-**Source-linked briefings** — `content/briefings.json`. Manually written summaries of real reporting, each with a review timestamp and outbound links to approved publishers (BBC, Reuters, AP, CNN, Al Jazeera and others, enforced by an allowlist in the build). These drive the homepage, the live page and the RSS feed. They are the site's actual news.
+**Source-linked briefings** — `content/briefings.json`. Manually written summaries of real reporting, each with a review timestamp and outbound links to approved publishers (BBC, Reuters, AP, CNN, Al Jazeera and others, enforced by an allowlist in the build). These drive the homepage top story, the live page, the RSS feed and the search index (ranked first). They are the site's actual news.
 
-**Fictional sample archive** — `content/articles.json`. 28 illustrative stories that exist to demonstrate the layout system. Every page that renders them is labelled on-page — masthead eyebrow, section hero and a notice above each article — and they are excluded from RSS and briefings entirely.
+**Fictional sample archive** — `content/articles.json`. 28 illustrative stories that exist to demonstrate the layout system. Every page that renders them is labelled in the masthead eyebrow and tagline, in hero kickers, and in page titles — the sample disclosure is structural, not a removable card.
 
-If you edit one, do not edit the other to make it look like the first. The labelling exists so nobody mistakes commentary or sample copy for reported news.
+If you edit one, do not edit the other to make it look like the first.
+
+## Homepage structure
+
+The front page opens with a **top story**: the first briefing rendered as the page's single `h1` and its largest headline, with the remaining briefings in a dense secondary rail. Below that, the **river** — story text on the left, large art centre, picks rail right — followed by a compact "The Latest" strip and the section blocks. Density overrides are scoped to `.page-home` so section landings keep their generous spacing.
+
+Each page type has exactly one `h1`: the top story on the homepage, the article headline on article pages, the section title on landings, the correspondent name on profiles.
+
+The live page opens with a **key developments** box — a numbered list of the first four briefings, each anchoring to its card below — so a returning reader catches up before scrolling.
+
+## Theme
+
+**Dark is the default on every template.** A saved preference in `localStorage` (`tdo-theme`) wins if present. The `<html data-theme="dark">` attribute is also set statically, so the dark tokens apply even if the inline bootstrap script fails. The `theme-color` meta matches, so mobile browser chrome does not flash light.
+
+Text placed on the accent colour uses the `--accent-contrast` token — white in light mode, near-black in dark mode — because the dark-mode accent is light coral and white-on-accent fails WCAG AA there.
 
 ## Updating content
 
@@ -21,11 +35,11 @@ A GitHub Action (`.github/workflows/build.yml`) runs on every push that touches 
 | Script | Reads | Writes |
 | --- | --- | --- |
 | `build.js` | `content/articles.json`, `content/sections.json` | 8 section pages, search index, sitemap; normalises page chrome |
-| `build-articles.js` | `content/articles.json` | `articles/<slug>.html` — 28 article pages |
+| `build-articles.js` | `content/articles.json` | 28 article pages (each with a unique URL) |
 | `build-authors.js` | `content/articles.json` | 9 correspondent pages + `author.html` index |
-| `build-briefings.js` | `content/briefings.json` | homepage briefings, `live.html`, `rss.xml`, appends to search index |
+| `build-briefings.js` | `content/briefings.json` | homepage top story + ticker, live page + key developments, RSS, search index prepend |
 
-To run by hand, use `npm run build` or **Actions → Build site → Run workflow**. The build does not fetch or update news; briefings require manual review, and the build validates that every summary carries a review timestamp and HTTPS links to an approved publisher.
+To run by hand, use `npm run build` or **Actions → Build site → Run workflow**. The build does not fetch or update news; briefings require manual review, and the build validates every review timestamp and source link.
 
 ### Local development
 
@@ -40,16 +54,14 @@ Opening `index.html` directly from disk works for reading, but search needs a se
 
 ### What the build validates
 
-Every build step validates its source before writing anything, so a typo stops the build instead of silently producing broken output.
-
-The sample archive is checked for missing fields, duplicate slugs, malformed dates and image paths that do not exist on disk. Briefings are checked for missing fields, URL-safe slugs, valid review timestamps, HTTPS-only links and publisher hosts on the approved allowlist. Errors are reported with the entry index and slug.
+Every build step validates its source before writing anything. The sample archive is checked for missing fields, duplicate slugs, malformed dates and image paths that do not exist on disk. Briefings are checked for missing fields, URL-safe slugs, valid review timestamps, HTTPS-only links and publisher hosts on the approved allowlist. Errors name the entry index and slug; nothing is written until all checks pass.
 
 ## Pages
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Front page: source-linked briefings, then the sample archive |
-| `live.html` | Live briefings page — source-linked, manually curated, not a real-time feed |
+| `index.html` | Front page: top story, river, The Latest, sample sections |
+| `live.html` | Live briefings with key developments box — source-linked, manually curated, not a real-time feed |
 | `world.html` `defense.html` `politics.html` `technology.html` `intelligence.html` `opinion.html` `analysis.html` `culture.html` | Section landings, generated from the sample archive |
 | `articles/<slug>.html` | 28 article pages, one per sample story, unique URLs |
 | `author.html` | Journalists index — every correspondent, their desk and their archive |
@@ -70,47 +82,56 @@ content/briefings.json     source-linked briefings with review timestamps
 scripts/build.js           sections, search index, sitemap, chrome normalisation
 scripts/build-articles.js  28 article pages
 scripts/build-authors.js   correspondent pages and journalists index
-scripts/build-briefings.js homepage briefings, live page, RSS, search append
+scripts/build-briefings.js homepage top story, live page, key developments, RSS
 .github/workflows/build.yml  runs the chain on push
 
-css/styles.css             design tokens, layout, components, responsive, print
-css/pages.css              section/author/search/404/prose template components
+css/styles.css             design tokens, layout, components, accent discipline, briefing modules
+css/pages.css              section/author/search/404 templates, homepage river and density
 css/sections.css           section-landing shell, most-read rail, inline newsletter
 css/reading.css            table of contents and long-form prose refinements
 css/opinion.css            distinct treatment for opinion columns
-css/home-navigation.css    homepage navigation refinements
-css/topic-pages.css        topic filter chips
 
 js/app.js                  theme, ticker, drawer, search, forms, progress, share
 js/completions.js          link routing and table-of-contents generation
-js/article-enhancements.js article reading aids
+js/article-enhancements.js  article reading aids
 
 assets/img/*.svg           editorial illustrations (shared + per-story)
-assets/img/og-card.svg     source artwork for the shared social preview card
-assets/img/og.png          social preview card, 1200x630
+assets/img/og-card.svg      source artwork for the shared social preview card
+assets/img/og.png           social preview card, 1200x630
 ```
 
 ## Design system
 
 - **Type** — Playfair Display for the masthead, Newsreader (optical-size axis) for headlines and long-form body, Inter for UI, kickers and metadata. Sizes are fluid via `clamp()`.
-- **Tokens** — every colour, radius and duration lives in `:root`. Dark mode is a second block of custom properties, nothing else changes.
+- **Tokens** — every colour lives in `:root`; dark mode is a second block of custom properties, nothing else changes. `--accent-contrast` is the text colour placed on the accent; `--link` is the body-copy link colour.
+- **Accent discipline** — crimson is reserved for breaking, live and urgent signals. Kickers and list ranks are neutral.
 - **Rules** — newspaper hairline system: single rules for list separation, double rules for the masthead and footer, 2px rules under section headers.
 - **Motion** — one easing curve, used everywhere. `prefers-reduced-motion` disables the ticker, image zooms and all transitions.
 
 ## Accessibility
 
-- Skip link, landmark roles, `aria-current` on active nav and pagination
-- Drawer traps focus on open and restores it on close; `Escape` dismisses
-- `aria-live` toast for search, share and form feedback
-- Visible `:focus-visible` rings, AA contrast in both themes
-- Print stylesheet strips chrome and prints the article cleanly
+**Verified by computation** — WCAG contrast ratios from the token values (text on paper/surface, both themes):
+
+| Pair | Light | Dark |
+| --- | --- | --- |
+| Body text / page | 18.1:1 | 17.0:1 |
+| Metadata (`--ink-3`) | 5.2:1 | 6.6:1 |
+| Accent on page | 9.1:1 | 7.6:1 |
+| Link on page | 6.8:1 | 10.5:1 |
+| Text on accent (`--accent-contrast`) | 9.4:1 | 7.4:1 |
+
+All pass AA (4.5:1); body text passes AAA. Before the `--accent-contrast` token, white-on-accent in dark mode measured 2.55:1 and failed — the token exists because the audit found it.
+
+**Verified in code** — drawer focus trap with focus restore; ticker loop clones marked `aria-hidden`; `aria-live` toast; skip link; `:focus-visible` rings; single `h1` per page; opinion columns flagged and disclaimed; `prefers-reduced-motion` honoured.
+
+**Not yet verified** — Lighthouse, real screen-reader passes, and keyboard-order testing in a browser. Those need a running browser and are the one remaining audit item.
 
 ## Social sharing
 
-Every shareable page carries Open Graph and Twitter Card tags, including `og:image` dimensions and alt text. `search.html`, `signin.html` and `404.html` are `noindex` and carry no OG tags. All pages share `assets/img/og.png` at 1200×630, exported from `assets/img/og-card.svg`.
+Every shareable page carries Open Graph and Twitter Card tags, including `og:image` dimensions and alt text. `search.html`, `signin.html` and `404.html` are `noindex` and carry no OG tags. All pages share `assets/img/og.png` at 1200×630; per-story preview images need a PNG export and are not yet produced.
 
 ## Notes on the content
 
-Article archive copy, sample headlines, named contributors, charts and graphics are fictional and are labelled as examples on the pages that render them. The briefings are original summaries of real publisher reporting, with outbound citations; allegations are attributed and are not presented as findings of guilt.
+Article archive copy, sample headlines, named contributors, charts and graphics are fictional and are labelled on the pages that render them. The briefings are original summaries of real publisher reporting, with outbound citations; allegations are attributed and are not presented as findings of guilt.
 
-There is no licensed feed or API integration, no newsletter service, and the site does not collect email addresses. The newsletter forms state that signup is not connected and are retained as layout placeholders.
+There is no licensed feed or API integration, no newsletter service, and the site does not collect email addresses. The newsletter and sign-in forms state that they are not connected and are retained as layout placeholders.

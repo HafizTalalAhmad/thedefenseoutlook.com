@@ -33,6 +33,11 @@
   --accent: #8c1414;
   --accent-soft: #f6e9e9;
 
+  /* Text placed ON the accent colour. White in light mode; in dark mode the
+     accent becomes light coral, so white-on-accent drops to 2.55:1 and
+     fails WCAG AA — near-black text passes at 7.4:1. */
+  --accent-contrast: #ffffff;
+
   /* Inverted surfaces (newsletter, footer bands) — deliberately not
      derived from --ink, so the band stays inverted in dark mode too. */
   --inv-bg: #111110;
@@ -60,6 +65,7 @@
   --rule-2: #3a382f;
   --accent: #ff7a6b;
   --accent-soft: #2a1512;
+  --accent-contrast: #111110;
 
   --inv-bg: #f4f2ec;
   --inv-fg: #111110;
@@ -104,7 +110,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
 input { font: inherit; }
 
-::selection { background: var(--accent); color: #fff; }
+::selection { background: var(--accent); color: var(--accent-contrast); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .wrap {
@@ -183,7 +189,7 @@ input { font: inherit; }
   letter-spacing: 0.12em;
   transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
 }
-.btn-subscribe:hover { background: var(--accent); color: #fff; }
+.btn-subscribe:hover { background: var(--accent); color: var(--accent-contrast); }
 
 .btn-primary {
   display: inline-flex;
@@ -199,7 +205,7 @@ input { font: inherit; }
   border-radius: 2px;
   transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
 }
-.btn-primary:hover { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent); color: var(--accent-contrast); }
 
 .btn-ghost {
   display: inline-flex;
@@ -379,7 +385,7 @@ input { font: inherit; }
   gap: 8px;
   flex: 0 0 auto;
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-contrast);
   padding: 5px 10px;
   font-size: 10px;
   font-weight: 700;
@@ -391,7 +397,7 @@ input { font: inherit; }
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--accent-contrast);
   animation: pulse 1.6s ease-in-out infinite;
 }
 @keyframes pulse {
@@ -737,7 +743,7 @@ input { font: inherit; }
   align-items: center;
   gap: 5px;
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-contrast);
   padding: 3px 6px;
   font-size: 9px;
   font-weight: 700;
@@ -1145,7 +1151,7 @@ input { font: inherit; }
   transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), background-color 0.2s var(--ease);
 }
 .to-top.is-visible { opacity: 1; pointer-events: auto; transform: none; }
-.to-top:hover { background: var(--accent); color: #fff; }
+.to-top:hover { background: var(--accent); color: var(--accent-contrast); }
 .to-top svg {
   width: 18px;
   height: 18px;
@@ -1175,7 +1181,7 @@ input { font: inherit; }
   transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
 }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
-.toast.is-error { background: var(--accent); color: #fff; }
+.toast.is-error { background: var(--accent); color: var(--accent-contrast); }
 
 /* --------------------------------------------------------------------------
    8. Responsive
