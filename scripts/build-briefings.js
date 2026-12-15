@@ -185,11 +185,32 @@ function homeBriefings(briefings) {
     '</section>';
 }
 
+/* ------------------------------------------------------------------------
+   Live page: key developments box.
+   A numbered catch-up list at the top of the page — the BBC live-page
+   pattern — so a returning reader grasps the state of play in seconds
+   without reading every card. Each item anchors to its briefing below.
+   ------------------------------------------------------------------------ */
+function keyDevelopments(briefings) {
+  const items = briefings.slice(0, 4).map(function (briefing) {
+    return '<li><a href="#' + escapeHtml(briefing.slug) + '">' +
+      escapeHtml(briefing.title) + '</a></li>';
+  }).join('');
+
+  return '<section class="key-developments" aria-labelledby="key-dev-title">' +
+    '<h2 class="key-developments__title" id="key-dev-title">Key developments</h2>' +
+    '<ol class="key-developments__list">' + items + '</ol>' +
+    '<p class="key-developments__meta">Reviewed ' +
+    escapeHtml(reviewedLabel(briefings[0].reviewedAt)) + ' · Not a live wire</p>' +
+    '</section>';
+}
+
 function liveBriefings(briefings) {
   return '<section class="page-hero"><p class="kicker">Source-linked, manually updated</p>' +
     '<h1>News briefings</h1>' +
     '<p class="page-hero__desc">Original summaries of selected reports, with links to the publishers. This page is not a live wire; check each source for the latest developments.</p>' +
     '<p class="briefings-note">Last reviewed ' + escapeHtml(reviewedLabel(briefings[0].reviewedAt)) + '.</p></section>' +
+    keyDevelopments(briefings) +
     '<section class="section live-briefings" aria-label="Current source-linked briefings">' +
     briefings.map(function (briefing) {
       return briefingCard(briefing, false);
@@ -337,6 +358,7 @@ function main() {
 
   console.log('  ✓ Built ' + briefings.length + ' source-linked briefings, live page, and RSS feed');
   console.log('  ✓ Homepage lead (h1): "' + briefings[0].title + '"');
+  console.log('  ✓ Key developments box: ' + Math.min(briefings.length, 4) + ' items');
   console.log('  ✓ Search index now holds ' + indexed + ' entries (' +
     briefings.length + ' briefings first)');
 }
