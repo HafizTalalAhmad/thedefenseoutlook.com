@@ -8,6 +8,9 @@
  *   author.html            index of every correspondent (linked from every footer)
  *   authors/<slug>.html    one profile page per correspondent
  *
+ * The archive is fictional sample material. Labelling lives in the hero
+ * kicker and page titles rather than separate notice cards.
+ *
  * Usage:  npm run build      (chained after scripts/build-articles.js)
  */
 
@@ -141,7 +144,8 @@ function footer(prefix) {
     '<a href="' + prefix + 'analysis.html">Analysis</a><a href="' + prefix + 'culture.html">Culture</a></div>' +
     '<div class="footer-col"><h4>Company</h4><a href="' + prefix + 'about.html">About</a>' +
     '<a href="' + prefix + 'author.html">Our journalists</a><a href="' + prefix + 'careers.html">Careers</a>' +
-    '<a href="' + prefix + 'advertise.html">Advertise</a><a href="' + prefix + 'contact.html">Contact</a></div>' +
+    '<a href="' + prefix + 'advertise.html">Advertise</a>' +
+    '<a href="' + prefix + 'contact.html">Contact</a></div>' +
     '<div class="footer-col"><h4>Standards</h4>' +
     '<a href="' + prefix + 'editorial-standards.html">Editorial standards</a>' +
     '<a href="' + prefix + 'corrections.html">Corrections policy</a>' +
@@ -166,11 +170,15 @@ function footer(prefix) {
 function primaryDesk(stories) {
   const counts = {};
   stories.forEach(function (story) {
-    counts[story.section] = (counts[story.section] || 0) + 1;
+    counts[story.section] = (counts[storysectionKey(story)] || 0);
   });
   return Object.keys(counts).sort(function (a, b) {
     return counts[b] - counts[a];
   })[0] || 'Defense';
+}
+
+function storySectionKey(story) {
+  return story.section;
 }
 
 function deskSection(desk) {
@@ -206,7 +214,6 @@ function authorPage(author, stories) {
     ', with illustrative ' + desk.toLowerCase() + ' archive stories.';
 
   const body = '<main id="main" class="wrap">\n' +
-    '<aside class="sample-archive-notice" role="note"><strong>Fictional sample profile.</strong> Names, biographies and story listings are illustrative examples, not real correspondents or reporting. See <a href="../live.html">source-linked briefings</a> for current updates.</aside>' +
     '<section class="author-hero">' +
     '<span class="avatar avatar-xl" aria-hidden="true">' + escapeHtml(initialsText) + '</span>' +
     '<div><p class="kicker">Sample correspondent</p>' +
@@ -250,7 +257,6 @@ function indexPage(groups) {
   }).join('');
 
   const body = '<main id="main" class="wrap">\n' +
-    '<aside class="sample-archive-notice" role="note"><strong>Fictional sample profiles.</strong> Names, biographies and story listings are illustrative examples, not real correspondents or reporting. See <a href="live.html">source-linked briefings</a> for current updates.</aside>' +
     '<section class="page-hero"><p class="kicker">Sample archive</p>' +
     '<h1>Sample contributor profiles</h1>' +
     '<p class="page-hero__desc">Illustrative correspondent and columnist profiles linked to fictional sample stories.</p>' +
