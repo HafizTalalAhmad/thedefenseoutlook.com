@@ -170,15 +170,11 @@ function footer(prefix) {
 function primaryDesk(stories) {
   const counts = {};
   stories.forEach(function (story) {
-    counts[story.section] = (counts[storysectionKey(story)] || 0);
+    counts[story.section] = (counts[story.section] || 0) + 1;
   });
   return Object.keys(counts).sort(function (a, b) {
     return counts[b] - counts[a];
   })[0] || 'Defense';
-}
-
-function storySectionKey(story) {
-  return story.section;
 }
 
 function deskSection(desk) {
