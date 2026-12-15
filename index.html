@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Defense Outlook — Security, Strategy and the World</title>
 <meta name="description" content="Manually curated, source-linked briefings on defense, strategy, technology and world affairs, alongside a clearly labeled sample archive.">
-<meta name="theme-color" content="#fbfaf7">
+<meta name="theme-color" content="#0f0f0e">
 <link rel="canonical" href="https://thedefenseoutlook.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Defense Outlook">
@@ -30,8 +30,7 @@
 (function () {
   try {
     var saved = localStorage.getItem('tdo-theme');
-    var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-theme', saved || 'dark');
   } catch (e) {}
 })();
 </script>
@@ -149,29 +148,28 @@
 <main id="main" class="wrap">
 
   <!-- HOME_BRIEFINGS_START -->
-<section class="source-briefings top-story" aria-label="Current source-linked briefings"><div class="briefings-lead-grid"><article class="briefing-lead" id="nvidia-server-diversion"><p class="kicker">Technology and export controls</p><h2 class="briefing-lead__title"><a class="hl" href="live.html#nvidia-server-diversion">US indictment alleges Nvidia-server diversion to China</a></h2><p class="briefing-lead__summary">US prosecutors allege that a Chinese national working with Singapore-based Megaspeed and two server-company employees arranged to divert servers containing Nvidia chips into China. The charges remain allegations, not findings of guilt.</p><p class="briefing-meta">Reviewed 8 Dec 2026 UTC · <a class="hl" href="live.html#nvidia-server-diversion">Read the briefing</a></p><p class="briefing-sources"><span>Sources:</span> <a href="https://www.bbc.com/news/articles/cm3wg2131z7yo" target="_blank" rel="noopener noreferrer">BBC News</a></p></article><aside class="briefings-rail" aria-label="More briefings"><h2 class="rail-title">More briefings</h2><ul class="briefings-rail__list"><li class="briefings-rail__item"><p class="kicker">European politics</p><h3><a class="hl" href="live.html#saxony-anhalt-premier">AfD leader becomes premier of Saxony-Anhalt</a></h3></li><li class="briefings-rail__item"><p class="kicker">US and NATO</p><h3><a class="hl" href="live.html#pentagon-shutdown-contingency">Pentagon draft outlines Europe and Ukraine aid cuts if shutdown occurs</a></h3></li></ul><a class="section-link" href="live.html">All briefings →</a></aside></div><p class="briefings-note">Original summaries with links to source reporting. Not a real-time feed.</p></section>
+<section class="source-briefings top-story" aria-label="Current source-linked briefings"><div class="briefings-lead-grid"><article class="briefing-lead" id="pentagon-shutdown-contingency"><p class="kicker">US and NATO</p><h2 class="briefing-lead__title"><a class="hl" href="live.html#pentagon-shutdown-contingency">Pentagon draft outlines Europe and Ukraine aid cuts if shutdown occurs</a></h2><p class="briefing-lead__summary">BBC reports that US Defence Secretary Pete Hegseth drafted a directive to halt support for Ukraine and redeploy some troops from Europe if a government shutdown occurs. The draft specifies neither troop numbers nor affected countries; it is a contingency, not an announced withdrawal.</p><p class="briefing-meta">Reviewed 8 Dec 2026 UTC · <a class="hl" href="live.html#pentagon-shutdown-contingency">Read the briefing</a></p><p class="briefing-sources"><span>Sources:</span> <a href="https://www.bbc.com/news/articles/cmn503dlkgezo" target="_blank" rel="noopener noreferrer">BBC News</a></p></article><aside class="briefings-rail" aria-label="More briefings"><h2 class="rail-title">More briefings</h2><ul class="briefings-rail__list"><li class="briefings-rail__item"><p class="kicker">Technology and export controls</p><h3><a class="hl" href="live.html#nvidia-server-diversion">US indictment alleges Nvidia-server diversion to China</a></h3></li><li class="briefings-rail__item"><p class="kicker">European politics</p><h3><a class="hl" href="live.html#saxony-anhalt-premier">AfD leader becomes premier of Saxony-Anhalt</a></h3></li></ul><a class="section-link" href="live.html">All briefings →</a></aside></div><p class="briefings-note">Original summaries with links to source reporting. Not a real-time feed.</p></section>
 <!-- HOME_BRIEFINGS_END -->
 
-  <!-- Lede + Most read -->
+  <!-- The river: story text | large art | picks rail -->
   <section class="lede" aria-labelledby="lede-title">
-    <article class="lede-story">
-      <a class="lede-media" href="articles/munitions-race.html">
-        <img src="assets/img/art-munitions.svg" alt="Abstract illustration of brass shell casings on a production line" width="1600" height="900">
-      </a>
-      <div class="lede-body">
-        <p class="kicker"><a href="defense.html">Defense industry</a><span class="sep" aria-hidden="true"></span><span class="muted">Investigation</span></p>
-        <h1 class="lede-title" id="lede-title"><a class="hl" href="articles/munitions-race.html">The Munitions Race Nobody Planned For</a></h1>
-        <p class="deck">A three-year war has consumed stocks that took three decades to build. Rebuilding them is now the alliance’s biggest industrial project — and its least glamorous.</p>
-        <p class="byline">
-          <span class="avatar" aria-hidden="true">MH</span>
-          <span>By <b><a class="hl" href="authors/marcus-hale.html">Marcus Hale</a></b></span>
-          <span class="dot" aria-hidden="true"></span>
-          <span>11 min read</span>
-          <span class="dot" aria-hidden="true"></span>
-          <span>Fictional sample</span>
-        </p>
-      </div>
+    <article class="lede-body">
+      <p class="kicker"><a href="defense.html">Defense industry</a><span class="sep" aria-hidden="true"></span><span class="muted">Investigation</span></p>
+      <h1 class="lede-title" id="lede-title"><a class="hl" href="articles/munitions-race.html">The Munitions Race Nobody Planned For</a></h1>
+      <p class="deck">A three-year war has consumed stocks that took three decades to build. Rebuilding them is now the alliance’s biggest industrial project — and its least glamorous.</p>
+      <p class="byline">
+        <span class="avatar" aria-hidden="true">MH</span>
+        <span>By <b><a class="hl" href="authors/marcus-hale.html">Marcus Hale</a></b></span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>11 min read</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>Fictional sample</span>
+      </p>
     </article>
+
+    <a class="lede-media" href="articles/munitions-race.html">
+      <img src="assets/img/art-munitions.svg" alt="Abstract illustration of brass shell casings on a production line" width="1600" height="900">
+    </a>
 
     <aside class="rail" aria-labelledby="rail-title">
       <h2 class="rail-title" id="rail-title">Sample picks</h2>
