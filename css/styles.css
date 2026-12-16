@@ -1331,7 +1331,6 @@ input { font: inherit; }
    -------------------------------------------------------------------------- */
 .prose a,
 .article-body a,
-.sample-archive-notice a,
 .opinion-note a,
 .briefing-summary a {
   color: var(--link);
@@ -1343,7 +1342,6 @@ input { font: inherit; }
 
 .prose a:hover,
 .article-body a:hover,
-.sample-archive-notice a:hover,
 .opinion-note a:hover,
 .briefing-summary a:hover { color: var(--accent); }
 
