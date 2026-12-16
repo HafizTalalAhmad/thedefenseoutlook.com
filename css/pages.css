@@ -630,6 +630,27 @@ mark {
 }
 
 /* --------------------------------------------------------------------------
+   11. Accessibility fixes
+
+   This file loads after styles.css on every page, so it is the right place
+   for corrections that must override earlier rules.
+
+   .to-top stays in the DOM while invisible; opacity and pointer-events
+   leave it in the tab order, so a keyboard user could tab onto a control
+   they cannot see. visibility removes it entirely until it is visible.
+   -------------------------------------------------------------------------- */
+.to-top {
+  visibility: hidden;
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease),
+    visibility 0s linear 0.3s, background-color 0.2s var(--ease);
+}
+.to-top.is-visible {
+  visibility: visible;
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease),
+    visibility 0s, background-color 0.2s var(--ease);
+}
+
+/* --------------------------------------------------------------------------
    Responsive
    -------------------------------------------------------------------------- */
 @media (max-width: 1100px) {
@@ -684,4 +705,9 @@ mark {
   .briefings-grid { grid-template-columns: 1fr; }
   .briefing-lead__title { font-size: clamp(1.8rem, 7.5vw, 2.5rem); }
   .page-home .lede-media { aspect-ratio: 16 / 10; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top { transition: none; }
+  .to-top.is-visible { transition: none; }
 }
