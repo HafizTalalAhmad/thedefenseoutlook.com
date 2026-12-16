@@ -638,6 +638,10 @@ mark {
    .to-top stays in the DOM while invisible; opacity and pointer-events
    leave it in the tab order, so a keyboard user could tab onto a control
    they cannot see. visibility removes it entirely until it is visible.
+
+   Footer column labels are h3 rather than h4: a page's last content
+   heading is usually an h2, and jumping straight to h4 breaks
+   sequentially-descending order (Lighthouse: heading-order).
    -------------------------------------------------------------------------- */
 .to-top {
   visibility: hidden;
@@ -648,6 +652,14 @@ mark {
   visibility: visible;
   transition: opacity 0.3s var(--ease), transform 0.3s var(--ease),
     visibility 0s, background-color 0.2s var(--ease);
+}
+
+.footer-col h3 {
+  margin-bottom: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 /* --------------------------------------------------------------------------
