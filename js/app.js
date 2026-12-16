@@ -5,6 +5,8 @@
 (function () {
   'use strict';
 
+  var root = document.documentElement;
+
   function $(selector, context) {
     return (context || document).querySelector(selector);
   }
@@ -24,8 +26,6 @@
   function escapeRegExp(value) {
     return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   }
-
-  var root = document.documentElement;
 
   /* Toast */
   var toastEl = $('#toast');
@@ -92,13 +92,19 @@
   });
 
   /* Breaking ticker
-     The loop works by duplicating the item list, so the clones are marked
-     aria-hidden to stop screen readers announcing every headline twice. */
+     The loop works by duplicating the item list. The clones are decorative, so
+     they are marked aria-hidden AND removed from the tab order — otherwise a
+     screen reader hears every headline twice and a keyboard user tabs into an
+     invisible duplicate (Lighthouse: aria-hidden-focus). */
   var ticker = $('#ticker-viewport');
   if (ticker && !ticker.hasAttribute('data-ready')) {
     Array.prototype.slice.call(ticker.children).forEach(function (item) {
       var clone = item.cloneNode(true);
       clone.setAttribute('aria-hidden', 'true');
+      $$('#drawer', clone);
+      Array.prototype.slice.call(clone.querySelectorAll('a, button, input, [tabindex]')).forEach(function (el) {
+        el.setAttribute('tabindex', '-1');
+      });
       ticker.appendChild(clone);
     });
     ticker.setAttribute('data-ready', '');
@@ -398,25 +404,38 @@
     });
   });
 
-  /* Reading progress and back-to-top */
+  /* Reading progress, nav shadow and back-to-top.
+     scrollHeight is expensive to read inside a scroll handler (Lighthouse:
+     forced reflow), so the page height is measured once and only re-measured
+     when the document actually grows. */
   var progress = $('.progress span');
   var nav = $('.primary-nav');
   var toTop = $('.to-top');
+  var scrollMax = 0;
+
+  function measure() {
+    var doc = document.documentElement;
+    scrollMax = Math.max(0, doc.scrollHeight - window.innerHeight);
+  }
 
   function onScroll() {
     var doc = document.documentElement;
     var scrollTop = window.scrollY || doc.scrollTop || 0;
-    var max = doc.scrollHeight - window.innerHeight;
+    if (scrollTop > scrollMax + 1) measure();
+
     if (progress) {
-      var ratio = max > 0 ? Math.min(scrollTop / max, 1) : 0;
+      var ratio = scrollMax > 0 ? Math.min(scrollTop / scrollMax, 1) : 0;
       progress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
     }
+
     if (nav) nav.classList.toggle('is-scrolled', scrollTop > 8);
     if (toTop) toTop.classList.toggle('is-visible', scrollTop > 600);
   }
 
+  measure();
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
   onScroll();
 
   if (toTop) {
