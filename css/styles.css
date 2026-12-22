@@ -1504,3 +1504,17 @@ input { font: inherit; }
   .briefings-note { margin-top: 0; }
   .key-developments { margin-top: 0; }
 }
+
+/* Extended source-linked reporting: plain-text article paragraphs. */
+.briefing-story {
+  max-width: 72ch;
+  font-family: var(--serif);
+  font-size: 1.09rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+  margin: 1rem 0;
+}
+.briefing-story p, .briefing-story h3, .briefing-story blockquote { margin: 0 0 1rem; }
+.briefing-story h3 { font-size: 1.35rem; color: var(--ink); }
+.briefing-story blockquote { border-left: 2px solid var(--accent); padding-left: 1rem; font-style: italic; }
