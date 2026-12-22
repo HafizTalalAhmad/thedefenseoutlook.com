@@ -1,0 +1,357 @@
+/* ==========================================================================
+   The Defense Outlook — front page (index.html)
+   Loaded after styles.css, pages.css and home-navigation.css, so the rules
+   here win the cascade for the home page only. Everything uses the shared
+   design tokens, so dark and light themes both keep working.
+   ========================================================================== */
+
+/* Drawer arrows: styles.css declares content "\u2192", which is not a valid
+   CSS escape (it renders as literal text "u2192"). Declare the real arrow
+   here; home.css loads last on this page so this wins. */
+.drawer-list a::after { content: "\2192"; }
+
+/* --------------------------------------------------------------------------
+   1. Edition chip in the utility bar
+   -------------------------------------------------------------------------- */
+.edition {
+  letter-spacing: 0.12em;
+  color: var(--ink-3);
+}
+
+/* --------------------------------------------------------------------------
+   2. Live item in the primary navigation
+   -------------------------------------------------------------------------- */
+.nav-list a.nav-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-weight: 700;
+}
+.nav-list a.nav-live:hover { color: var(--accent); }
+.nav-list a.nav-live .pulse {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   3. Source-linked briefings — the top-story panel
+   The build script regenerates the markup inside this section; only the
+   presentation is authored here.
+   -------------------------------------------------------------------------- */
+.source-briefings.top-story {
+  margin-top: clamp(16px, 2.4vw, 30px);
+  padding: clamp(18px, 2.8vw, 36px);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.source-briefings.top-story::before {
+  content: "Source-linked briefings";
+  display: block;
+  margin-bottom: clamp(12px, 1.8vw, 22px);
+  padding-left: 12px;
+  border-left: 3px solid var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.source-briefings.top-story .briefings-lead-grid {
+  padding-block: 0;
+  border-bottom: 0;
+}
+
+.briefing-lead .kicker,
+.briefing-lead .kicker a {
+  color: var(--accent);
+  font-weight: 700;
+}
+.briefing-lead .kicker a:hover { color: var(--ink); }
+
+.source-briefings.top-story .briefings-rail {
+  padding-left: clamp(18px, 2.4vw, 36px);
+}
+
+.source-briefings.top-story .briefings-note {
+  margin: clamp(14px, 1.8vw, 20px) 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 920px) {
+  .source-briefings.top-story .briefings-rail { padding-left: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   4. The river — lead story, art and the Most read rail
+   The three-zone grid comes from pages.css; these are the finishing touches.
+   -------------------------------------------------------------------------- */
+.page-home .lede-media {
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+/* Give the story column more width than the pages.css default so long
+   display headlines wrap into three lines instead of one word per line.
+   Scoped to the desktop grid only — below 760px the pages.css single-column
+   layout must still win. */
+@media (min-width: 761px) {
+  .page-home .lede {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 280px;
+  }
+}
+
+.page-home .lede-title {
+  max-width: none;
+  font-size: clamp(1.9rem, 2.7vw, 3rem);
+}
+
+.page-home .deck { max-width: 44ch; }
+
+.page-home .lede .rail { align-self: stretch; }
+
+.page-home .most-read .rail-title { color: var(--ink); }
+
+/* --------------------------------------------------------------------------
+   5. The latest — pulsing label above a two-column wire
+   -------------------------------------------------------------------------- */
+.latest-band { padding-bottom: clamp(16px, 2.2vw, 28px); }
+
+.latest-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.latest-col .latest-item:last-child { border-bottom: 0; }
+
+.latest-item time { color: var(--ink-3); }
+
+.section-title#latest-title::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: none;
+  margin-right: 10px;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   6. Section labels — a short rule before every band title
+   -------------------------------------------------------------------------- */
+.home-section .section-title::before,
+.split .section-title::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 3px;
+  margin-right: 12px;
+  background: var(--ink);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   7. The long read — display band
+   -------------------------------------------------------------------------- */
+.longread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(240px, 1fr);
+  gap: clamp(22px, 3vw, 52px);
+  align-items: center;
+  margin-top: clamp(16px, 2.4vw, 30px);
+  padding: clamp(22px, 3.2vw, 46px);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--ink);
+}
+
+.longread-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.longread-title {
+  margin-top: 12px;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.longread-deck {
+  margin-top: 14px;
+  max-width: 56ch;
+  font-family: var(--serif);
+  font-size: clamp(1.02rem, 1.3vw, 1.2rem);
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+.longread-meta {
+  margin-top: 16px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.longread-cta {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 20px;
+  padding: 12px 22px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.longread-cta:hover { background: var(--accent); color: var(--accent-contrast); }
+
+.longread-media {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+.longread-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--ease);
+}
+.longread:hover .longread-media img { transform: scale(1.03); }
+
+/* --------------------------------------------------------------------------
+   8. Lead + side bands (Defense & Industry)
+   -------------------------------------------------------------------------- */
+.duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(20px, 2.6vw, 44px);
+  align-items: start;
+}
+
+.duo-side {
+  border-left: 1px solid var(--rule);
+  padding-left: clamp(18px, 2.4vw, 36px);
+}
+
+.duo-side .card { gap: 8px; }
+
+.duo-side .card + .card {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.duo-side .card-title { font-size: 1.12rem; }
+
+/* --------------------------------------------------------------------------
+   9. Politics & Budgets — text wire cards
+   -------------------------------------------------------------------------- */
+.wire-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 30px);
+}
+
+.wire-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 2px solid var(--ink);
+}
+
+.wire-card h3 {
+  font-family: var(--serif);
+  font-size: 1.22rem;
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.008em;
+}
+
+.wire-card p { font-size: 13px; line-height: 1.55; color: var(--ink-3); }
+
+.wire-card .card-meta { margin-top: auto; padding-top: 4px; }
+
+/* --------------------------------------------------------------------------
+   10. Opinion — three columns and the standing note
+   -------------------------------------------------------------------------- */
+.page-home .opinion-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 30px);
+}
+
+.opinion-note {
+  margin-top: 16px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+
+/* --------------------------------------------------------------------------
+   11. Newsletter band spacing
+   -------------------------------------------------------------------------- */
+.page-home .newsletter { padding-block: clamp(20px, 3vw, 40px); }
+
+/* --------------------------------------------------------------------------
+   12. Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .longread { grid-template-columns: minmax(0, 1.4fr) minmax(200px, 1fr); }
+}
+
+@media (max-width: 920px) {
+  .longread { grid-template-columns: 1fr; }
+  .longread-media {
+    order: -1;
+    aspect-ratio: 16 / 9;
+  }
+
+  .duo { grid-template-columns: 1fr; }
+  .duo-side {
+    border-left: 0;
+    padding-left: 0;
+    margin-top: 4px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .wire-grid { grid-template-columns: 1fr; gap: 20px; }
+
+  .page-home .opinion-grid { grid-template-columns: 1fr; gap: 22px; }
+}
+
+@media (max-width: 680px) {
+  .edition { display: none; }
+
+  .longread { padding: clamp(18px, 4vw, 26px); }
+  .longread-title { font-size: clamp(1.7rem, 7vw, 2.3rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-list a.nav-live .pulse,
+  .section-title#latest-title::before { animation: none; }
+  .longread:hover .longread-media img { transform: none; }
+}
