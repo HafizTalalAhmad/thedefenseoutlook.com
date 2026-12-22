@@ -48,7 +48,7 @@ npm run build      # regenerate pages, search index, RSS and sitemap
 python3 -m http.server 8080
 ```
 
-Requires Node 14 or later. There is no `npm install` step — every script uses only Node's built-in modules.
+Requires Node 20 or later. There is no `npm install` step — every script uses only Node's built-in modules.
 
 Opening `index.html` directly from disk works for reading, but search needs a server because it loads its index over HTTP.
 
@@ -135,3 +135,26 @@ Every shareable page carries Open Graph and Twitter Card tags, including `og:ima
 Article archive copy, sample headlines, named contributors, charts and graphics are fictional and are labelled on the pages that render them. The briefings are original summaries of real publisher reporting, with outbound citations; allegations are attributed and are not presented as findings of guilt.
 
 There is no licensed feed or API integration, no newsletter service, and the site does not collect email addresses. The newsletter and sign-in forms state that they are not connected and are retained as layout placeholders.
+
+## Editorial Desk (source-linked publishing)
+
+Open **https://thedefenseoutlook.com/admin/** after this feature is merged and the site is deployed. For local use, run `python3 -m http.server 8080` from the repository root and open `http://localhost:8080/admin/`.
+
+1. Select **New post** to write an original headline, topic, summary and (optionally) an extended plain-text story with paragraphs, `## headings` and `> quotations`.
+2. Record the actual review time in UTC and add direct HTTPS source-article links. The approved publisher list is shared with the build validator.
+3. Check the reader preview and choose whether the post should be the homepage lead. Drafts are saved locally in your browser; export a draft to JSON for backup. Do not use a shared browser for confidential or unpublished material.
+4. In GitHub create a **fine-grained personal access token** with an expiry, restricted to this repository only, granting **Contents: Read and write** and **Pull requests: Read and write**. Metadata read permission is automatically included. See https://github.com/settings/personal-access-tokens/new. Paste the token only into the trusted deployed Editorial Desk after checking the site address; never send it to another person, commit it, or share it in a chat. The desk keeps it in memory only; reload or disconnect to clear it.
+5. Connect GitHub, select **Submit for review**, confirm the editorial checklist and create the pull request. The desk reads the latest `main` commit, detects duplicate slugs and conflicting edits, creates a new branch, commits the JSON change and opens a review request. It does not write directly to main.
+6. Review the PR in GitHub, confirm the source links, then merge. The existing Build site workflow regenerates the homepage, briefings page, search index and RSS. Check **Actions → Build site**, then check the Pages deployment and live website. A successful PR is not confirmation that the website has deployed. If branch-based Pages does not rebuild after the generated-file commit, trigger the normal Pages deployment as a repository maintainer.
+7. To correct an existing post, open **Site content** → **Edit post**. The slug is kept stable so existing links continue working. If the repository record changed after you opened it, start from the latest version rather than overwriting another editor's change.
+
+The desk is a static tool, not a private server: anyone can open its interface, but public site visitors cannot write to GitHub without repository authorization. The access token is sent only to GitHub's API and is not stored in local storage. Drafts, including submitted-draft records, remain on the current browser only; they are not shared newsroom documents. The source-linked publishing flow is deliberately separate from the fictional archive. This version does not support scheduled publishing, uploaded media, subscriber accounts, or a multi-user database; only the existing briefing stream is affected.
+
+### Editorial tests
+
+```bash
+npm test
+npm run build
+```
+
+Tests exercise validation, the source allowlist, duplicate/conflicting edits, branch/commit/PR requests with a mocked GitHub API, and the generation of escaped extended content, homepage, RSS and search. Synthetic posts are tested only in a temporary directory; no test post is committed.
