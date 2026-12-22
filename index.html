@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/home-navigation.css">
   <link rel="stylesheet" href="css/home.css?v=frontpage-1">
+  <link rel="stylesheet" href="css/home-improve.css?v=toi-1">
   <script>
     (function () {
       try {
@@ -145,21 +146,55 @@
 
   <main id="main" class="wrap">
 
-    <!-- HOME_BRIEFINGS_START -->
-<section class="source-briefings top-story" aria-label="Current source-linked briefings"><div class="briefings-lead-grid"><article class="briefing-lead" id="nvidia-server-diversion"><p class="kicker">Technology and export controls</p><h1 class="briefing-lead__title"><a class="hl" href="live.html#nvidia-server-diversion">US indictment alleges Nvidia-server diversion to China</a></h1><p class="briefing-lead__summary">US prosecutors allege that a Chinese national working with Singapore-based Megaspeed and two server-company employees arranged to divert servers containing Nvidia chips into China. The charges remain allegations, not findings of guilt.</p><p class="briefing-meta">Reviewed 8 Dec 2026 UTC · <a class="hl" href="live.html#nvidia-server-diversion">Read the briefing</a></p><p class="briefing-sources"><span>Sources:</span> <a href="https://www.bbc.com/news/articles/cm3wg2131z7yo" target="_blank" rel="noopener noreferrer">BBC News</a></p></article><aside class="briefings-rail" aria-label="More briefings"><h2 class="rail-title">More briefings</h2><ul class="briefings-rail__list"><li class="briefings-rail__item"><p class="kicker">European politics</p><h3><a class="hl" href="live.html#saxony-anhalt-premier">AfD leader becomes premier of Saxony-Anhalt</a></h3></li><li class="briefings-rail__item"><p class="kicker">US and NATO</p><h3><a class="hl" href="live.html#pentagon-shutdown-contingency">Pentagon draft outlines Europe and Ukraine aid cuts if shutdown occurs</a></h3></li></ul><a class="section-link" href="live.html">All briefings →</a></aside></div><p class="briefings-note">Original summaries with links to source reporting. Not a real-time feed.</p></section>
-<!-- HOME_BRIEFINGS_END -->
-
-    <!-- FRONT RIVER -->
-    <div class="lede" aria-label="Lead story">
-      <article class="lede-body lede-story">
+    <!-- HERO: lead story with photo, top stories rail, most read -->
+    <section class="toi-hero" aria-label="Top stories">
+      <article class="toi-lead">
+        <a class="toi-lead__media" href="articles/munitions-race.html">
+          <span class="toi-lead__flag">Lead investigation</span>
+          <img src="assets/img/art-munitions.svg" alt="Abstract illustration of three brass shell casings on a production line" width="1600" height="900">
+        </a>
         <p class="kicker"><a href="defense.html">Defense industry</a><span class="sep" aria-hidden="true"></span><span class="muted">Investigation</span></p>
-        <h2 class="lede-title"><a class="hl" href="articles/munitions-race.html">The Munitions Race Nobody Planned For</a></h2>
-        <p class="deck">A three-year war has consumed stocks that took three decades to build. Rebuilding them is now the alliance's biggest industrial project — and its least glamorous.</p>
+        <h1 class="toi-lead__title"><a class="hl" href="articles/munitions-race.html">The Munitions Race Nobody Planned For</a></h1>
+        <p class="toi-lead__deck">A three-year war has consumed stocks that took three decades to build. Rebuilding them is now the alliance's biggest industrial project — and its least glamorous.</p>
         <p class="byline"><span class="avatar" aria-hidden="true">MH</span> <b>By <a class="hl" href="authors/marcus-hale.html">Marcus Hale</a></b> · 11 min read<span class="dot" aria-hidden="true"></span>Fictional sample</p>
       </article>
-      <a class="lede-media" href="articles/munitions-race.html">
-        <img src="assets/img/art-munitions.svg" alt="Abstract illustration of three brass shell casings on a production line" width="1600" height="900">
-      </a>
+
+      <div class="toi-topstories" aria-label="More top stories">
+        <h2 class="toi-colhead">Top stories</h2>
+        <article class="toi-story">
+          <a class="toi-story__thumb" href="articles/emergency-talks-corridor.html"><img src="assets/img/art-corridor.svg" alt="Illustration of a checkpoint gate across a reopened supply corridor" loading="lazy" width="1600" height="900"></a>
+          <div>
+            <p class="kicker"><a href="world.html">World</a></p>
+            <h3><a class="hl" href="articles/emergency-talks-corridor.html">Emergency Talks Resume as the Northern Corridor Reopens</a></h3>
+            <p class="card-meta">By Tomas Lindqvist · 7 min</p>
+          </div>
+        </article>
+        <article class="toi-story">
+          <a class="toi-story__thumb" href="articles/chemical-no-one-will-build.html"><img src="assets/img/art-chemical.svg" alt="Illustration of an industrial munitions plant" loading="lazy" width="1600" height="900"></a>
+          <div>
+            <p class="kicker"><a href="defense.html">Defense</a></p>
+            <h3><a class="hl" href="articles/chemical-no-one-will-build.html">The Chemical No One Will Build</a></h3>
+            <p class="card-meta">By Marcus Hale · 10 min</p>
+          </div>
+        </article>
+        <article class="toi-story">
+          <a class="toi-story__thumb" href="articles/counting-tanks-from-orbit.html"><img src="assets/img/science.svg" alt="Illustration of orbital imagery under analysis" loading="lazy" width="1600" height="900"></a>
+          <div>
+            <p class="kicker"><a href="intelligence.html">Intelligence</a></p>
+            <h3><a class="hl" href="articles/counting-tanks-from-orbit.html">Counting Tanks From Orbit</a></h3>
+            <p class="card-meta">By Priya Raghavan · 9 min</p>
+          </div>
+        </article>
+        <article class="toi-story">
+          <a class="toi-story__thumb" href="articles/four-hours-of-silence.html"><img src="assets/img/tech.svg" alt="Illustration of a satellite above Earth" loading="lazy" width="1600" height="900"></a>
+          <div>
+            <p class="kicker"><a href="technology.html">Technology</a></p>
+            <h3><a class="hl" href="articles/four-hours-of-silence.html">Four Hours of Silence: What the Blackout Taught Us</a></h3>
+            <p class="card-meta">By Jun Park · 9 min</p>
+          </div>
+        </article>
+      </div>
+
       <aside class="rail most-read" aria-labelledby="most-read-title">
         <h2 class="rail-title" id="most-read-title">Most read</h2>
         <ol class="rail-list">
@@ -170,7 +205,11 @@
           <li><span class="rank">5</span><div><h3><a class="hl" href="articles/case-for-boring-deterrence.html">The Case for Boring Deterrence</a></h3><span class="meta">Opinion · 6 min</span></div></li>
         </ol>
       </aside>
-    </div>
+    </section>
+
+    <!-- HOME_BRIEFINGS_START -->
+<section class="source-briefings top-story" aria-label="Current source-linked briefings"><div class="briefings-lead-grid"><article class="briefing-lead" id="nvidia-server-diversion"><p class="kicker">Technology and export controls</p><h1 class="briefing-lead__title"><a class="hl" href="live.html#nvidia-server-diversion">US indictment alleges Nvidia-server diversion to China</a></h1><p class="briefing-lead__summary">US prosecutors allege that a Chinese national working with Singapore-based Megaspeed and two server-company employees arranged to divert servers containing Nvidia chips into China. The charges remain allegations, not findings of guilt.</p><p class="briefing-meta">Reviewed 8 Dec 2026 UTC · <a class="hl" href="live.html#nvidia-server-diversion">Read the briefing</a></p><p class="briefing-sources"><span>Sources:</span> <a href="https://www.bbc.com/news/articles/cm3wg2131z7yo" target="_blank" rel="noopener noreferrer">BBC News</a></p></article><aside class="briefings-rail" aria-label="More briefings"><h2 class="rail-title">More briefings</h2><ul class="briefings-rail__list"><li class="briefings-rail__item"><p class="kicker">European politics</p><h3><a class="hl" href="live.html#saxony-anhalt-premier">AfD leader becomes premier of Saxony-Anhalt</a></h3></li><li class="briefings-rail__item"><p class="kicker">US and NATO</p><h3><a class="hl" href="live.html#pentagon-shutdown-contingency">Pentagon draft outlines Europe and Ukraine aid cuts if shutdown occurs</a></h3></li></ul><a class="section-link" href="live.html">All briefings →</a></aside></div><p class="briefings-note">Original summaries with links to source reporting. Not a real-time feed.</p></section>
+<!-- HOME_BRIEFINGS_END -->
 
     <!-- THE LATEST -->
     <section class="section home-section latest-band" aria-labelledby="latest-title">
@@ -212,37 +251,38 @@
       </script>
     </section>
 
-    <!-- WORLD -->
+    <!-- WORLD: photo feature + thumbnail rows -->
     <section class="section home-section" aria-labelledby="world-title">
       <div class="section-head">
         <h2 class="section-title" id="world-title">World</h2>
         <a class="section-link" href="world.html">All coverage →</a>
       </div>
-      <div class="grid-4">
-        <article class="card">
-          <a class="card-media" href="articles/emergency-talks-corridor.html"><img src="assets/img/art-corridor.svg" alt="Illustration of a checkpoint gate across a reopened supply corridor" loading="lazy" width="1600" height="900"></a>
-          <p class="kicker"><a href="world.html">Diplomacy</a></p>
-          <h3 class="card-title"><a class="hl" href="articles/emergency-talks-corridor.html">Emergency Talks Resume as the Northern Corridor Reopens</a></h3>
-          <p class="card-meta">By Tomas Lindqvist · 7 min</p>
-        </article>
-        <article class="card">
+      <div class="toi-band-grid">
+        <article class="card feature">
           <a class="card-media" href="articles/alliance-talks-third-day.html"><img src="assets/img/art-alliance.svg" alt="Illustration of allied delegations around a negotiating table" loading="lazy" width="1600" height="900"></a>
           <p class="kicker"><a href="world.html">Alliances</a></p>
           <h3 class="card-title"><a class="hl" href="articles/alliance-talks-third-day.html">Alliance Talks Enter a Third Day as Burden-Sharing Fight Escalates</a></h3>
+          <p class="card-summary">The communique is 14 pages long. The fight is over two paragraphs — and everyone knows it.</p>
           <p class="card-meta">By Amara Diallo · 8 min</p>
         </article>
-        <article class="card">
-          <a class="card-media" href="articles/small-state-leverage.html"><img src="assets/img/art-leverage.svg" alt="Illustration of a small state holding outsized weight among larger powers" loading="lazy" width="1600" height="900"></a>
-          <p class="kicker"><a href="world.html">Statecraft</a></p>
-          <h3 class="card-title"><a class="hl" href="articles/small-state-leverage.html">The Small State With Outsized Leverage</a></h3>
-          <p class="card-meta">By Tomas Lindqvist · 8 min</p>
-        </article>
-        <article class="card">
-          <a class="card-media" href="articles/border-agreement-twenty-years.html"><img src="assets/img/art-border.svg" alt="Illustration of a surveyed border line across open terrain" loading="lazy" width="1600" height="900"></a>
-          <p class="kicker"><a href="world.html">Borders</a></p>
-          <h3 class="card-title"><a class="hl" href="articles/border-agreement-twenty-years.html">A Border Agreement, Twenty Years in the Making</a></h3>
-          <p class="card-meta">By Amara Diallo · 6 min</p>
-        </article>
+        <div class="toi-rows">
+          <article class="toi-story">
+            <a class="toi-story__thumb" href="articles/small-state-leverage.html"><img src="assets/img/art-leverage.svg" alt="Illustration of a small state holding outsized weight among larger powers" loading="lazy" width="1600" height="900"></a>
+            <div>
+              <p class="kicker"><a href="world.html">Statecraft</a></p>
+              <h3><a class="hl" href="articles/small-state-leverage.html">The Small State With Outsized Leverage</a></h3>
+              <p class="card-meta">By Tomas Lindqvist · 8 min</p>
+            </div>
+          </article>
+          <article class="toi-story">
+            <a class="toi-story__thumb" href="articles/border-agreement-twenty-years.html"><img src="assets/img/art-border.svg" alt="Illustration of a surveyed border line across open terrain" loading="lazy" width="1600" height="900"></a>
+            <div>
+              <p class="kicker"><a href="world.html">Borders</a></p>
+              <h3><a class="hl" href="articles/border-agreement-twenty-years.html">A Border Agreement, Twenty Years in the Making</a></h3>
+              <p class="card-meta">By Amara Diallo · 6 min</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -260,35 +300,36 @@
       </a>
     </section>
 
-    <!-- DEFENSE & INDUSTRY -->
+    <!-- DEFENSE & INDUSTRY: photo feature + thumbnail rows -->
     <section class="section home-section" aria-labelledby="defense-title">
       <div class="section-head">
         <h2 class="section-title" id="defense-title">Defense &amp; Industry</h2>
         <a class="section-link" href="defense.html">All coverage →</a>
       </div>
-      <div class="duo">
+      <div class="toi-band-grid">
         <article class="card feature">
-          <a class="card-media" href="articles/chemical-no-one-will-build.html"><img src="assets/img/art-chemical.svg" alt="Illustration of an industrial munitions plant" loading="lazy" width="1600" height="900"></a>
-          <p class="kicker"><a href="defense.html">Industrial base</a></p>
-          <h3 class="card-title"><a class="hl" href="articles/chemical-no-one-will-build.html">The Chemical No One Will Build</a></h3>
-          <p class="card-summary">Nitrocellulose is unglamorous, dangerous and indispensable. That is precisely why nobody wants to make it.</p>
-          <p class="card-meta">By Marcus Hale · 10 min</p>
+          <a class="card-media" href="articles/shipyard-cannot-hire.html"><img src="assets/img/art-shipyard.svg" alt="Illustration of a shipyard cradle and hull under construction" loading="lazy" width="1600" height="900"></a>
+          <p class="kicker"><a href="defense.html">Workforce</a></p>
+          <h3 class="card-title"><a class="hl" href="articles/shipyard-cannot-hire.html">The Shipyard That Cannot Hire Fast Enough</a></h3>
+          <p class="card-summary">The order book is full for a decade. The welding floor is short three hundred people, and the retirement wave is just beginning.</p>
+          <p class="card-meta">By Marcus Hale · 5 min</p>
         </article>
-        <div class="duo-side">
-          <article class="card">
-            <p class="kicker"><a href="defense.html">Workforce</a></p>
-            <h3 class="card-title"><a class="hl" href="articles/shipyard-cannot-hire.html">The Shipyard That Cannot Hire Fast Enough</a></h3>
-            <p class="card-meta">By Marcus Hale · 5 min</p>
+        <div class="toi-rows">
+          <article class="toi-story">
+            <a class="toi-story__thumb" href="articles/multi-year-contracts.html"><img src="assets/img/art-contracts.svg" alt="Illustration of stacked procurement contract folders" loading="lazy" width="1600" height="900"></a>
+            <div>
+              <p class="kicker"><a href="defense.html">Procurement</a></p>
+              <h3><a class="hl" href="articles/multi-year-contracts.html">Why Multi-Year Contracts Are the Whole Argument</a></h3>
+              <p class="card-meta">By Marcus Hale · 6 min</p>
+            </div>
           </article>
-          <article class="card">
-            <p class="kicker"><a href="defense.html">Procurement</a></p>
-            <h3 class="card-title"><a class="hl" href="articles/multi-year-contracts.html">Why Multi-Year Contracts Are the Whole Argument</a></h3>
-            <p class="card-meta">By Marcus Hale · 6 min</p>
-          </article>
-          <article class="card">
-            <p class="kicker"><a href="defense.html">Budgets</a></p>
-            <h3 class="card-title"><a class="hl" href="articles/continuing-resolution-shipyard.html">What a Continuing Resolution Does to a Shipyard</a></h3>
-            <p class="card-meta">By Marcus Hale · 7 min</p>
+          <article class="toi-story">
+            <a class="toi-story__thumb" href="articles/continuing-resolution-shipyard.html"><img src="assets/img/business.svg" alt="Illustration of a budget ledger with stalled columns" loading="lazy" width="1600" height="900"></a>
+            <div>
+              <p class="kicker"><a href="defense.html">Budgets</a></p>
+              <h3><a class="hl" href="articles/continuing-resolution-shipyard.html">What a Continuing Resolution Does to a Shipyard</a></h3>
+              <p class="card-meta">By Marcus Hale · 7 min</p>
+            </div>
           </article>
         </div>
       </div>
@@ -328,14 +369,13 @@
           <a class="section-link" href="technology.html">All coverage →</a>
         </div>
         <article class="card feature">
-          <a class="card-media" href="articles/four-hours-of-silence.html"><img src="assets/img/tech.svg" alt="Illustration of a satellite above Earth" loading="lazy" width="1600" height="900"></a>
-          <p class="kicker"><a href="technology.html">Infrastructure</a></p>
-          <h3 class="card-title"><a class="hl" href="articles/four-hours-of-silence.html">Four Hours of Silence: What the Blackout Taught Us</a></h3>
-          <p class="card-summary">The outage was brief. The lesson was not: civilian timing, navigation and finance now fail together.</p>
+          <a class="card-media" href="articles/satellites-silence-space-race.html"><img src="assets/img/tech.svg" alt="Illustration of a satellite above Earth" loading="lazy" width="1600" height="900"></a>
+          <p class="kicker"><a href="technology.html">Space</a></p>
+          <h3 class="card-title"><a class="hl" href="articles/satellites-silence-space-race.html">Satellites, Silence and the New Space Race</a></h3>
+          <p class="card-summary">The new race is not about flags or footprints. It is about who can see, talk and strike from orbit first.</p>
           <p class="card-meta">By Jun Park · 9 min</p>
         </article>
         <ul class="story-list">
-          <li><h3><a class="hl" href="articles/satellites-silence-space-race.html">Satellites, Silence and the New Space Race</a></h3><span class="meta">By Jun Park · 9 min</span></li>
           <li><h3><a class="hl" href="articles/machine-that-makes-machines.html">The Machine That Makes the Machines</a></h3><span class="meta">By Jun Park · 11 min</span></li>
         </ul>
       </div>
@@ -345,15 +385,14 @@
           <a class="section-link" href="intelligence.html">All coverage →</a>
         </div>
         <article class="card feature">
-          <a class="card-media" href="articles/counting-tanks-from-orbit.html"><img src="assets/img/science.svg" alt="Illustration of orbital imagery under analysis" loading="lazy" width="1600" height="900"></a>
+          <a class="card-media" href="articles/forty-years-satellite-data.html"><img src="assets/img/science.svg" alt="Illustration of long-run satellite imagery data" loading="lazy" width="1600" height="900"></a>
           <p class="kicker"><a href="intelligence.html">Imagery</a></p>
-          <h3 class="card-title"><a class="hl" href="articles/counting-tanks-from-orbit.html">Counting Tanks From Orbit</a></h3>
-          <p class="card-summary">A beginner's guide to what you can see from 500 kilometres up, and the three ways the count goes wrong.</p>
-          <p class="card-meta">By Priya Raghavan · 9 min</p>
+          <h3 class="card-title"><a class="hl" href="articles/forty-years-satellite-data.html">Forty Years of Satellite Data, One Very Clear Signal</a></h3>
+          <p class="card-summary">Strip away the outliers and four decades of imagery tell one story about how wars actually start.</p>
+          <p class="card-meta">By Priya Raghavan · 7 min</p>
         </article>
         <ul class="story-list">
           <li><h3><a class="hl" href="articles/open-sources-tell-us.html">What Open Sources Now Tell Us, and What They Don't</a></h3><span class="meta">By Tomas Lindqvist · 10 min</span></li>
-          <li><h3><a class="hl" href="articles/forty-years-satellite-data.html">Forty Years of Satellite Data, One Very Clear Signal</a></h3><span class="meta">By Priya Raghavan · 7 min</span></li>
         </ul>
       </div>
     </section>
