@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f0f0e">
+<title>Editorial Desk — The Defense Outlook</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="./editor.css">
+<script src="./editor-core.js" defer></script>
+<script src="./editor.js" defer></script>
+</head>
+<body class="editorial">
+<a class="skip-link" href="#main">Skip to workspace</a>
+<header class="desk-topbar">
+  <a class="desk-brand" href="../index.html"><span class="brand-mark">D<span>O</span></span><span><strong>The Defense Outlook</strong><small>EDITORIAL DESK</small></span></a>
+  <div class="top-actions"><a class="public-link" href="../index.html" target="_blank" rel="noopener noreferrer">View website ↗</a><button id="theme" class="subtle" type="button" aria-label="Toggle light and dark theme">Theme</button><button id="connect" class="connection-button" type="button"><span id="connection-dot" class="dot"></span><span id="connection-label">Connect GitHub</span></button></div>
+</header>
+<div class="desk-layout">
+  <aside class="sidebar">
+    <button id="new-post" class="primary wide" type="button"><span aria-hidden="true">+</span> New post</button>
+    <p class="nav-heading">Workspace</p>
+    <nav class="desk-nav" aria-label="Editorial workspace">
+      <button data-view="overview" class="nav-item active" type="button"><span aria-hidden="true">▦</span> Newsroom <span id="nav-total" class="nav-count"></span></button>
+      <button data-view="drafts" class="nav-item" type="button"><span aria-hidden="true">✎</span> Drafts <span id="nav-drafts" class="nav-count"></span></button>
+      <button data-view="archive" class="nav-item" type="button"><span aria-hidden="true">≡</span> Site content <span id="nav-archive" class="nav-count"></span></button>
+    </nav>
+    <div class="aside-footer"><p class="nav-heading">Publishing workflow</p><ol class="workflow"><li>Write and review sources</li><li>Submit a GitHub pull request</li><li>Merge and regenerate the site</li></ol><a href="https://github.com/HafizTalalAhmad/thedefenseoutlook.com/pulls" target="_blank" rel="noopener noreferrer">Review requests ↗</a></div>
+  </aside>
+  <main id="main" class="workspace">
+    <div id="notice" role="status" aria-live="polite" class="notice" hidden></div>
+    <section id="dashboard">
+      <div class="page-heading"><div><p class="eyebrow">Newsroom</p><h1 id="dashboard-title">Editorial workspace</h1><p id="dashboard-desc" class="muted">Create, review and manage source-linked reporting.</p></div><button class="secondary" id="refresh" type="button">Refresh content</button></div>
+      <div id="stats" class="metrics"><div class="metric"><small>In the archive</small><strong id="stat-archive">—</strong><span>Source-linked posts</span></div><div class="metric"><small>Local drafts</small><strong id="stat-drafts">0</strong><span>On this browser</span></div><div class="metric"><small>Submitted for review</small><strong id="stat-review">0</strong><span>Pull requests created here</span></div></div>
+      <section class="list-panel" aria-labelledby="list-title">
+        <div class="list-heading"><h2 id="list-title">All posts</h2><label class="sr-only" for="search">Search posts</label><input type="search" id="search" placeholder="Search headlines or topics"></div>
+        <div id="content-state" class="small muted" role="status"></div>
+        <div class="table-scroll"><table><thead><tr><th>Headline &amp; topic</th><th>Status</th><th>Reviewed (UTC)</th><th>Action</th></tr></thead><tbody id="post-list"></tbody></table></div>
+        <div id="empty" class="empty" hidden><h3>No posts found</h3><p>Start a new post or change your search.</p><button id="empty-new" class="primary" type="button">Create a post</button></div>
+      </section>
+      <p class="archive-note">This desk manages genuine source-linked posts only. The separate fictional sample archive is not edited here.</p>
+    </section>
+    <section id="composer" hidden>
+      <div class="page-heading editor-heading"><div><button class="back-link" id="back" type="button">← Return to newsroom</button><h1 id="editor-heading">Write a post</h1><p id="save-state" class="muted small" aria-live="polite">Draft stored on this browser.</p></div><div class="editor-actions"><button id="export" class="secondary" type="button">Export draft</button><button id="save" class="secondary" type="button">Save draft</button><button id="review" class="primary" type="button">Submit for review →</button></div></div>
+      <div class="compose-grid">
+        <div class="form-panel">
+          <div class="panel-heading"><span class="panel-index">01</span><h2>Post details</h2></div>
+          <div class="field"><label for="topic">Topic</label><input id="topic" list="topics" placeholder="e.g. Defense industry" maxlength="100"><datalist id="topics"><option>World</option><option>Middle East</option><option>Defense</option><option>Politics</option><option>Technology</option><option>Intelligence</option><option>Opinion</option><option>Analysis</option><option>Culture</option></datalist></div>
+          <div class="field"><label for="title">Headline</label><textarea id="title" rows="2" placeholder="Write a clear, factual headline" maxlength="250"></textarea></div>
+          <div class="field"><label for="slug">URL slug</label><input id="slug" placeholder="generated-from-headline" maxlength="100"><small>thedefenseoutlook.com/live.html#<span id="slug-hint">your-post</span></small></div>
+          <div class="field"><label for="summary">Summary <span id="summary-count" class="counter"></span></label><textarea id="summary" rows="5" placeholder="Summarize the verified developments in your own words." maxlength="1800"></textarea></div>
+          <div class="field"><label for="body">Full story <span class="optional">Optional</span></label><textarea id="body" rows="9" placeholder="Add context and analysis. Separate paragraphs with blank lines. Use ## for subheadings and &gt; for quotations." maxlength="30000"></textarea><small>Plain text; no HTML. Displays under the summary on the Briefings page.</small></div>
+          <div class="field"><label for="reviewed">Reviewed at (UTC)</label><input id="reviewed" type="datetime-local" step="60"><small>Set the date and time when you personally checked the reporting.</small></div>
+          <div class="panel-heading sources-heading"><span class="panel-index">02</span><h2>Source links</h2></div>
+          <p class="small muted">Add direct HTTPS article URLs from approved publishers, including BBC, Reuters, AP and Al Jazeera.</p>
+          <div id="source-list"></div>
+          <button class="secondary" id="add-source" type="button">+ Add a source</button>
+          <div class="panel-heading sources-heading"><span class="panel-index">03</span><h2>Homepage placement</h2></div>
+          <label class="check"><input type="checkbox" id="lead"><span><strong>Feature as homepage lead</strong><small>Move this post to the top of the briefing list when merged.</small></span></label>
+          <p id="editor-errors" class="error-text" role="alert" hidden></p>
+        </div>
+        <aside class="preview-panel" aria-label="Live preview">
+          <div class="preview-header"><h2>Live preview</h2><span class="preview-label">Reader view</span></div>
+          <div class="reader-preview"><div class="reader-brand">The Defense Outlook</div><p class="preview-topic" id="preview-topic">TOPIC</p><h3 id="preview-title">Your headline appears here</h3><p class="preview-dek" id="preview-summary">Add your summary to see the reader view.</p><div id="preview-body" class="preview-body"></div><p id="preview-date" class="preview-meta">Reviewed — UTC</p><div id="preview-sources" class="preview-sources">Sources: none yet</div></div>
+          <div class="checklist"><h3>Publication checklist</h3><ul id="checklist"></ul></div>
+          <div id="submitted-details" class="submitted-details" hidden></div><button id="discard" class="danger" type="button">Discard local draft</button>
+        </aside>
+      </div>
+    </section>
+  </main>
+</div>
+<dialog id="connect-dialog">
+  <div class="dialog-header"><div><p class="eyebrow">Repository access</p><h2>Connect GitHub</h2></div><button data-close="connect-dialog" type="button" class="close" aria-label="Close">×</button></div>
+  <p>To submit posts, use a fine-grained GitHub personal access token restricted to <strong>HafizTalalAhmad/thedefenseoutlook.com</strong>. Grant Contents: Read and write and Pull requests: Read and write. The editor never stores the token in browser storage; it stays in this tab's memory until disconnect or reload.</p>
+  <p><a class="external" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a repository-scoped token ↗</a></p>
+  <label for="token">GitHub access token</label><input id="token" type="password" autocomplete="off" placeholder="Paste your token">
+  <p id="connection-error" class="error-text" role="alert" hidden></p>
+  <div class="dialog-actions"><button data-close="connect-dialog" class="secondary" type="button">Cancel</button><button id="connect-submit" class="primary" type="button">Connect</button></div>
+</dialog>
+<dialog id="review-dialog">
+  <div class="dialog-header"><div><p class="eyebrow">Editorial review</p><h2>Submit this post?</h2></div><button data-close="review-dialog" type="button" class="close" aria-label="Close">×</button></div>
+  <div id="review-summary"></div>
+  <p>This creates a branch and pull request on GitHub. Nothing is published immediately. An authorized editor can review and merge it; the repository's build will then regenerate the site.</p>
+  <label class="check"><input id="confirm-review" type="checkbox"><span>I checked the sources, wrote an original summary and distinguished claims from verified facts.</span></label>
+  <p id="review-error" class="error-text" role="alert" hidden></p><p id="review-progress" role="status" class="small muted"></p>
+  <div class="dialog-actions"><button data-close="review-dialog" class="secondary" type="button">Cancel</button><button id="submit" class="primary" type="button" disabled>Create review request</button></div>
+</dialog>
+<dialog id="discard-dialog"><div class="dialog-header"><h2>Discard local draft?</h2><button data-close="discard-dialog" class="close" type="button" aria-label="Close">×</button></div><p>This removes the draft from this browser only. It does not delete a post from the website or close a GitHub pull request.</p><div class="dialog-actions"><button data-close="discard-dialog" type="button" class="secondary">Keep draft</button><button id="discard-confirm" type="button" class="primary">Discard draft</button></div></dialog>
+</body>
+</html>
