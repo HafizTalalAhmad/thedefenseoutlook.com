@@ -11,6 +11,12 @@
   const KEY = 'tdo-editor-drafts-v1';
   let drafts = [], posts = [], mode = 'overview', current = null, client = null;
   let sourceLabel = 'Not loaded', savingAvailable = true, busy = false, connectionPending = false;
+  let connectedLogin = '', expiration = 0;
+  const authEndpoint = window.EditorialAuth.validEndpoint(window.TDO_AUTH_ENDPOINT);
+  const authParams = new URLSearchParams(location.search);
+  const hasAuthCallback = ['code','state','error'].some(key=>authParams.has(key));
+  // Remove sensitive authorization query parameters before making any API requests.
+  if(hasAuthCallback) history.replaceState(null,'',location.pathname+location.hash);
   try {
     drafts = JSON.parse(localStorage.getItem(KEY) || '[]');
     if (!Array.isArray(drafts)) drafts = [];
@@ -146,7 +152,7 @@
       ['Original summary',p.summary.trim()],
       ['Review date recorded',p.reviewedAt&&Number.isFinite(Date.parse(p.reviewedAt))&&Date.parse(p.reviewedAt)<=Date.now()+60000],
       ['Approved source links',p.sources.length&&valid.length===p.sources.length],
-      ['GitHub connected',!!client]
+      ['GitHub signed in',!!client]
     ];
     $('checklist').replaceChildren(...checks.map(([label, ok])=> {const li=el('li',undefined,ok?'complete':'');li.append(el('span',ok?'✓':'○'),el('span',label));return li;}));
   }
@@ -174,15 +180,39 @@
       if(client){const data=await client.latest();posts=data.posts;sourceLabel='Loaded from GitHub main · not a deployment confirmation';}
       else {const r=await fetch('../content/briefings.json',{cache:'no-store'});if(!r.ok)throw Error('Could not load the site content.');const data=await r.json();if(!Array.isArray(data))throw Error('Invalid site content.');posts=data;sourceLabel='Loaded from website content file';}
       renderDashboard();
-    } catch(e){notify(e.message); if(!posts.length)sourceLabel='Not loaded';renderDashboard();}
+    } catch(e){if(/invalid or expired/.test(e.message))disconnect();notify(e.message); if(!posts.length)sourceLabel='Not loaded';renderDashboard();}
     finally{$('refresh').disabled=false;}
   }
   function connectionUI() {
-    $('connection-label').textContent=client?'GitHub connected · Disconnect':'Connect GitHub';
+    $('connection-label').textContent=client?(connectedLogin?'@'+connectedLogin+' · Sign out':'GitHub connected · Sign out'):'Sign in with GitHub';
     $('connection-dot').classList.toggle('connected',!!client);if(current)updatePreview();
   }
-  function showConnect() {error('connection-error','');$('token').value='';$('connect-dialog').showModal();}
-  $('connect').addEventListener('click',()=>{if(client){if(busy){notify('Wait for the current submission to finish before disconnecting.');return;}client=null;connectionUI();notify('Disconnected from GitHub.');}else showConnect();});
+  function disconnect(message) {
+    client=null;connectedLogin='';expiration=0;connectionUI();
+    if(message)notify(message);
+  }
+  function checkExpiration(){
+    if(client&&expiration&&Date.now()>=expiration&&!busy){
+      disconnect('GitHub sign-in expired. Sign in again; your local draft is still saved.');
+      return true;
+    }
+    return false;
+  }
+  function showConnect() {
+    error('connection-error','');$('token').value='';
+    $('github-signin').disabled=!authEndpoint;
+    $('auth-status').textContent=authEndpoint?'You will return to the Editorial Desk after authorizing GitHub.':'GitHub sign-in is awaiting secure service activation. Token access remains available.';
+    $('token-fallback').open=!authEndpoint;
+    $('connect-dialog').showModal();
+  }
+  $('connect').addEventListener('click',()=>{if(client){if(busy){notify('Wait for the current submission to finish before signing out.');return;}disconnect('Signed out of GitHub in this tab.');}else showConnect();});
+  $('github-signin').addEventListener('click',async()=>{
+    if(connectionPending||!authEndpoint)return;
+    if(current){persist();if(!savingAvailable){error('connection-error','Export your draft before signing in; browser storage is unavailable.');return;}}
+    connectionPending=true;$('github-signin').disabled=true;error('connection-error','');
+    try{location.assign(await window.EditorialAuth.begin(authEndpoint,current?.id));}
+    catch(e){error('connection-error',e.message);connectionPending=false;$('github-signin').disabled=false;}
+  });
   $('connect-submit').addEventListener('click',async()=>{
     if(connectionPending)return;
     const candidate=$('token').value.trim();
@@ -192,7 +222,7 @@
       const candidateClient=C.createGitHubClient(candidate);
       const data=await candidateClient.latest();
       // The repository is public; a successful authenticated read does not prove write permissions.
-      client=candidateClient;posts=data.posts;sourceLabel='Loaded from GitHub main · not a deployment confirmation';
+      client=candidateClient;connectedLogin='';expiration=0;posts=data.posts;sourceLabel='Loaded from GitHub main · not a deployment confirmation';
       $('token').value='';$('connect-dialog').close();connectionUI();renderDashboard();notify('Connected to GitHub. Write and pull-request permissions are checked on submission.');
     }catch(e){error('connection-error',e.message);}
     finally{connectionPending=false;$('connect-submit').disabled=false;}
@@ -203,7 +233,8 @@
     if(!current.original&&posts.some(x=>x.slug===post.slug))errors.push('This URL slug already exists.');
     if(errors.length){error('editor-errors',errors.join(' '));$('editor-errors').scrollIntoView({block:'center'});return;}
     if(current.request){notify('This draft already has a review request. Open it on GitHub.');return;}
-    if(!client){notify('Connect GitHub before submitting for review. Your draft is saved.');showConnect();return;}
+    checkExpiration();
+    if(!client){notify('Sign in with GitHub before submitting for review. Your draft is saved.');showConnect();return;}
     $('review-summary').replaceChildren(el('strong',post.title),el('small',post.topic+' · '+post.sources.length+' source(s) · '+(current.lead?'Homepage lead':'Keep current homepage lead')));
     $('confirm-review').checked=false;error('review-error','');$('review-progress').textContent='';$('submit').disabled=true;$('review-dialog').showModal();
   }
@@ -211,6 +242,7 @@
   $('confirm-review').addEventListener('change',()=>{$('submit').disabled=!$('confirm-review').checked||busy;});
   $('submit').addEventListener('click',async()=>{
     if(busy||!client||!current||!$('confirm-review').checked)return;
+    if(checkExpiration()){$('review-dialog').close();showConnect();return;}
     busy=true;$('submit').disabled=true;$('review').disabled=true;error('review-error','');$('review-progress').textContent='Checking current GitHub content…';
     const branch='editorial/briefing-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
     let partialBranch='';
@@ -218,9 +250,10 @@
       const pr=await client.submit({post:cleanedPost(),original:current.original,lead:current.lead,branch,onProgress:(message,created)=>{$('review-progress').textContent=message;if(created)partialBranch=created;}});
       current.request=pr;persist();$('review-dialog').close();renderSubmitted();notify('Review request created. Review and merge in GitHub to publish.',{url:pr.url,label:'Open pull request #'+pr.number+' ↗'});
     }catch(e){
+      if(/invalid or expired/.test(e.message)){disconnect('GitHub sign-in expired or was revoked. Your draft is saved.');}
       error('review-error',e.message+(partialBranch?' A review branch may have been created: '+partialBranch+'. Inspect it on GitHub before retrying.':''));
       $('review-progress').textContent='';$('review').disabled=false;
-    }finally{busy=false;$('submit').disabled=!$('confirm-review').checked;}
+    }finally{busy=false;checkExpiration();$('submit').disabled=!$('confirm-review').checked||!client;}
   });
   $('review-dialog').addEventListener('cancel',e=>{if(busy)e.preventDefault();});
   $('connect-dialog').addEventListener('cancel',e=>{if(connectionPending)e.preventDefault();});
@@ -236,5 +269,22 @@
   $('back').addEventListener('click',()=>showDashboard());$('new-post').addEventListener('click',newPost);$('empty-new').addEventListener('click',newPost);
   document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showDashboard(b.dataset.view)));
   $('search').addEventListener('input',renderDashboard);$('refresh').addEventListener('click',refresh);
-  showDashboard();refresh();
+  async function restoreSignIn(){
+    if(!hasAuthCallback)return refresh();
+    connectionPending=true;$('connect').disabled=true;notify('Verifying GitHub sign-in…');
+    try {
+      const session=await window.EditorialAuth.complete({endpoint:authEndpoint,params:authParams});
+      const candidate=C.createGitHubClient(session.token);
+      const data=await candidate.latest();
+      client=candidate;connectedLogin=session.login;expiration=Date.now()+session.expiresIn*1000;
+      posts=data.posts;sourceLabel='Loaded from GitHub main · not a deployment confirmation';
+      const draft=drafts.find(d=>d.id===session.draftId);
+      if(draft)openDraft(draft);
+      connectionUI();renderDashboard();
+      notify('Signed in as @'+connectedLogin+'. Your submissions still require editorial approval.');
+    } catch(e){notify(e.message || 'GitHub sign-in could not be completed.');await refresh();}
+    finally{connectionPending=false;$('connect').disabled=false;}
+  }
+  showDashboard();restoreSignIn();
+  setInterval(checkExpiration,30000);
 }());
