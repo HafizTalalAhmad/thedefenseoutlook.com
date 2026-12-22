@@ -83,7 +83,9 @@ async function main() {
     assert.equal(JSON.parse(read('assets/search-index.json'))[0].url,'live.html#editorial-desk-test');
     const first=read('live.html');execFileSync(process.execPath,[path.join(temp,'scripts/build-briefings.js')],{stdio:'pipe'});assert.equal(read('live.html'),first);
     // A malformed half-marker must fail rather than corrupting the homepage.
-    fs.writeFileSync(path.join(temp,'index.html'),read('index.html').replace('<!-- HOME_BRIEFINGS_START -->','<!-- TICKER_ITEMS_START --><!-- HOME_BRIEFINGS_START -->'));
+    // Removing the closing briefings marker breaks every supported homepage
+    // layout — with or without ticker markers — so the build must throw.
+    fs.writeFileSync(path.join(temp,'index.html'),read('index.html').replace('<!-- HOME_BRIEFINGS_END -->',''));
     assert.throws(()=>execFileSync(process.execPath,[path.join(temp,'scripts/build-briefings.js')],{stdio:'pipe'}));
   }finally{fs.rmSync(temp,{recursive:true,force:true});}
   console.log('Editorial desk tests passed: existing content, validation, source policy, draft placement, stale-edit protection, Unicode, mocked GitHub review requests, escaped rendering, RSS/search and rebuild idempotence.');
