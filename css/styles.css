@@ -1518,3 +1518,13 @@ input { font: inherit; }
 .briefing-story p, .briefing-story h3, .briefing-story blockquote { margin: 0 0 1rem; }
 .briefing-story h3 { font-size: 1.35rem; color: var(--ink); }
 .briefing-story blockquote { border-left: 2px solid var(--accent); padding-left: 1rem; font-style: italic; }
+
+/* Editorial Desk publication placements and source-linked article pages */
+.editorial-photo{margin:1rem 0;max-width:100%}
+.editorial-photo img{display:block;width:100%;height:auto;max-height:480px;object-fit:contain}
+.editorial-photo figcaption{font-size:.8rem;color:var(--ink-3);margin-top:.4rem}
+.editorial-article{max-width:850px;margin:0 auto;padding-bottom:3rem}
+.editorial-article .briefing-story{font-size:1.15rem;line-height:1.8}
+.editorial-breaking{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;border-block:1px solid var(--rule);margin-bottom:1.5rem;padding:.75rem 0}
+.editorial-breaking strong{color:var(--accent);text-transform:uppercase;font-size:.8rem}
+.editorial-breaking .ticker-item{white-space:normal}
