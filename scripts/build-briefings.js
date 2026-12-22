@@ -6,30 +6,7 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://thedefenseoutlook.com';
-const ALLOWED_SOURCE_HOSTS = new Set([
-  'apnews.com',
-  'www.apnews.com',
-  'reuters.com',
-  'www.reuters.com',
-  'afp.com',
-  'www.afp.com',
-  'bloomberg.com',
-  'www.bloomberg.com',
-  'dpa-international.com',
-  'www.dpa-international.com',
-  'kyodonews.net',
-  'english.kyodonews.net',
-  'aa.com.tr',
-  'www.aa.com.tr',
-  'bbc.com',
-  'www.bbc.com',
-  'bbc.co.uk',
-  'www.bbc.co.uk',
-  'cnn.com',
-  'www.cnn.com',
-  'aljazeera.com',
-  'www.aljazeera.com'
-]);
+const { validateCollection: validate } = require('../admin/editor-core.js');
 
 function readJson(file) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
@@ -58,59 +35,6 @@ function isoDate(value) {
   return isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10);
 }
 
-function validate(briefings) {
-  const errors = [];
-  const slugs = new Set();
-
-  if (!Array.isArray(briefings) || !briefings.length) {
-    return ['content/briefings.json must be a non-empty array.'];
-  }
-
-  briefings.forEach(function (briefing, index) {
-    const label = 'briefing[' + index + ']';
-    ['slug', 'topic', 'title', 'summary', 'reviewedAt'].forEach(function (field) {
-      if (!briefing || !briefing[field] || !String(briefing[field]).trim()) {
-        errors.push(label + ': missing required field "' + field + '".');
-      }
-    });
-
-    if (briefing && briefing.slug) {
-      if (!/^[a-z0-9-]+$/.test(briefing.slug)) {
-        errors.push(label + ': slug must contain only lowercase letters, numbers, and hyphens.');
-      }
-      if (slugs.has(briefing.slug)) errors.push(label + ': duplicate slug "' + briefing.slug + '".');
-      slugs.add(briefing.slug);
-    }
-
-    if (briefing && briefing.reviewedAt && isNaN(Date.parse(briefing.reviewedAt))) {
-      errors.push(label + ': reviewedAt must be a valid ISO date.');
-    }
-
-    if (!briefing || !Array.isArray(briefing.sources) || !briefing.sources.length) {
-      errors.push(label + ': at least one source is required.');
-      return;
-    }
-
-    briefing.sources.forEach(function (source, sourceIndex) {
-      let parsed;
-      try {
-        parsed = new URL(source.url);
-      } catch (error) {
-        errors.push(label + '.sources[' + sourceIndex + ']: URL is invalid.');
-        return;
-      }
-      if (!source.name || !String(source.name).trim()) {
-        errors.push(label + '.sources[' + sourceIndex + ']: source name is required.');
-      }
-      if (parsed.protocol !== 'https:' || !ALLOWED_SOURCE_HOSTS.has(parsed.hostname)) {
-        errors.push(label + '.sources[' + sourceIndex + ']: source URL must use HTTPS and an approved publisher host.');
-      }
-    });
-  });
-
-  return errors;
-}
-
 function reviewedLabel(value) {
   return new Intl.DateTimeFormat('en-GB', {
     day: 'numeric',
@@ -127,12 +51,23 @@ function sourceLinks(sources) {
   }).join(' · ');
 }
 
+// Optional extended reporting is plain text, escaped before rendering.
+function storyBody(briefing) {
+  if (!briefing.body || !briefing.body.length) return '';
+  return '<div class="briefing-story">' + briefing.body.map(function (paragraph) {
+    if (paragraph.startsWith('## ')) return '<h3>' + escapeHtml(paragraph.slice(3)) + '</h3>';
+    if (paragraph.startsWith('> ')) return '<blockquote>' + escapeHtml(paragraph.slice(2)) + '</blockquote>';
+    return '<p>' + escapeHtml(paragraph) + '</p>';
+  }).join('') + '</div>';
+}
+
 function briefingCard(briefing, compact) {
   const heading = compact ? 'h3' : 'h2';
   return '<article class="briefing-card" id="' + escapeHtml(briefing.slug) + '">' +
     '<p class="kicker">' + escapeHtml(briefing.topic) + '</p>' +
     '<' + heading + ' class="briefing-title">' + escapeHtml(briefing.title) + '</' + heading + '>' +
     '<p class="briefing-summary">' + escapeHtml(briefing.summary) + '</p>' +
+    storyBody(briefing) +
     '<p class="briefing-meta">Reviewed ' + escapeHtml(reviewedLabel(briefing.reviewedAt)) + '</p>' +
     '<p class="briefing-sources"><span>Sources:</span> ' + sourceLinks(briefing.sources) + '</p>' +
     '</article>';
@@ -260,7 +195,7 @@ function buildSearchIndex(briefings) {
         return source.name;
       }).join(', '),
       image: 'assets/img/og.png',
-      keywords: [briefing.topic, briefing.title, briefing.summary].join(' '),
+      keywords: [briefing.topic, briefing.title, briefing.summary].concat(briefing.body || []).join(' '),
       kind: 'briefing',
       sources: briefing.sources
     };
@@ -333,13 +268,21 @@ function main() {
     homeBriefings(briefings),
     'index.html'
   );
-  const indexWithTicker = replaceMarkedRegion(
+  // The newer homepage navigation intentionally omits the ticker.
+  // Keep supporting the earlier layout when both markers exist, and fail
+  // clearly if a template has only one marker rather than silently corrupt it.
+  const hasTickerStart = indexWithBriefings.includes('<!-- TICKER_ITEMS_START -->');
+  const hasTickerEnd = indexWithBriefings.includes('<!-- TICKER_ITEMS_END -->');
+  if (hasTickerStart !== hasTickerEnd) {
+    throw new Error('index.html: incomplete ticker markers.');
+  }
+  const indexWithTicker = hasTickerStart ? replaceMarkedRegion(
     indexWithBriefings,
     '<!-- TICKER_ITEMS_START -->',
     '<!-- TICKER_ITEMS_END -->',
     tickerItems(briefings),
     'index.html'
-  );
+  ) : indexWithBriefings;
 
   const live = fs.readFileSync(path.join(ROOT, 'live.html'), 'utf8');
   const liveWithBriefings = replaceMarkedRegion(
