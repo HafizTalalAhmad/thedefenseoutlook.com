@@ -68,7 +68,7 @@ async function main() {
   // Build against an isolated fixture; never touch the real content file.
   const temp=fs.mkdtempSync(path.join(os.tmpdir(),'tdo-editor-test-'));
   try{
-    for (const file of ['scripts/build-briefings.js','admin/editor-core.js','index.html','live.html','assets/search-index.json']){
+    for (const file of ['scripts/build-briefings.js','admin/editor-core.js','index.html','live.html','assets/search-index.json','defense.html','world.html','sitemap.xml']){
       const target=path.join(temp,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(__dirname,'..',file),target);
     }
     fs.mkdirSync(path.join(temp,'content'));fs.writeFileSync(path.join(temp,'content/briefings.json'),JSON.stringify(lead));
@@ -80,8 +80,55 @@ async function main() {
     assert(read('live.html').includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
     assert(!read('live.html').includes('<script>alert(1)</script>'));
     assert(read('rss.xml').includes('editorial-desk-test'));
-    assert.equal(JSON.parse(read('assets/search-index.json'))[0].url,'live.html#editorial-desk-test');
+    assert.equal(JSON.parse(read('assets/search-index.json'))[0].url,C.articleURL(testPost));
     const first=read('live.html');execFileSync(process.execPath,[path.join(temp,'scripts/build-briefings.js')],{stdio:'pipe'});assert.equal(read('live.html'),first);
+    // Explicit publication settings: routing, disjoint placements, article
+    // pages, independent syndication and legacy-compatible lead replacement.
+    const pub={type:'news',section:'defense',home:'section-only',ticker:false,live:false,rss:false,author:'Desk test author'};
+    const routed={...testPost,slug:'section-only-fixture',title:'Synthetic section-only story',publication:pub};
+    const featured={...testPost,slug:'featured-fixture',title:'Synthetic featured story',publication:{...pub,home:'featured',live:true,rss:true}};
+    const latest={...testPost,slug:'latest-fixture',title:'Synthetic latest story',publication:{...pub,home:'latest',ticker:true}};
+    const main={...testPost,slug:'main-fixture',title:'Synthetic main headline',publication:{...pub,home:'lead'}};
+    assert(C.validate({...routed,publication:{...pub,type:'unknown'}}).length);
+    assert(C.validate({...routed,publication:{...pub,type:'opinion',ticker:true}}).length);
+    assert(C.validate({...routed,image:{path:'../unsafe.svg',alt:'test',credit:'test'}}).length);
+    let collection=C.prepareCollection(existing,main,null,false);
+    collection=C.prepareCollection(collection,featured,null,true);
+    collection=C.prepareCollection(collection,latest,null,false);
+    collection=C.prepareCollection(collection,routed,null,false);
+    assert.equal(collection[0].slug,main.slug);
+    assert.deepEqual(C.validateCollection(collection),[]);
+    const newLead={...main,slug:'new-lead-fixture'};
+    assert.equal(C.prepareCollection(collection,newLead,null,true).find(p=>p.slug===main.slug).publication.home,'featured');
+    fs.writeFileSync(path.join(temp,'content/briefings.json'),JSON.stringify(collection));
+    execFileSync(process.execPath,[path.join(temp,'scripts/build-briefings.js')],{stdio:'pipe'});
+    const home=read('index.html');
+    assert(home.includes('Synthetic main headline') && home.includes('Featured stories') && home.includes('Latest news') && home.includes('Breaking news'));
+    assert(!home.includes(routed.title));
+    assert(!read('live.html').includes(routed.title) && !read('rss.xml').includes(routed.slug));
+    assert(read('live.html').includes(featured.title) && read('rss.xml').includes(featured.slug));
+    assert(read('defense.html').includes(routed.title) && !read('world.html').includes(routed.title));
+    assert(read(C.articleURL(routed)).includes('Desk test author') && read(C.articleURL(routed)).includes('&lt;script&gt;'));
+    assert(read('sitemap.xml').includes(C.articleURL(routed)));
+    assert(JSON.parse(read('assets/search-index.json')).some(x=>x.url===C.articleURL(routed) && x.section==='Defense'));
+    const tinyJpeg='/9j//9k='; // signature-only fixture: no real image or publication
+    const withImage={...routed,slug:'image-fixture',image:{path:'assets/img/editorial/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.jpg',alt:'Fixture',credit:'Test credit'}};
+    assert(C.validImageData(tinyJpeg));
+    calls.length=0;
+    await client.submit({post:withImage,original:null,branch:'editorial/image-test',imageData:tinyJpeg});
+    assert.equal(calls[3].route,'/contents/'+withImage.image.path);
+    assert.equal(calls[4].route,'/contents/'+C.CONTENT);
+    assert.equal(calls[5].route,'/pulls');
+    calls.length=0;
+    await assert.rejects(()=>client.submit({post:withImage,original:null,branch:'editorial/invalid-image'}),/missing or invalid/);
+    assert.deepEqual(calls.map(c=>c.method),['GET','GET']);
+    fs.mkdirSync(path.join(temp,'assets/img/editorial'),{recursive:true});fs.writeFileSync(path.join(temp,withImage.image.path),Buffer.from(tinyJpeg,'base64'));
+    fs.writeFileSync(path.join(temp,'content/briefings.json'),JSON.stringify([{...withImage,publication:{...pub,live:false,rss:false}}]));
+    execFileSync(process.execPath,[path.join(temp,'scripts/build-briefings.js')],{stdio:'pipe'});
+    assert(read(C.articleURL(withImage)).includes('Test credit'));
+    assert(read('live.html').includes('No current briefings selected'));
+    assert(!read('rss.xml').includes('<item>'));
+
     // A malformed half-marker must fail rather than corrupting the homepage.
     fs.writeFileSync(path.join(temp,'index.html'),read('index.html').replace('<!-- HOME_BRIEFINGS_START -->','<!-- TICKER_ITEMS_START --><!-- HOME_BRIEFINGS_START -->'));
     assert.throws(()=>execFileSync(process.execPath,[path.join(temp,'scripts/build-briefings.js')],{stdio:'pipe'}));
