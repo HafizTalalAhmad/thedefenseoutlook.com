@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://tdo-editorial-auth.htadotrta-a4d.workers.dev; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0f0f0e">
 <title>Editorial Desk — The Defense Outlook</title>
@@ -12,13 +12,15 @@
 <link rel="stylesheet" href="../css/styles.css">
 <link rel="stylesheet" href="./editor.css">
 <script src="./editor-core.js" defer></script>
+<script src="./auth-config.js" defer></script>
+<script src="./github-auth.js" defer></script>
 <script src="./editor.js" defer></script>
 </head>
 <body class="editorial">
 <a class="skip-link" href="#main">Skip to workspace</a>
 <header class="desk-topbar">
   <a class="desk-brand" href="../index.html"><span class="brand-mark">D<span>O</span></span><span><strong>The Defense Outlook</strong><small>EDITORIAL DESK</small></span></a>
-  <div class="top-actions"><a class="public-link" href="../index.html" target="_blank" rel="noopener noreferrer">View website ↗</a><button id="theme" class="subtle" type="button" aria-label="Toggle light and dark theme">Theme</button><button id="connect" class="connection-button" type="button"><span id="connection-dot" class="dot"></span><span id="connection-label">Connect GitHub</span></button></div>
+  <div class="top-actions"><a class="public-link" href="../index.html" target="_blank" rel="noopener noreferrer">View website ↗</a><button id="theme" class="subtle" type="button" aria-label="Toggle light and dark theme">Theme</button><button id="connect" class="connection-button" type="button"><span id="connection-dot" class="dot"></span><span id="connection-label">Sign in with GitHub</span></button></div>
 </header>
 <div class="desk-layout">
   <aside class="sidebar">
@@ -74,12 +76,17 @@
   </main>
 </div>
 <dialog id="connect-dialog">
-  <div class="dialog-header"><div><p class="eyebrow">Repository access</p><h2>Connect GitHub</h2></div><button data-close="connect-dialog" type="button" class="close" aria-label="Close">×</button></div>
+  <div class="dialog-header"><div><p class="eyebrow">Repository access</p><h2>Sign in with GitHub</h2></div><button data-close="connect-dialog" type="button" class="close" aria-label="Close">×</button></div>
+  <p>Use your own GitHub account to submit posts for editorial approval. Only authorized repository collaborators have publishing access.</p>
+  <button id="github-signin" type="button" class="primary wide">Continue with GitHub ↗</button>
+  <p id="auth-status" class="small muted" role="status"></p>
+  <details id="token-fallback"><summary>Use a personal access token instead</summary>
   <p>To submit posts, use a fine-grained GitHub personal access token restricted to <strong>HafizTalalAhmad/thedefenseoutlook.com</strong>. Grant Contents: Read and write and Pull requests: Read and write. The editor never stores the token in browser storage; it stays in this tab's memory until disconnect or reload.</p>
   <p><a class="external" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a repository-scoped token ↗</a></p>
   <label for="token">GitHub access token</label><input id="token" type="password" autocomplete="off" placeholder="Paste your token">
+  <div class="dialog-actions"><button data-close="connect-dialog" class="secondary" type="button">Cancel</button><button id="connect-submit" class="primary" type="button">Connect token</button></div>
+  </details>
   <p id="connection-error" class="error-text" role="alert" hidden></p>
-  <div class="dialog-actions"><button data-close="connect-dialog" class="secondary" type="button">Cancel</button><button id="connect-submit" class="primary" type="button">Connect</button></div>
 </dialog>
 <dialog id="review-dialog">
   <div class="dialog-header"><div><p class="eyebrow">Editorial review</p><h2>Submit this post?</h2></div><button data-close="review-dialog" type="button" class="close" aria-label="Close">×</button></div>
