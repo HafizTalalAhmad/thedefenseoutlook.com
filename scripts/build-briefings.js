@@ -290,13 +290,24 @@ function main() {
   if (hasTickerStart !== hasTickerEnd) {
     throw new Error('index.html: incomplete ticker markers.');
   }
-  const indexWithTicker = hasTickerStart ? replaceMarkedRegion(
+  const breaking = briefings.filter((p,i)=>C.publicationFor(p,i).ticker);
+  let indexWithTicker = hasTickerStart ? replaceMarkedRegion(
     indexWithBriefings,
     '<!-- TICKER_ITEMS_START -->',
     '<!-- TICKER_ITEMS_END -->',
-    tickerItems(briefings.filter((p,i)=>C.publicationFor(p,i).ticker)),
+    tickerItems(breaking),
     'index.html'
   ) : indexWithBriefings;
+  // The homepage can use the existing header ticker or the inline fallback.
+  // The header version must carry the same breaking-news label and must not
+  // present an empty "Live" strip when no editor has selected breaking news.
+  if (hasTickerStart) {
+    indexWithTicker = indexWithTicker
+      .replace(/<div class="ticker" aria-label="(?:Latest headlines ticker|Breaking news ticker)"(?: hidden)?>/,
+        '<div class="ticker" aria-label="Breaking news ticker"'+(breaking.length?'':' hidden')+'>')
+      .replace(/(<span class="ticker-label">[\s\S]*?<\/span>)(?:Live|Breaking news)(<\/span>)/,
+        '$1Breaking news$2');
+  }
 
   const live = fs.readFileSync(path.join(ROOT, 'live.html'), 'utf8');
   const liveWithBriefings = replaceMarkedRegion(
