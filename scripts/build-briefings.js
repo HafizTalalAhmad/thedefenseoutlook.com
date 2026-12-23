@@ -6,7 +6,8 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://thedefenseoutlook.com';
-const { validateCollection: validate } = require('../admin/editor-core.js');
+const C = require('../admin/editor-core.js');
+const { validateCollection: validate } = C;
 
 function readJson(file) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
@@ -61,65 +62,39 @@ function storyBody(briefing) {
   }).join('') + '</div>';
 }
 
+function photo(p, prefix='') {
+  return p.image ? '<figure class="editorial-photo"><img src="'+prefix+escapeHtml(p.image.path)+'" alt="'+escapeHtml(p.image.alt)+'" loading="lazy"><figcaption>'+escapeHtml(p.image.credit)+'</figcaption></figure>' : '';
+}
+function category(p) {
+  return p.publication ? escapeHtml(C.label(p.publication.type)+' · '+C.label(p.publication.section)+' · '+p.topic) : escapeHtml(p.topic);
+}
+function titleLink(p) {
+  return '<a class="hl" href="'+escapeHtml(C.publicURL(p))+'">'+escapeHtml(p.title)+'</a>';
+}
 function briefingCard(briefing, compact) {
   const heading = compact ? 'h3' : 'h2';
   return '<article class="briefing-card" id="' + escapeHtml(briefing.slug) + '">' +
-    '<p class="kicker">' + escapeHtml(briefing.topic) + '</p>' +
-    '<' + heading + ' class="briefing-title">' + escapeHtml(briefing.title) + '</' + heading + '>' +
-    '<p class="briefing-summary">' + escapeHtml(briefing.summary) + '</p>' +
-    storyBody(briefing) +
-    '<p class="briefing-meta">Reviewed ' + escapeHtml(reviewedLabel(briefing.reviewedAt)) + '</p>' +
-    '<p class="briefing-sources"><span>Sources:</span> ' + sourceLinks(briefing.sources) + '</p>' +
-    '</article>';
+    '<p class="kicker">' + category(briefing) + '</p>' +
+    '<' + heading + ' class="briefing-title">' + titleLink(briefing) + '</' + heading + '>' +
+    photo(briefing) + '<p class="briefing-summary">' + escapeHtml(briefing.summary) + '</p>' +
+    (compact?'':storyBody(briefing)) +
+    '<p class="briefing-meta">'+escapeHtml(briefing.publication?.author || 'The Defense Outlook')+' · Reviewed ' + escapeHtml(reviewedLabel(briefing.reviewedAt)) + '</p>' +
+    (compact?'':'<p class="briefing-sources"><span>Sources:</span> ' + sourceLinks(briefing.sources) + '</p>') + '</article>';
 }
-
-/* ------------------------------------------------------------------------
-   Homepage: BBC-style top story.
-   The first briefing becomes the dominant lead — the largest headline on
-   the page and the page's single h1 — and the remaining briefings sit in
-   a secondary rail. The sample-archive lede below renders as h2 so the
-   first heading in the outline is the page's primary story.
-   ------------------------------------------------------------------------ */
-function homeBriefings(briefings) {
-  const lead = briefings[0];
-  const rest = briefings.slice(1);
-
-  const leadHtml =
-    '<article class="briefing-lead" id="' + escapeHtml(lead.slug) + '">' +
-    '<p class="kicker">' + escapeHtml(lead.topic) + '</p>' +
-    '<h1 class="briefing-lead__title"><a class="hl" href="live.html#' + escapeHtml(lead.slug) + '">' +
-    escapeHtml(lead.title) + '</a></h1>' +
-    '<p class="briefing-lead__summary">' + escapeHtml(lead.summary) + '</p>' +
-    '<p class="briefing-meta">Reviewed ' + escapeHtml(reviewedLabel(lead.reviewedAt)) +
-    ' · <a class="hl" href="live.html#' + escapeHtml(lead.slug) + '">Read the briefing</a></p>' +
-    '<p class="briefing-sources"><span>Sources:</span> ' + sourceLinks(lead.sources) + '</p>' +
-    '</article>';
-
-  const railHtml = rest.map(function (briefing) {
-    return '<li class="briefings-rail__item">' +
-      '<p class="kicker">' + escapeHtml(briefing.topic) + '</p>' +
-      '<h3><a class="hl" href="live.html#' + escapeHtml(briefing.slug) + '">' +
-      escapeHtml(briefing.title) + '</a></h3>' +
-      '</li>';
-  }).join('');
-
-  const rail = rest.length
-    ? '<aside class="briefings-rail" aria-label="More briefings">' +
-      '<h2 class="rail-title">More briefings</h2>' +
-      '<ul class="briefings-rail__list">' + railHtml + '</ul>' +
-      '<a class="section-link" href="live.html">All briefings \u2192</a>' +
-      '</aside>'
-    : '';
-
-  return '<section class="source-briefings top-story" aria-label="Current source-linked briefings">' +
-    '<div class="briefings-lead-grid">' +
-    leadHtml +
-    rail +
-    '</div>' +
-    '<p class="briefings-note">Original summaries with links to source reporting. Not a real-time feed.</p>' +
-    '</section>';
+function homeBriefings(briefings, showTicker) {
+  const entries=briefings.map((p,i)=>({p,pub:C.publicationFor(p,i)}));
+  const lead=entries.find(x=>x.pub.home==='lead')?.p;
+  const featured=entries.filter(x=>x.pub.home==='featured').map(x=>x.p);
+  const latest=entries.filter(x=>x.pub.home==='latest').map(x=>x.p).sort((a,b)=>Date.parse(b.reviewedAt)-Date.parse(a.reviewedAt));
+  const breaking=entries.filter(x=>x.pub.ticker).map(x=>x.p);
+  const leadHtml=lead?'<article class="briefing-lead" id="'+escapeHtml(lead.slug)+'"><p class="kicker">'+category(lead)+'</p><h1 class="briefing-lead__title">'+titleLink(lead)+'</h1>'+photo(lead)+'<p class="briefing-lead__summary">'+escapeHtml(lead.summary)+'</p><p class="briefing-meta">Reviewed '+escapeHtml(reviewedLabel(lead.reviewedAt))+' · <a class="hl" href="'+escapeHtml(C.publicURL(lead))+'">Read the story</a></p><p class="briefing-sources"><span>Sources:</span> '+sourceLinks(lead.sources)+'</p></article>':'<h1 class="briefing-lead__title">The Defense Outlook</h1>';
+  const rail=featured.length?'<aside class="briefings-rail" aria-label="Featured stories"><h2 class="rail-title">Featured stories</h2><ul class="briefings-rail__list">'+featured.map(p=>'<li class="briefings-rail__item"><p class="kicker">'+category(p)+'</p><h3>'+titleLink(p)+'</h3>'+photo(p)+'</li>').join('')+'</ul></aside>':'';
+  return '<section class="source-briefings top-story" aria-label="Current reporting">'+
+    (showTicker&&breaking.length?'<div class="editorial-breaking" aria-label="Breaking news"><strong>Breaking news</strong> '+tickerItems(breaking)+'</div>':'')+
+    '<div class="briefings-lead-grid">'+leadHtml+rail+'</div>'+
+    (latest.length?'<section class="section" aria-label="Latest news"><h2>Latest news</h2><div class="briefings-grid">'+latest.map(p=>briefingCard(p,true)).join('')+'</div></section>':'')+
+    '<p class="briefings-note">Original reporting and summaries with links to source reporting. Not a real-time feed.</p></section>';
 }
-
 /* ------------------------------------------------------------------------
    Live page: key developments box.
    A numbered catch-up list at the top of the page — the BBC live-page
@@ -144,8 +119,8 @@ function liveBriefings(briefings) {
   return '<section class="page-hero"><p class="kicker">Source-linked, manually updated</p>' +
     '<h1>News briefings</h1>' +
     '<p class="page-hero__desc">Original summaries of selected reports, with links to the publishers. This page is not a live wire; check each source for the latest developments.</p>' +
-    '<p class="briefings-note">Last reviewed ' + escapeHtml(reviewedLabel(briefings[0].reviewedAt)) + '.</p></section>' +
-    keyDevelopments(briefings) +
+    (briefings.length?'<p class="briefings-note">Last reviewed ' + escapeHtml(reviewedLabel(briefings[0].reviewedAt)) + '.</p>':'<p>No current briefings selected.</p>')+'</section>' +
+    (briefings.length?keyDevelopments(briefings):'') +
     '<section class="section live-briefings" aria-label="Current source-linked briefings">' +
     briefings.map(function (briefing) {
       return briefingCard(briefing, false);
@@ -154,8 +129,7 @@ function liveBriefings(briefings) {
 
 function tickerItems(briefings) {
   return briefings.map(function (briefing) {
-    return '<span class="ticker-item"><a class="hl" href="live.html#' +
-      escapeHtml(briefing.slug) + '">' + escapeHtml(briefing.title) + '</a></span>';
+    return '<span class="ticker-item">' + titleLink(briefing) + '</span>';
   }).join('\n');
 }
 
@@ -185,16 +159,16 @@ function buildSearchIndex(briefings) {
   const entries = briefings.map(function (briefing) {
     return {
       title: briefing.title,
-      url: 'live.html#' + briefing.slug,
-      section: 'Briefings',
+      url: C.publicURL(briefing),
+      section: briefing.publication ? C.label(briefing.publication.section) : 'Briefings',
       kicker: briefing.topic,
       dek: briefing.summary,
-      author: 'The Defense Outlook',
+      author: briefing.publication?.author || 'The Defense Outlook',
       date: isoDate(briefing.reviewedAt),
       readTime: briefing.sources.map(function (source) {
         return source.name;
       }).join(', '),
-      image: 'assets/img/og.png',
+      image: briefing.image?.path || 'assets/img/og.png',
       keywords: [briefing.topic, briefing.title, briefing.summary].concat(briefing.body || []).join(' '),
       kind: 'briefing',
       sources: briefing.sources
@@ -226,7 +200,7 @@ function buildRss(briefings) {
     return [
       '    <item>',
       '      <title>' + escapeXml(briefing.title) + '</title>',
-      '      <link>' + SITE + '/live.html#' + escapeXml(briefing.slug) + '</link>',
+      '      <link>' + SITE + '/' + escapeXml(C.publicURL(briefing)) + '</link>',
       '      <guid isPermaLink="false">' + escapeXml(briefing.slug) + '</guid>',
       '      <pubDate>' + new Date(briefing.reviewedAt).toUTCString() + '</pubDate>',
       '      <description>' + escapeXml(briefing.summary) + '</description>',
@@ -243,7 +217,7 @@ function buildRss(briefings) {
     '    <link>' + SITE + '/live.html</link>',
     '    <description>Manually curated original summaries with links to approved publishers. Not a live feed.</description>',
     '    <language>en-us</language>',
-    '    <lastBuildDate>' + new Date(briefings[0].reviewedAt).toUTCString() + '</lastBuildDate>',
+    (briefings.length?'    <lastBuildDate>' + new Date(Math.max(...briefings.map(p=>Date.parse(p.reviewedAt)))).toUTCString() + '</lastBuildDate>':''),
     '',
     items,
     '  </channel>',
@@ -252,6 +226,46 @@ function buildRss(briefings) {
   ].join('\n');
 }
 
+// Generate real story pages in a separate namespace from the fictional archive.
+function buildArticles(briefings, template) {
+  const dir=path.join(ROOT,'articles');fs.mkdirSync(dir,{recursive:true});
+  const prefix='../';
+  const header=template.match(/<header class="site-header">[\s\S]*?<\/header>/)?.[0] || '<header><a href="index.html">The Defense Outlook</a></header>';
+  const footer=template.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)?.[0] || '';
+  const relative=html=>html.replace(/(href|src)="(?!https?:|#|mailto:|\/)([^"]+)"/g,(_,a,v)=>a+'="'+prefix+v+'"').replace(/ aria-current="page"/g,'');
+  const sampleFile=path.join(ROOT,'content/articles.json');
+  const samples=fs.existsSync(sampleFile)?readJson('content/articles.json'):[];
+  briefings.forEach((p,i)=>{
+    if(Array.isArray(samples)&&samples.some(a=>a.slug==='news-'+p.slug))throw Error('Article URL conflicts with sample archive: '+p.slug);
+    if(p.image){
+      const data=fs.readFileSync(path.join(ROOT,p.image.path));
+      if(data.length>450000 || !C.validImageData(data.toString('base64')))throw Error('Invalid featured image for '+p.slug);
+    }
+    const pub=C.publicationFor(p,i), url=SITE+'/'+C.articleURL(p), title=escapeHtml(p.title), summary=escapeHtml(p.summary);
+    const html='<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+' — The Defense Outlook</title><meta name="description" content="'+summary+'"><link rel="canonical" href="'+url+'"><meta property="og:type" content="article"><meta property="og:title" content="'+title+'"><meta property="og:description" content="'+summary+'"><meta property="og:url" content="'+url+'"><meta property="og:image" content="'+SITE+'/'+escapeHtml(p.image?.path||'assets/img/og.png')+'"><link rel="icon" href="../assets/img/favicon.svg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,600;1,6..72,400&amp;family=Playfair+Display:wght@700;900&amp;display=swap"><link rel="stylesheet" href="../css/styles.css"><link rel="stylesheet" href="../css/pages.css"><script>(function(){try{document.documentElement.dataset.theme=localStorage.getItem("tdo-theme")||"dark"}catch(e){}})();</script></head><body>'+relative(header)+'<main id="main" class="wrap"><section class="source-briefings editorial-article"><p class="kicker"><a href="../'+pub.section+'.html">'+escapeHtml(C.label(pub.section))+'</a> · '+escapeHtml(C.label(pub.type))+' · '+escapeHtml(p.topic)+'</p><h1 class="briefing-lead__title">'+title+'</h1><p class="briefing-meta">By '+escapeHtml(pub.author)+' · Reviewed '+escapeHtml(reviewedLabel(p.reviewedAt))+'</p>'+photo(p,prefix)+'<p class="briefing-lead__summary">'+summary+'</p>'+(pub.type==='opinion'?'<p class="briefings-note">Opinion — the views expressed are those of the author.</p>':'')+storyBody(p)+'<p class="briefing-sources"><span>Sources:</span> '+sourceLinks(p.sources)+'</p><p><a class="section-link" href="../'+pub.section+'.html">More '+escapeHtml(C.label(pub.section))+' stories →</a></p></section></main>'+relative(footer)+'<script src="../js/app.js"></script></body></html>';
+    write(C.articleURL(p),html);
+  });
+}
+function buildSections(briefings) {
+  for(const section of C.SECTIONS){
+    const file=section+'.html', target=path.join(ROOT,file);
+    if(!fs.existsSync(target))continue; // isolated build fixtures may omit unrelated pages
+    let html=fs.readFileSync(target,'utf8').replace(/<!-- REAL_REPORTING_START -->[\s\S]*?<!-- REAL_REPORTING_END -->\n?/g,'');
+    const entries=briefings.filter((p,i)=>C.publicationFor(p,i).section===section).sort((a,b)=>Date.parse(b.reviewedAt)-Date.parse(a.reviewedAt));
+    if(entries.length){
+      const region='<!-- REAL_REPORTING_START -->\n<section class="section" aria-label="Current reporting"><h2>Current '+escapeHtml(C.label(section))+' reporting</h2><div class="briefings-grid">'+entries.map(p=>briefingCard(p,true)).join('')+'</div></section>\n<h2>Fictional sample archive</h2>\n<!-- REAL_REPORTING_END -->\n';
+      html=html.replace(/(<section class="page-hero">[\s\S]*?<\/section>)/,'$1'+region).replace('<p class="kicker">Sample archive</p>','<p class="kicker">Section</p>');
+    }
+    write(file,html);
+  }
+}
+function buildSitemap(briefings){
+  const file=path.join(ROOT,'sitemap.xml');
+  if(!fs.existsSync(file))return;
+  const xml=fs.readFileSync(file,'utf8').replace(/<!-- EDITORIAL_ARTICLES_START -->[\s\S]*?<!-- EDITORIAL_ARTICLES_END -->\n?/g,'');
+  const urls=briefings.map(p=>'  <url><loc>'+SITE+'/'+escapeXml(C.articleURL(p))+'</loc><lastmod>'+isoDate(p.reviewedAt)+'</lastmod></url>').join('\n');
+  write('sitemap.xml',xml.replace('</urlset>','<!-- EDITORIAL_ARTICLES_START -->\n'+urls+'\n<!-- EDITORIAL_ARTICLES_END -->\n</urlset>'));
+}
 function main() {
   const briefings = readJson('content/briefings.json');
   const errors = validate(briefings);
@@ -265,7 +279,7 @@ function main() {
     index,
     '<!-- HOME_BRIEFINGS_START -->',
     '<!-- HOME_BRIEFINGS_END -->',
-    homeBriefings(briefings),
+    homeBriefings(briefings,!index.includes('<!-- TICKER_ITEMS_START -->')),
     'index.html'
   );
   // The newer homepage navigation intentionally omits the ticker.
@@ -280,7 +294,7 @@ function main() {
     indexWithBriefings,
     '<!-- TICKER_ITEMS_START -->',
     '<!-- TICKER_ITEMS_END -->',
-    tickerItems(briefings),
+    tickerItems(briefings.filter((p,i)=>C.publicationFor(p,i).ticker)),
     'index.html'
   ) : indexWithBriefings;
 
@@ -289,18 +303,21 @@ function main() {
     live,
     '<!-- LIVE_BRIEFINGS_START -->',
     '<!-- LIVE_BRIEFINGS_END -->',
-    liveBriefings(briefings),
+    liveBriefings(briefings.filter((p,i)=>C.publicationFor(p,i).live)),
     'live.html'
   );
 
   write('index.html', indexWithTicker);
   write('live.html', liveWithBriefings);
-  write('rss.xml', buildRss(briefings));
+  write('rss.xml', buildRss(briefings.filter((p,i)=>C.publicationFor(p,i).rss)));
+  buildArticles(briefings,fs.existsSync(path.join(ROOT,'world.html'))?fs.readFileSync(path.join(ROOT,'world.html'),'utf8'):index);
+  buildSections(briefings);
+  buildSitemap(briefings);
 
   const indexed = buildSearchIndex(briefings);
 
   console.log('  ✓ Built ' + briefings.length + ' source-linked briefings, live page, and RSS feed');
-  console.log('  ✓ Homepage lead (h1): "' + briefings[0].title + '"');
+  console.log('  ✓ Publication placements applied');
   console.log('  ✓ Key developments box: ' + Math.min(briefings.length, 4) + ' items');
   console.log('  ✓ Search index now holds ' + indexed + ' entries (' +
     briefings.length + ' briefings first)');

@@ -53,21 +53,30 @@
           <div class="panel-heading"><span class="panel-index">01</span><h2>Post details</h2></div>
           <div class="field"><label for="topic">Topic</label><input id="topic" list="topics" placeholder="e.g. Defense industry" maxlength="100"><datalist id="topics"><option>World</option><option>Middle East</option><option>Defense</option><option>Politics</option><option>Technology</option><option>Intelligence</option><option>Opinion</option><option>Analysis</option><option>Culture</option></datalist></div>
           <div class="field"><label for="title">Headline</label><textarea id="title" rows="2" placeholder="Write a clear, factual headline" maxlength="250"></textarea></div>
-          <div class="field"><label for="slug">URL slug</label><input id="slug" placeholder="generated-from-headline" maxlength="100"><small>thedefenseoutlook.com/live.html#<span id="slug-hint">your-post</span></small></div>
+          <div class="field"><label for="slug">URL slug</label><input id="slug" placeholder="generated-from-headline" maxlength="100"><small>thedefenseoutlook.com/articles/news-<span id="slug-hint">your-post</span>.html</small></div>
           <div class="field"><label for="summary">Summary <span id="summary-count" class="counter"></span></label><textarea id="summary" rows="5" placeholder="Summarize the verified developments in your own words." maxlength="1800"></textarea></div>
-          <div class="field"><label for="body">Full story <span class="optional">Optional</span></label><textarea id="body" rows="9" placeholder="Add context and analysis. Separate paragraphs with blank lines. Use ## for subheadings and &gt; for quotations." maxlength="30000"></textarea><small>Plain text; no HTML. Displays under the summary on the Briefings page.</small></div>
+          <div class="field"><label for="body">Full story <span class="optional">Optional</span></label><textarea id="body" rows="9" placeholder="Add context and analysis. Separate paragraphs with blank lines. Use ## for subheadings and &gt; for quotations." maxlength="30000"></textarea><small>Plain text; no HTML. Appears on the article page and in Briefings if selected.</small></div>
           <div class="field"><label for="reviewed">Reviewed at (UTC)</label><input id="reviewed" type="datetime-local" step="60"><small>Set the date and time when you personally checked the reporting.</small></div>
           <div class="panel-heading sources-heading"><span class="panel-index">02</span><h2>Source links</h2></div>
           <p class="small muted">Add direct HTTPS article URLs from approved publishers, including BBC, Reuters, AP and Al Jazeera.</p>
           <div id="source-list"></div>
           <button class="secondary" id="add-source" type="button">+ Add a source</button>
-          <div class="panel-heading sources-heading"><span class="panel-index">03</span><h2>Homepage placement</h2></div>
-          <label class="check"><input type="checkbox" id="lead"><span><strong>Feature as homepage lead</strong><small>Move this post to the top of the briefing list when merged.</small></span></label>
+          <div class="panel-heading sources-heading"><span class="panel-index">03</span><h2>Publication settings</h2></div>
+          <div class="field"><label for="type">Content type</label><select id="type"><option value="news">News</option><option value="analysis">Analysis</option><option value="opinion">Opinion</option></select></div>
+          <div class="field"><label for="section">Primary section</label><select id="section"><option value="world">World</option><option value="defense">Defense</option><option value="politics">Politics</option><option value="technology">Technology</option><option value="intelligence">Intelligence</option><option value="culture">Culture</option><option value="analysis">Analysis</option><option value="opinion">Opinion</option></select></div>
+          <div class="field"><label for="home">Homepage position</label><select id="home"><option value="lead">Main headline</option><option value="featured">Featured stories</option><option value="latest">Latest news</option><option value="section-only">Section only (no homepage card)</option></select><small>Main headline replaces the existing lead. Every post appears in its primary section.</small></div>
+          <div class="field"><label for="author">Public byline</label><input id="author" list="bylines" maxlength="100" placeholder="Author's real display name"><datalist id="bylines"><option>The Defense Outlook</option></datalist></div>
+          <label class="check"><input type="checkbox" id="ticker"><span><strong>Breaking news ticker</strong><small>Shows a headline on the homepage, even if section only is selected. News only.</small></span></label>
+          <label class="check"><input type="checkbox" id="live"><span>Include in News briefings</span></label>
+          <label class="check"><input type="checkbox" id="rss"><span>Include in RSS feed</span></label>
+          <div class="panel-heading sources-heading"><span class="panel-index">04</span><h2>Featured image</h2></div>
+          <div class="field"><label for="image-file">Upload image (optional)</label><input id="image-file" type="file" accept="image/jpeg,image/png,image/webp"><small>Use an image you own or have permission to publish. JPEG, PNG or WebP, up to 8 MB; resized automatically.</small></div>
+          <div id="image-details" hidden><div class="field"><label for="image-alt">Alternative text</label><input id="image-alt" maxlength="250" placeholder="Describe the image"></div><div class="field"><label for="image-credit">Photo credit / rights</label><input id="image-credit" maxlength="250" placeholder="Photographer or agency"></div><button type="button" id="image-remove" class="secondary">Remove image</button></div><p id="image-status" class="small muted" role="status"></p>
           <p id="editor-errors" class="error-text" role="alert" hidden></p>
         </div>
         <aside class="preview-panel" aria-label="Live preview">
           <div class="preview-header"><h2>Live preview</h2><span class="preview-label">Reader view</span></div>
-          <div class="reader-preview"><div class="reader-brand">The Defense Outlook</div><p class="preview-topic" id="preview-topic">TOPIC</p><h3 id="preview-title">Your headline appears here</h3><p class="preview-dek" id="preview-summary">Add your summary to see the reader view.</p><div id="preview-body" class="preview-body"></div><p id="preview-date" class="preview-meta">Reviewed — UTC</p><div id="preview-sources" class="preview-sources">Sources: none yet</div></div>
+          <div class="reader-preview"><div class="reader-brand">The Defense Outlook</div><p class="preview-topic" id="preview-topic">TOPIC</p><h3 id="preview-title">Your headline appears here</h3><img id="preview-image" class="preview-image" alt="" hidden><p class="preview-dek" id="preview-summary">Add your summary to see the reader view.</p><p id="preview-placement" class="preview-meta"></p><div id="preview-body" class="preview-body"></div><p id="preview-date" class="preview-meta">Reviewed — UTC</p><div id="preview-sources" class="preview-sources">Sources: none yet</div></div>
           <div class="checklist"><h3>Publication checklist</h3><ul id="checklist"></ul></div>
           <div id="submitted-details" class="submitted-details" hidden></div><button id="discard" class="danger" type="button">Discard local draft</button>
         </aside>
@@ -91,8 +100,8 @@
 <dialog id="review-dialog">
   <div class="dialog-header"><div><p class="eyebrow">Editorial review</p><h2>Submit this post?</h2></div><button data-close="review-dialog" type="button" class="close" aria-label="Close">×</button></div>
   <div id="review-summary"></div>
-  <p>This creates a branch and pull request on GitHub. Nothing is published immediately. An authorized editor can review and merge it; the repository's build will then regenerate the site.</p>
-  <label class="check"><input id="confirm-review" type="checkbox"><span>I checked the sources, wrote an original summary and distinguished claims from verified facts.</span></label>
+  <p>This creates a branch and pull request on GitHub. Nothing is published on the website immediately. The repository is public, so the proposed text and image will be visible on GitHub before approval. An authorized editor can review and merge it; the repository's build will then regenerate the site.</p>
+  <label class="check"><input id="confirm-review" type="checkbox"><span>I checked the sources, wrote an original summary and distinguished claims from verified facts. I have permission to publish any included image.</span></label>
   <p id="review-error" class="error-text" role="alert" hidden></p><p id="review-progress" role="status" class="small muted"></p>
   <div class="dialog-actions"><button data-close="review-dialog" class="secondary" type="button">Cancel</button><button id="submit" class="primary" type="button" disabled>Create review request</button></div>
 </dialog>
