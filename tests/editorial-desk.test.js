@@ -105,6 +105,14 @@ async function main() {
     const home=read('index.html');
     assert(home.includes('Synthetic main headline') && home.includes('Featured stories') && home.includes('Latest news') && home.includes('Breaking news'));
     assert(!home.includes(routed.title));
+    const tickerRegion = home.match(/<!-- TICKER_ITEMS_START -->([\s\S]*?)<!-- TICKER_ITEMS_END -->/);
+    if(tickerRegion){
+      assert(tickerRegion[1].includes(latest.title));
+      assert(!tickerRegion[1].includes(featured.title));
+      assert(home.includes('class="ticker" aria-label="Breaking news ticker">'));
+    } else {
+      assert(home.includes('class="editorial-breaking"'));
+    }
     assert(!read('live.html').includes(routed.title) && !read('rss.xml').includes(routed.slug));
     assert(read('live.html').includes(featured.title) && read('rss.xml').includes(featured.slug));
     assert(read('defense.html').includes(routed.title) && !read('world.html').includes(routed.title));
@@ -128,6 +136,7 @@ async function main() {
     assert(read(C.articleURL(withImage)).includes('Test credit'));
     assert(read('live.html').includes('No current briefings selected'));
     assert(!read('rss.xml').includes('<item>'));
+    if(tickerRegion)assert(read('index.html').includes('class="ticker" aria-label="Breaking news ticker" hidden>'));
 
     // A malformed half-marker must fail rather than corrupting the homepage.
     // Removing the closing briefings marker breaks every supported homepage
